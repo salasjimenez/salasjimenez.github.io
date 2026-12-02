@@ -1,323 +1,495 @@
 ---
-const nombre = 'Jhonn Pether';
 const alias = 'SalasJimenez';
 ---
 <!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{alias} — Portafolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{alias} • Portafolio</title>
   <meta name="description" content="Portafolio de Jhonn Pether Salas Jimenez, desarrollador Full Stack con foco en Cloud y DevOps." />
+  <meta name="theme-color" content="#5b5d63" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231c1c24'/><text x='5' y='22' font-size='16' fill='%2328c840' font-family='monospace'>%3E_</text></svg>" />
   <style is:global>
     :root {
       --wall: #5b5d63;
-      --win: #1b1c23; --bar: #2a2b34; --line: #3a3c48;
-      --txt: #d8dae5; --dim: #8a8ea3;
+      --win: #1b1c23; --bar-a: #3a3b45; --bar-b: #2b2c35; --line: #3a3c48;
+      --txt: #d8dae5; --dim: #9094a8;
       --green: #5af78e; --blue: #57c7ff; --pink: #ff6ac1; --yellow: #f3f99d; --red: #ff5c57;
       --mono: "SF Mono", SFMono-Regular, Menlo, Monaco, "Cascadia Mono", Consolas, ui-monospace, monospace;
+      --mb: 28px;
     }
     * { box-sizing: border-box; }
     html, body { height: 100%; margin: 0; }
     body {
-      font-family: var(--mono); color: var(--txt);
-      background: var(--wall);
+      font-family: var(--mono); color: var(--txt); background: var(--wall);
       display: flex; align-items: center; justify-content: center;
-      padding: 28px 16px; min-height: 100vh;
+      padding: calc(var(--mb) + 22px) 16px 22px; min-height: 100dvh;
     }
+    ::selection { background: rgba(87,199,255,.35); }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+    /* barra de menú tipo macOS */
+    .menubar {
+      position: fixed; inset: 0 0 auto 0; height: var(--mb); z-index: 5;
+      display: flex; align-items: center; justify-content: space-between; padding: 0 14px;
+      background: rgba(28,28,32,.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,.07); font-size: 12.5px; color: #eceef6;
+    }
+    .mb-l, .mb-r { display: flex; align-items: center; gap: 16px; }
+    .mb-l b { font-weight: 700; }
+    .mb-l .logo { color: var(--green); font-weight: 700; }
+    .lang { display: flex; border: 1px solid rgba(255,255,255,.25); border-radius: 6px; overflow: hidden; }
+    .lang button {
+      font: inherit; font-size: 11.5px; color: #eceef6; background: transparent; border: 0;
+      padding: 2px 9px; cursor: pointer; min-height: 20px;
+    }
+    .lang button[aria-pressed="true"] { background: rgba(255,255,255,.9); color: #1b1c23; font-weight: 700; }
+    time { color: #eceef6; white-space: nowrap; }
+
     .win {
-      width: min(920px, 100%); height: min(640px, calc(100vh - 56px));
-      background: var(--win); border: 1px solid var(--line); border-radius: 12px;
-      box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.03) inset;
+      width: min(940px, 100%); height: min(680px, calc(100dvh - var(--mb) - 44px));
+      background: var(--win); border: 1px solid #4a4c59; border-radius: 12px;
+      box-shadow: 0 34px 90px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.04) inset, 0 1px 0 rgba(255,255,255,.08) inset;
       display: flex; flex-direction: column; overflow: hidden;
-      transition: width .25s ease, height .25s ease, border-radius .25s ease;
+      transition: width .25s ease, height .25s ease;
     }
-    .win.max { width: 100%; height: calc(100vh - 56px); }
+    .win.max { width: 100%; height: calc(100dvh - var(--mb) - 44px); }
     .win.min { height: 40px; }
     .bar {
-      flex: none; height: 40px; background: var(--bar); border-bottom: 1px solid var(--line);
-      display: flex; align-items: center; padding: 0 14px; position: relative; user-select: none;
+      flex: none; height: 40px; background: linear-gradient(var(--bar-a), var(--bar-b));
+      border-bottom: 1px solid #14151b; display: flex; align-items: center; padding: 0 14px;
+      position: relative; user-select: none;
     }
-    .dots { display: flex; gap: 8px; }
+    .dots { display: flex; gap: 8px; z-index: 1; }
     .dots button {
-      width: 13px; height: 13px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+      position: relative; width: 13px; height: 13px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+      box-shadow: inset 0 0 0 .5px rgba(0,0,0,.35);
     }
-    .dots button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-    .d-r { background: #ff5f57; } .d-y { background: #febc2e; } .d-g { background: #28c840; }
-    .dots:hover button { filter: brightness(1.1); }
+    .dots button::after {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      font: 700 10px/1 var(--mono); color: rgba(0,0,0,.6); opacity: 0;
+    }
+    .dots:hover button::after, .dots button:focus-visible::after { opacity: 1; }
+    .d-r { background: #ff5f57; } .d-r::after { content: "×"; font-size: 12px; }
+    .d-y { background: #febc2e; } .d-y::after { content: "−"; }
+    .d-g { background: #28c840; } .d-g::after { content: "+"; }
     .title {
       position: absolute; left: 0; right: 0; text-align: center; font-size: 12.5px; color: var(--dim);
-      pointer-events: none;
+      pointer-events: none; padding: 0 70px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .screen {
-      flex: 1; overflow-y: auto; padding: 18px 20px 24px; font-size: 14px; line-height: 1.65;
-      scrollbar-width: thin; scrollbar-color: var(--line) transparent;
+      flex: 1; overflow-y: auto; padding: 18px 20px 26px; font-size: 14px; line-height: 1.65;
+      scrollbar-width: thin; scrollbar-color: #444654 transparent; overscroll-behavior: contain;
     }
     .win.min .screen { display: none; }
     .out { white-space: pre-wrap; word-break: break-word; margin: 0 0 12px; }
-    .ps { color: var(--green); } .ps b { color: var(--blue); font-weight: 600; } .ps i { color: var(--dim); font-style: normal; }
-    .cmd { color: var(--txt); }
+    .ps { color: var(--green); white-space: nowrap; text-shadow: 0 0 8px rgba(90,247,142,.25); }
+    .ps b { color: var(--blue); font-weight: 600; } .ps i { color: var(--dim); font-style: normal; }
     .h { color: var(--pink); font-weight: 600; }
     .k { color: var(--blue); } .y { color: var(--yellow); } .g { color: var(--green); } .d { color: var(--dim); }
     a { color: var(--blue); text-underline-offset: 3px; }
     a:hover { color: var(--green); }
-    .art { color: var(--green); font-size: 11.5px; line-height: 1.15; margin: 0 0 14px; overflow-x: auto; }
-    .row { display: flex; gap: 10px; flex-wrap: wrap; margin: 4px 0 14px; }
+    .art {
+      color: var(--green); white-space: pre; margin: 0 0 14px; line-height: 1.15; overflow-x: auto;
+      font-size: min(11.5px, calc((100vw - 64px) / 38)); text-shadow: 0 0 10px rgba(90,247,142,.3);
+    }
+    .ic { width: 1.05em; height: 1.05em; vertical-align: -.17em; margin-right: .45em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 14px; }
     .chip {
-      font-family: inherit; font-size: 13px; color: var(--txt); background: transparent;
-      border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px; cursor: pointer;
+      font-family: inherit; font-size: 13px; color: var(--txt); background: rgba(255,255,255,.03);
+      border: 1px solid var(--line); border-radius: 7px; padding: 4px 11px; cursor: pointer; min-height: 32px;
     }
-    .chip:hover, .chip:focus-visible { border-color: var(--green); color: var(--green); outline: none; }
+    .chip:hover { border-color: var(--green); color: var(--green); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 14px; }
+    .tag { font-size: 12.5px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 10px; background: rgba(255,255,255,.03); }
     .line { display: flex; gap: 8px; align-items: baseline; }
-    .line input {
-      flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--txt);
-      font: inherit; caret-color: var(--green);
+    .field { position: relative; flex: 1; min-width: 0; }
+    #mirror { white-space: pre-wrap; word-break: break-all; min-height: 1.65em; }
+    #inp {
+      position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; border: 0; padding: 0;
+      font: inherit; font-size: 16px; background: transparent; color: transparent;
     }
-    .proj { margin: 0 0 12px; }
-    @media (max-width: 560px) {
-      body { padding: 10px 8px; }
-      .win { height: calc(100vh - 20px); }
+    .cur { background: var(--green); color: var(--win); animation: blink 1.1s steps(1) infinite; }
+    .field.off .cur { background: transparent; color: inherit; outline: 1px solid var(--green); outline-offset: -1px; animation: none; }
+    @keyframes blink { 50% { background: transparent; color: inherit; } }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    noscript p { padding: 20px; font-size: 14px; }
+
+    @media (max-width: 640px) {
+      :root { --mb: 32px; }
+      body { padding: calc(var(--mb) + 8px) 8px 8px; }
+      .win, .win.max { height: calc(100dvh - var(--mb) - 16px); border-radius: 10px; }
+      .mb-l span, .mb-l b { display: none; }
       .screen { font-size: 13px; padding: 14px; }
       .title { display: none; }
+      .chip { min-height: 38px; font-size: 13.5px; }
+      .lang button { min-height: 24px; padding: 2px 11px; }
     }
-    @media (prefers-reduced-motion: reduce) { .win { transition: none; } }
-    .ic { width: 1.05em; height: 1.05em; vertical-align: -.17em; margin-right: .45em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-    .chip .ic { margin-right: .4em; }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 14px; }
-    .tag { font-size: 12.5px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 10px; color: var(--txt); background: rgba(255,255,255,.03); }
-    .art { white-space: pre; }
+    @media (prefers-reduced-motion: reduce) {
+      .win { transition: none; } .cur { animation: none; }
+    }
   </style>
 </head>
 <body>
-  <main class="win" id="win" aria-label="Terminal del portafolio">
+  <header class="menubar">
+    <div class="mb-l" aria-hidden="true"><span class="logo">&gt;_</span><b>Terminal</b><span>Shell</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span></div>
+    <div class="mb-r">
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-l="es" aria-pressed="true">ES</button>
+        <button type="button" data-l="en" aria-pressed="false">EN</button>
+      </div>
+      <time id="clock"></time>
+    </div>
+  </header>
+
+  <main class="win" id="win" aria-label="Terminal">
     <div class="bar">
       <div class="dots">
-        <button class="d-r" id="b-close" aria-label="Limpiar terminal" title="Limpiar"></button>
-        <button class="d-y" id="b-min" aria-label="Minimizar" title="Minimizar"></button>
-        <button class="d-g" id="b-max" aria-label="Maximizar" title="Maximizar"></button>
+        <button type="button" class="d-r" id="b-close" aria-label="Limpiar terminal" title="Clear"></button>
+        <button type="button" class="d-y" id="b-min" aria-label="Minimizar" title="Minimize"></button>
+        <button type="button" class="d-g" id="b-max" aria-label="Maximizar" title="Zoom"></button>
       </div>
-      <div class="title">{alias} — -zsh — 80×24</div>
+      <div class="title">{alias} — -zsh — 100×30</div>
     </div>
     <div class="screen" id="screen">
       <div id="log"></div>
+      <noscript><p>{alias} — Jhonn Pether Salas Jimenez · Full Stack · Cloud &amp; DevOps<br />Jpsalasjimenez@gmail.com · <a href="https://github.com/salasjimenez">github.com/salasjimenez</a></p></noscript>
       <label class="line" for="inp">
         <span class="ps"><b>salasjimenez</b><i>@</i>portafolio <i>~</i> %</span>
-        <input id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Escribe un comando" />
+        <span class="field" id="field"><span id="mirror" aria-hidden="true"></span><input id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Escribe un comando" /></span>
       </label>
     </div>
   </main>
+  <div class="sr" id="sr" role="status" aria-live="polite"></div>
 
   <script is:inline>
-(function () {
-  var P = function (d) { return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; };
-  var I = {
-    user: P('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/>'),
-    code: P('<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>'),
-    folder: P('<path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'),
-    award: P('<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>'),
-    brief: P('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>'),
-    mail: P('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'),
-    git: P('<circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 8v8M18 10c0 5-12 2-12 6"/>'),
-    cloud: P('<path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/>'),
-    cal: P('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
-    pin: P('<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>'),
-    globe: P('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'),
-    help: P('<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>'),
-    term: P('<path d="M4 17l6-5-6-5M12 19h8"/>'),
-    db: P('<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>'),
-    tool: P('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>'),
-    layout: P('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/>'),
-    check: P('<path d="M5 12l5 5 9-10"/>'),
-    x: P('<path d="M6 6l12 12M18 6L6 18"/>')
-  };
+  (function () {
+    var P = function (d) { return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; };
+    var I = {
+      user: P('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/>'),
+      code: P('<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>'),
+      folder: P('<path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'),
+      award: P('<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>'),
+      brief: P('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>'),
+      mail: P('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'),
+      phone: P('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'),
+      git: P('<circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 8v8M18 10c0 5-12 2-12 6"/>'),
+      cloud: P('<path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/>'),
+      cal: P('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
+      pin: P('<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>'),
+      globe: P('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'),
+      help: P('<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>'),
+      term: P('<path d="M4 17l6-5-6-5M12 19h8"/>'),
+      tool: P('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>'),
+      layout: P('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/>'),
+      check: P('<path d="M5 12l5 5 9-10"/>'),
+      x: P('<path d="M6 6l12 12M18 6L6 18"/>'),
+      link: P('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
+      cap: P('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>')
+    };
 
-  var D = {
-    nombre: 'Jhonn Pether Salas Jimenez',
-    alias: 'SalasJimenez',
-    rol: 'Desarrollador Full Stack · Cloud & DevOps',
-    exp: '3 años de experiencia profesional',
-    github: 'https://github.com/salasjimenez',
-    email: 'Jpsalasjimenez@gmail.com',
-    skills: [
-      ['Lenguajes', 'code', ['TypeScript', 'JavaScript', 'Python', 'Java', 'PHP / Laravel', 'HTML / CSS', 'Vue', 'Odoo']],
-      ['Frameworks', 'layout', ['Angular', 'React Native', 'Vue.js', 'Bootstrap']],
-      ['DevOps y automatización', 'tool', ['Terraform', 'Kubernetes', 'Docker', 'Grafana', 'GitHub', 'GitLab', 'Bash', 'PowerShell', 'n8n', 'Obsidian', 'Codex', 'Claude Code', 'OpenCode', 'GitHub Copilot']],
-      ['Database y Cloud', 'cloud', ['MySQL', 'SQL', 'PostgreSQL', 'Firebase', 'Supabase', 'R Studio', 'Google Cloud', 'AWS', 'Microsoft Azure']],
-      ['Office y soporte', 'brief', ['Word', 'Excel', 'Canva', 'ERP', 'SAP', 'CRM', 'Tickets', 'Soporte técnico N1/N2']]
-    ],
-    experience: [
-      ['Analista de Sistema TI', 'Overal Peru Sac', 'May 2026 – Sep 2026', ''],
-      ['Analista de Programación', 'Devioz', 'Feb 2025 – May 2026', 'Antes: Practicante Pre Profesional Backend (Ene – Mar 2026), desarrollo del sistema IaFinance.'],
-      ['Desarrollador de Sistemas Web', 'Freelance', 'Ago 2023 – Actualidad', ''],
-      ['Soporte Técnico y Coordinador de TI', 'RositaNet', 'Oct 2020 – Feb 2024', '']
-    ],
-    projects: [
-      ['2023', 'Sistema Empresarial ERP'],
-      ['2024', 'Sistema MiaServicios SaaS'],
-      ['2025', 'Software TweetSentimentPipeline'],
-      ['2026', 'Sistema CRM Odoo'],
-      ['2026', 'Website L4D2 Fénix'],
-      ['2026', 'Kiosco PWA'],
-      ['2026', 'Landing pages QfDigitalSolutions']
-    ],
-    certificates: [
-      ['Amazon Web Services (AWS)', [
-        ['AWS Partner: Technical Accredited – Training Badge', '2026'],
-        ['AWS Partner: Generative AI Essentials – Training Badge', '2026'],
-        ['Getting Started with DevOps on AWS', '2026'],
-        ['Fundamentals of Machine Learning and Artificial Intelligence', '2026']]],
-      ['Google Cloud / Google Digital Academy', [
-        ['Google Cloud Computing Foundations Certificate', '2024'],
-        ['Build a Secure Google Cloud Network – Skill Badge', '2024'],
-        ['Implement Load Balancing on Compute Engine – Skill Badge', '2024'],
-        ['Prepare Data for ML APIs on Google Cloud – Skill Badge', '2024'],
-        ['Set Up an App Dev Environment on Google Cloud – Skill Badge', '2024'],
-        ['Cloud Computing (Skillshop)', '2024'],
-        ['Protege tu Negocio: Ciberseguridad en el Teletrabajo (Skillshop)', '2026']]],
-      ['Universidad Autónoma del Perú', [
-        ['Certificación Progresiva: Administrador de Redes y Comunicaciones', '2024'],
-        ['Certificación Progresiva: Java Programming', '2023'],
-        ['Certificación Progresiva: Database Design and Programming with SQL', '2023'],
-        ['Gestión de Calidad – ISO 9001', '2022'],
-        ['Data Analytics con R Studio', '2022'],
-        ['Programa Intensivo en Excel y Power BI', '2022']]]
-    ],
-    events: [
-      ['2025', 'Congreso Internacional: Gestión y Comunicación 5.0'],
-      ['2025', 'Webinar Internacional: Revolución Digital – IA generativa, agentes inteligentes y desafíos de implementación'],
-      ['2025', 'Congreso Internacional Smart Design: Tecnología y Creatividad en la Ingeniería y Arquitectura'],
-      ['2024', 'Webinar: Ciberseguridad en la Era de la Inteligencia Artificial'],
-      ['2024', 'Semana de la Industria 5.0: IA, Empleabilidad y Productividad Empresarial'],
-      ['2024', 'Bootcamp Internacional'],
-      ['2024', 'Congreso Internacional: Tecnologías Emergentes Aplicadas a la Ingeniería y Arquitectura'],
-      ['2024', 'La Inteligencia Artificial: Ángel o Demonio'],
-      ['2023', 'Congreso Internacional de Ingeniería y Arquitectura'],
-      ['2023', 'Webinar Internacional de Ingeniería de Sistemas e Ingeniería de Software'],
-      ['2022', 'Taller de Empleabilidad – Caja Huancayo'],
-      ['2022', 'Congreso Internacional de la Facultad de Ciencias de Gestión'],
-      ['2022', 'Habilidades Digitales'],
-      ['2022', 'Semana de la Ingeniería y Arquitectura'],
-      ['2022', 'Webinar Internacional: Análisis Forense en la Nube']
-    ],
-    interests: ['Backend & Frontend', 'Cloud Computing', 'DevOps', 'Automatización', 'APIs REST', 'Bases de Datos', 'QA Funcional', 'Datos e IA', 'ERP', 'Soporte Técnico']
-  };
+    var L = 'es';
+    function x(a) { return Array.isArray(a) ? a[L === 'es' ? 0 : 1] : a; }
 
-  var art = " ____        _               _ _\n/ ___|  __ _| | __ _ ___    | (_)_ __ ___   ___ _ __   ___ ____\n\\___ \\ / _` | |/ _` / __|_  | | | '_ ` _ \\ / _ \\ '_ \\ / _ \\_  /\n ___) | (_| | | (_| \\__ \\ |_| | | | | | | |  __/ | | |  __// /\n|____/ \\__,_|_|\\__,_|___/\\___/|_|_| |_| |_|\\___|_| |_|\\___/___|\n";
+    var D = {
+      nombre: 'Jhonn Pether Salas Jimenez',
+      rol: ['Desarrollador Full Stack · Cloud & DevOps', 'Full Stack Developer · Cloud & DevOps'],
+      exp: ['3 años de experiencia profesional', '3 years of professional experience'],
+      edu: ['Ingeniería de Sistemas — Universidad Autónoma del Perú (egresado, pronto bachiller)',
+            'Systems Engineering — Universidad Autónoma del Perú (graduated, bachelor’s degree pending)'],
+      langs: ['Español (nativo) · English (básico/intermedio) · Português (básico)',
+              'Spanish (native) · English (basic/intermediate) · Portuguese (basic)'],
+      lugar: 'Chiclayo · Lima (San Juan de Miraflores)',
+      github: 'https://github.com/salasjimenez',
+      email: 'Jpsalasjimenez@gmail.com',
+      phone: '+51 914 491 874', tel: '+51914491874', wa: 'https://wa.me/51914491874',
+      interests: [['Backend & Frontend','Backend & Frontend'],['Cloud Computing','Cloud Computing'],['DevOps','DevOps'],['Automatización','Automation'],['APIs REST','REST APIs'],['Bases de Datos','Databases'],['QA Funcional','Functional QA'],['Datos e IA','Data & AI'],['ERP','ERP'],['Soporte Técnico','Technical Support']],
+      skills: [
+        [['Lenguajes','Languages'], 'code', ['TypeScript','JavaScript','Python','Java','PHP / Laravel','HTML / CSS','Vue','Odoo']],
+        [['Frameworks','Frameworks'], 'layout', ['Angular','React Native','Vue.js','Bootstrap']],
+        [['DevOps y automatización','DevOps & automation'], 'tool', ['Terraform','Kubernetes','Docker','Grafana','GitHub','GitLab','Bash','PowerShell','n8n','Obsidian','Codex','Claude Code','OpenCode','GitHub Copilot']],
+        [['Database y Cloud','Database & Cloud'], 'cloud', ['MySQL','SQL','PostgreSQL','Firebase','Supabase','R Studio','Google Cloud','AWS','Microsoft Azure']],
+        [['Office y soporte','Office & support'], 'brief', ['Word','Excel','Canva','ERP','SAP','CRM','Tickets',['Soporte técnico N1/N2','Technical support L1/L2']]]
+      ],
+      // wins: agrega logros como ['texto ES','text EN'] ; note: nota corta
+      experience: [
+        { r: ['Analista de Sistema TI','Systems IT Analyst'], o: 'Overal Peru Sac', d: ['May 2026 – Sep 2026','May 2026 – Sep 2026'], note: null, wins: [] },
+        { r: ['Analista de Programación','Programming Analyst'], o: 'Devioz', d: ['Feb 2025 – May 2026','Feb 2025 – May 2026'],
+          note: ['Antes: Practicante Pre Profesional Backend (Ene – Mar 2026), desarrollo del sistema IaFinance.','Before: Pre-professional Backend Intern (Jan – Mar 2026), building the IaFinance system.'], wins: [] },
+        { r: ['Desarrollador de Sistemas Web','Web Systems Developer'], o: 'Freelance', d: ['Ago 2023 – Actualidad','Aug 2023 – Present'], note: null, wins: [] },
+        { r: ['Soporte Técnico y Coordinador de TI','Technical Support & IT Coordinator'], o: 'RositaNet', d: ['Oct 2020 – Feb 2024','Oct 2020 – Feb 2024'], note: null, wins: [] }
+      ],
+      // d: descripción ['ES','EN'] y u: URL (opcionales; se muestran solo si existen)
+      projects: [
+        { y: '2023', n: 'Sistema Empresarial ERP', d: null, u: null },
+        { y: '2024', n: 'Sistema MiaServicios SaaS', d: null, u: null },
+        { y: '2025', n: 'Software TweetSentimentPipeline', d: null, u: null },
+        { y: '2026', n: 'Sistema CRM Odoo', d: null, u: null },
+        { y: '2026', n: 'Website L4D2 Fénix', d: null, u: null },
+        { y: '2026', n: 'Kiosco PWA', d: null, u: null },
+        { y: '2026', n: 'Landing pages QfDigitalSolutions', d: null, u: null }
+      ],
+      certificates: [
+        ['Amazon Web Services (AWS)', [
+          ['AWS Partner: Technical Accredited – Training Badge','2026'],
+          ['AWS Partner: Generative AI Essentials – Training Badge','2026'],
+          ['Getting Started with DevOps on AWS','2026'],
+          ['Fundamentals of Machine Learning and Artificial Intelligence','2026']]],
+        ['Google Cloud / Google Digital Academy', [
+          ['Google Cloud Computing Foundations Certificate','2024'],
+          ['Build a Secure Google Cloud Network – Skill Badge','2024'],
+          ['Implement Load Balancing on Compute Engine – Skill Badge','2024'],
+          ['Prepare Data for ML APIs on Google Cloud – Skill Badge','2024'],
+          ['Set Up an App Dev Environment on Google Cloud – Skill Badge','2024'],
+          ['Cloud Computing (Skillshop)','2024'],
+          ['Protege tu Negocio: Ciberseguridad en el Teletrabajo (Skillshop)','2026']]],
+        ['Universidad Autónoma del Perú', [
+          ['Certificación Progresiva: Administrador de Redes y Comunicaciones','2024'],
+          ['Certificación Progresiva: Java Programming','2023'],
+          ['Certificación Progresiva: Database Design and Programming with SQL','2023'],
+          ['Gestión de Calidad – ISO 9001','2022'],
+          ['Data Analytics con R Studio','2022'],
+          ['Programa Intensivo en Excel y Power BI','2022']]]
+      ],
+      events: [
+        ['2025','Congreso Internacional: Gestión y Comunicación 5.0','International Congress: Management and Communication 5.0'],
+        ['2025','Webinar Internacional: Revolución Digital – IA generativa, agentes inteligentes y desafíos de implementación','International Webinar: Digital Revolution – Generative AI, Intelligent Agents and Implementation Challenges'],
+        ['2025','Congreso Internacional Smart Design: Tecnología y Creatividad en la Ingeniería y Arquitectura','International Congress Smart Design: Technology and Creativity in Engineering and Architecture'],
+        ['2024','Webinar: Ciberseguridad en la Era de la Inteligencia Artificial','Webinar: Cybersecurity in the Age of Artificial Intelligence'],
+        ['2024','Semana de la Industria 5.0: IA, Empleabilidad y Productividad Empresarial','Industry 5.0 Week: AI, Employability and Business Productivity'],
+        ['2024','Bootcamp Internacional','International Bootcamp'],
+        ['2024','Congreso Internacional: Tecnologías Emergentes Aplicadas a la Ingeniería y Arquitectura','International Congress: Emerging Technologies Applied to Engineering and Architecture'],
+        ['2024','La Inteligencia Artificial: Ángel o Demonio','Artificial Intelligence: Angel or Demon'],
+        ['2023','Congreso Internacional de Ingeniería y Arquitectura','International Congress of Engineering and Architecture'],
+        ['2023','Webinar Internacional de Ingeniería de Sistemas e Ingeniería de Software','International Webinar on Systems Engineering and Software Engineering'],
+        ['2022','Taller de Empleabilidad – Caja Huancayo','Employability Workshop – Caja Huancayo'],
+        ['2022','Congreso Internacional de la Facultad de Ciencias de Gestión','International Congress of the Faculty of Management Sciences'],
+        ['2022','Habilidades Digitales','Digital Skills'],
+        ['2022','Semana de la Ingeniería y Arquitectura','Engineering and Architecture Week'],
+        ['2022','Webinar Internacional: Análisis Forense en la Nube','International Webinar: Cloud Forensics']
+      ]
+    };
 
-  var log = document.getElementById('log');
-  var inp = document.getElementById('inp');
-  var screen = document.getElementById('screen');
-  var win = document.getElementById('win');
-  var hist = [], hi = 0;
+    var S = {
+      es: { hello: 'Hola, soy', tip: 'Escribe <span class="k">help</span> o toca un comando:', cmds: 'Comandos disponibles',
+            tip2: 'Tip: ↑ ↓ recorren el historial, Tab autocompleta, Ctrl+L limpia.', nf: 'comando no encontrado', seeHelp: 'Escribe', toSee: 'para ver los comandos.',
+            loc: 'Ubicación', lang: 'Idiomas', int: 'Áreas de interés', edu: 'Educación', more: 'más en GitHub', view: 'ver proyecto',
+            ev: 'Congresos y webinars — Universidad Autónoma del Perú', place: 'Lugar', who: 'visitante', login: 'Último acceso',
+            langNow: 'Idioma actual: Español. Usa: lang en', langSet: 'Idioma cambiado a Español.', aria: 'Escribe un comando',
+            close: 'Limpiar terminal', min: 'Minimizar', max: 'Maximizar', wins: 'Logros' },
+      en: { hello: "Hi, I'm", tip: 'Type <span class="k">help</span> or tap a command:', cmds: 'Available commands',
+            tip2: 'Tip: ↑ ↓ browse history, Tab autocompletes, Ctrl+L clears.', nf: 'command not found', seeHelp: 'Type', toSee: 'to see the commands.',
+            loc: 'Location', lang: 'Languages', int: 'Areas of interest', edu: 'Education', more: 'more on GitHub', view: 'view project',
+            ev: 'Conferences & webinars — Universidad Autónoma del Perú', place: 'Location', who: 'visitor', login: 'Last login',
+            langNow: 'Current language: English. Use: lang es', langSet: 'Language set to English.', aria: 'Type a command',
+            close: 'Clear terminal', min: 'Minimize', max: 'Maximize', wins: 'Achievements' }
+    };
+    function s(k) { return S[L][k]; }
 
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-  function add(html, cls) {
-    var el = document.createElement('div');
-    el.className = cls || 'out';
-    el.innerHTML = html;
-    log.appendChild(el);
-    screen.scrollTop = screen.scrollHeight;
-  }
-  function H(icon, t) { return '<span class="h">' + I[icon] + esc(t) + '</span>'; }
-  function tags(list) { return '<div class="tags">' + list.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</div>'; }
-  var chipIcon = { about: 'user', skills: 'code', experience: 'brief', projects: 'folder', certificates: 'award', events: 'cal', contact: 'mail', help: 'help' };
-  function chips(list) {
-    return '<div class="row">' + list.map(function (c) {
-      return '<button class="chip" data-cmd="' + c + '">' + I[chipIcon[c]] + c + '</button>';
-    }).join('') + '</div>';
-  }
+    var art = " ____        _               _ _\n/ ___|  __ _| | __ _ ___    | (_)_ __ ___   ___ _ __   ___ ____\n\\___ \\ / _` | |/ _` / __|_  | | | '_ ` _ \\ / _ \\ '_ \\ / _ \\_  /\n ___) | (_| | | (_| \\__ \\ |_| | | | | | | |  __/ | | |  __// /\n|____/ \\__,_|_|\\__,_|___/\\___/|_|_| |_| |_|\\___|_| |_|\\___/___|\n";
 
-  var C = {
-    help: function () {
-      return H('help', 'Comandos disponibles') + '\n' +
-        [['about','user','quién soy'],['skills','code','tecnologías y herramientas'],['experience','brief','experiencia laboral'],
-         ['projects','folder','proyectos'],['certificates','award','my certifications (English)'],['events','cal','congresos y webinars'],
-         ['contact','mail','cómo encontrarme'],['whoami','term','tu usuario'],['clear','x','limpiar pantalla']].map(function (r) {
-          return '  <span class="k">' + I[r[1]] + r[0] + '</span>' + new Array(Math.max(1, 15 - r[0].length)).join(' ') + r[2];
-        }).join('\n') +
-        '\n<span class="d">Tip: ↑ ↓ recorren el historial y Tab autocompleta.</span>';
-    },
-    about: function () {
-      return H('user', D.nombre) + '\n' + esc(D.rol) + ' · ' + esc(D.exp) + '.\n' +
-        'Egresado de Ingeniería de Sistemas — Universidad Autónoma del Perú (pronto bachiller).\n\n' +
-        '<span class="y">' + I.pin + 'Ubicación</span>  Chiclayo · Lima (San Juan de Miraflores)\n' +
-        '<span class="y">' + I.globe + 'Idiomas</span>    Español (nativo) · English (básico/intermedio) · Português (básico)\n\n' +
-        '<span class="y">' + I.code + 'Áreas de interés</span>' + tags(D.interests);
-    },
-    skills: function () {
-      return D.skills.map(function (g) { return '<span class="y">' + I[g[1]] + esc(g[0]) + '</span>' + tags(g[2]); }).join('');
-    },
-    experience: function () {
-      return D.experience.map(function (e) {
-        return H('brief', e[0]) + '\n  ' + esc(e[1]) + ' <span class="d">· ' + esc(e[2]) + '</span>' + (e[3] ? '\n  <span class="d">' + esc(e[3]) + '</span>' : '');
-      }).join('\n\n');
-    },
-    projects: function () {
-      return D.projects.map(function (p) {
-        return '<span class="g">' + I.folder + '</span><span class="d">' + p[0] + '</span>  <span class="h" style="font-weight:500">' + esc(p[1]) + '</span>';
-      }).join('\n') + '\n\n<a href="' + D.github + '" target="_blank" rel="noopener">' + I.git + 'más en GitHub</a>';
-    },
-    certificates: function () {
-      return D.certificates.map(function (g) {
-        return '<span class="y">' + I.award + esc(g[0]) + '</span>\n' + g[1].map(function (c) {
-          return '  <span class="g">' + I.check + '</span>' + esc(c[0]) + ' <span class="d">· ' + c[1] + '</span>';
+    var log = document.getElementById('log'), inp = document.getElementById('inp'), screen = document.getElementById('screen');
+    var win = document.getElementById('win'), mirror = document.getElementById('mirror'), field = document.getElementById('field');
+    var sr = document.getElementById('sr');
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var hist = [], hi = 0, anim = null, typing = false;
+
+    function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+    function H(icon, t) { return '<span class="h">' + I[icon] + esc(t) + '</span>'; }
+    function tags(list) { return '<div class="tags">' + list.map(function (t) { return '<span class="tag">' + esc(x(t)) + '</span>'; }).join('') + '</div>'; }
+    var chipIcon = { about: 'user', skills: 'code', experience: 'brief', projects: 'folder', certificates: 'award', events: 'cal', contact: 'mail', help: 'help' };
+    function chips(list) {
+      return '<div class="row">' + list.map(function (c) {
+        return '<button type="button" class="chip" data-cmd="' + c + '">' + I[chipIcon[c]] + c + '</button>';
+      }).join('') + '</div>';
+    }
+
+    /* cursor de bloque */
+    function sync() {
+      var v = inp.value, p = inp.selectionStart == null ? v.length : inp.selectionStart;
+      mirror.innerHTML = esc(v.slice(0, p)) + '<span class="cur">' + (esc(v.charAt(p)) || '&nbsp;') + '</span>' + esc(v.slice(p + 1));
+    }
+    ['input', 'keyup', 'click', 'select'].forEach(function (ev) { inp.addEventListener(ev, sync); });
+    document.addEventListener('selectionchange', function () { if (document.activeElement === inp) sync(); });
+    inp.addEventListener('focus', function () { field.classList.remove('off'); sync(); });
+    inp.addEventListener('blur', function () { field.classList.add('off'); });
+
+    /* animación de escritura sobre el DOM (conserva etiquetas e iconos) */
+    function finishAnim() { if (anim) anim.finish(); }
+    function typeInto(el) {
+      if (reduce) return;
+      var nodes = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), n, total = 0;
+      while ((n = w.nextNode())) { nodes.push([n, n.nodeValue]); total += n.nodeValue.length; n.nodeValue = ''; }
+      var per = Math.max(4, Math.ceil(total / 60)), i = 0, k = 0, raf;
+      function step() {
+        var left = per;
+        while (left > 0 && i < nodes.length) {
+          var o = nodes[i], take = Math.min(left, o[1].length - k);
+          k += take; o[0].nodeValue = o[1].slice(0, k); left -= take;
+          if (k >= o[1].length) { i++; k = 0; }
+        }
+        screen.scrollTop = screen.scrollHeight;
+        if (i < nodes.length) raf = requestAnimationFrame(step); else anim = null;
+      }
+      anim = { finish: function () { cancelAnimationFrame(raf); nodes.forEach(function (o) { o[0].nodeValue = o[1]; }); anim = null; screen.scrollTop = screen.scrollHeight; } };
+      step();
+    }
+    function add(html, cls, animate) {
+      var el = document.createElement('div');
+      el.className = cls || 'out';
+      el.innerHTML = html;
+      log.appendChild(el);
+      if (animate) { sr.textContent = el.textContent; typeInto(el); }
+      screen.scrollTop = screen.scrollHeight;
+    }
+
+    var C = {
+      help: function () {
+        var rows = [['about','user',['quién soy','who I am']],['skills','code',['tecnologías y herramientas','technologies & tools']],
+          ['experience','brief',['experiencia laboral','work experience']],['projects','folder',['proyectos','projects']],
+          ['certificates','award',['my certifications','my certifications']],['events','cal',['congresos y webinars','conferences & webinars']],
+          ['contact','mail',['cómo encontrarme','how to reach me']],['lang','globe',['cambiar idioma: lang en | lang es','switch language: lang en | lang es']],
+          ['whoami','term',['tu usuario','your user']],['clear','x',['limpiar pantalla','clear screen']]];
+        return H('help', s('cmds')) + '\n' + rows.map(function (r) {
+          return '  <span class="k">' + I[r[1]] + r[0] + '</span>' + new Array(Math.max(1, 15 - r[0].length)).join(' ') + x(r[2]);
+        }).join('\n') + '\n<span class="d">' + s('tip2') + '</span>';
+      },
+      about: function () {
+        return H('user', D.nombre) + '\n' + esc(x(D.rol)) + ' · ' + esc(x(D.exp)) + '.\n\n' +
+          '<span class="y">' + I.cap + s('edu') + '</span>  ' + esc(x(D.edu)) + '\n' +
+          '<span class="y">' + I.pin + s('loc') + '</span>  ' + esc(D.lugar) + '\n' +
+          '<span class="y">' + I.globe + s('lang') + '</span>  ' + esc(x(D.langs)) + '\n\n' +
+          '<span class="y">' + I.code + s('int') + '</span>' + tags(D.interests);
+      },
+      skills: function () {
+        return D.skills.map(function (g) { return '<span class="y">' + I[g[1]] + esc(x(g[0])) + '</span>' + tags(g[2]); }).join('');
+      },
+      experience: function () {
+        return D.experience.map(function (e) {
+          var out = H('brief', x(e.r)) + '\n  ' + esc(e.o) + ' <span class="d">· ' + esc(x(e.d)) + '</span>';
+          if (e.note) out += '\n  <span class="d">' + esc(x(e.note)) + '</span>';
+          if (e.wins && e.wins.length) out += '\n  <span class="y">' + s('wins') + '</span>\n' + e.wins.map(function (w) { return '  <span class="g">▸</span> ' + esc(x(w)); }).join('\n');
+          return out;
+        }).join('\n\n');
+      },
+      projects: function () {
+        return D.projects.map(function (p) {
+          var o = '<span class="g">' + I.folder + '</span><span class="d">' + p.y + '</span>  <span class="h" style="font-weight:500">' + esc(p.n) + '</span>';
+          if (p.d) o += '\n     <span class="d">' + esc(x(p.d)) + '</span>';
+          if (p.u) o += '\n     <a href="' + esc(p.u) + '" target="_blank" rel="noopener">' + I.link + s('view') + '</a>';
+          return o;
+        }).join('\n') + '\n\n<a href="' + D.github + '" target="_blank" rel="noopener">' + I.git + s('more') + '</a>';
+      },
+      certificates: function () {
+        return D.certificates.map(function (g) {
+          return '<span class="y">' + I.award + esc(g[0]) + '</span>\n' + g[1].map(function (c) {
+            return '  <span class="g">' + I.check + '</span>' + esc(c[0]) + ' <span class="d">· ' + c[1] + '</span>';
+          }).join('\n');
+        }).join('\n\n');
+      },
+      events: function () {
+        return '<span class="y">' + I.cal + s('ev') + '</span>\n' + D.events.map(function (e) {
+          return '  <span class="d">' + e[0] + '</span>  ' + esc(L === 'es' ? e[1] : e[2]);
         }).join('\n');
-      }).join('\n\n');
-    },
-    events: function () {
-      return '<span class="y">' + I.cal + 'Congresos y webinars — Universidad Autónoma del Perú</span>\n' + D.events.map(function (e) {
-        return '  <span class="d">' + e[0] + '</span>  ' + esc(e[1]);
-      }).join('\n');
-    },
-    contact: function () {
-      return '<span class="y">' + I.mail + 'Email</span>   <a href="mailto:' + D.email + '">' + esc(D.email) + '</a>\n' +
-        '<span class="y">' + I.git + 'GitHub</span>  <a href="' + D.github + '" target="_blank" rel="noopener">github.com/salasjimenez</a>\n' +
-        '<span class="y">' + I.pin + 'Lugar</span>   Chiclayo · Lima';
-    },
-    whoami: function () { return 'visitante'; },
-    clear: function () { log.innerHTML = ''; return null; }
-  };
-  var names = Object.keys(C);
+      },
+      contact: function () {
+        return '<span class="y">' + I.mail + 'Email</span>     <a href="mailto:' + D.email + '">' + esc(D.email) + '</a>\n' +
+          '<span class="y">' + I.phone + 'WhatsApp</span>  <a href="' + D.wa + '" target="_blank" rel="noopener">' + D.phone + '</a> <span class="d">(<a href="tel:' + D.tel + '">call</a>)</span>\n' +
+          '<span class="y">' + I.git + 'GitHub</span>    <a href="' + D.github + '" target="_blank" rel="noopener">github.com/salasjimenez</a>\n' +
+          '<span class="y">' + I.pin + s('place') + '</span>  ' + esc(D.lugar);
+      },
+      lang: function (arg) {
+        if (arg === 'es' || arg === 'en') { setLang(arg, true); return null; }
+        return s('langNow');
+      },
+      whoami: function () { return s('who'); },
+      clear: function () { log.innerHTML = ''; intro(false); return null; }
+    };
+    var names = Object.keys(C);
 
-  var PS = '<span class="ps"><b>salasjimenez</b><i>@</i>portafolio <i>~</i> %</span>';
-  function run(raw) {
-    var cmd = raw.trim().toLowerCase();
-    add(PS + ' <span class="cmd">' + esc(raw) + '</span>', 'out');
-    if (!cmd) return;
-    hist.push(raw); hi = hist.length;
-    if (C[cmd]) { var r = C[cmd](); if (r !== null) add(r); }
-    else add('zsh: command not found: <span class="y">' + esc(cmd) + '</span>. Escribe <span class="k">help</span> para ver los comandos.');
-  }
+    var PS = '<span class="ps"><b>salasjimenez</b><i>@</i>portafolio <i>~</i> %</span>';
+    function run(raw) {
+      finishAnim();
+      var parts = raw.trim().toLowerCase().split(/\s+/), cmd = parts[0] || '';
+      add(PS + ' <span>' + esc(raw) + '</span>', 'out');
+      if (!cmd) return;
+      hist.push(raw); hi = hist.length;
+      if (C[cmd]) { var r = C[cmd](parts[1]); if (r !== null && r !== undefined) add(r, 'out', true); }
+      else add('zsh: ' + s('nf') + ': <span class="y">' + esc(cmd) + '</span>. ' + s('seeHelp') + ' <span class="k">help</span> ' + s('toSee'), 'out', true);
+    }
+    function typeCmd(cmd) {
+      finishAnim();
+      if (reduce || typing) { if (!typing) run(cmd); return; }
+      typing = true; inp.value = ''; var i = 0;
+      (function tick() {
+        inp.value = cmd.slice(0, i); sync();
+        if (i++ < cmd.length) setTimeout(tick, 38);
+        else setTimeout(function () { inp.value = ''; sync(); typing = false; run(cmd); }, 140);
+      })();
+    }
 
-  inp.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') { var v = inp.value; inp.value = ''; run(v); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); if (hi > 0) inp.value = hist[--hi]; }
-    else if (e.key === 'ArrowDown') { e.preventDefault(); inp.value = hi < hist.length - 1 ? hist[++hi] : (hi = hist.length, ''); }
-    else if (e.key === 'Tab') {
-      e.preventDefault();
-      var m = names.filter(function (n) { return n.indexOf(inp.value.toLowerCase()) === 0; });
-      if (m.length === 1) inp.value = m[0];
-    } else if (e.key === 'l' && e.ctrlKey) { e.preventDefault(); C.clear(); }
-  });
-  screen.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('[data-cmd]');
-    if (b) { run(b.getAttribute('data-cmd')); inp.focus(); return; }
-    if (!window.getSelection().toString()) inp.focus();
-  });
-  document.getElementById('b-close').onclick = function () { C.clear(); intro(false); inp.focus(); };
-  document.getElementById('b-min').onclick = function () { win.classList.toggle('min'); win.classList.remove('max'); };
-  document.getElementById('b-max').onclick = function () { win.classList.remove('min'); win.classList.toggle('max'); };
+    inp.addEventListener('keydown', function (e) {
+      if (typing) { e.preventDefault(); return; }
+      if (e.key === 'Enter') { var v = inp.value; inp.value = ''; sync(); run(v); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); if (hi > 0) { inp.value = hist[--hi]; sync(); } }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); inp.value = hi < hist.length - 1 ? hist[++hi] : (hi = hist.length, ''); sync(); }
+      else if (e.key === 'Tab') {
+        e.preventDefault();
+        var m = names.filter(function (n) { return n.indexOf(inp.value.toLowerCase()) === 0; });
+        if (m.length === 1) { inp.value = m[0]; sync(); }
+      } else if (e.key === 'l' && e.ctrlKey) { e.preventDefault(); C.clear(); }
+      else finishAnim();
+    });
+    screen.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-cmd]');
+      if (b) { typeCmd(b.getAttribute('data-cmd')); inp.focus(); return; }
+      if (!window.getSelection().toString()) inp.focus();
+    });
+    document.getElementById('b-close').onclick = function () { C.clear(); inp.focus(); };
+    document.getElementById('b-min').onclick = function () { win.classList.toggle('min'); win.classList.remove('max'); };
+    document.getElementById('b-max').onclick = function () { win.classList.remove('min'); win.classList.toggle('max'); };
 
-  function intro(withLogin) {
-    if (withLogin) add('<span class="d">Last login: ' + new Date().toLocaleString('es-PE') + ' en ttys001</span>');
-    add('<pre class="art" style="margin:0 0 14px">' + esc(art) + '</pre>', 'out');
-    add('Hola, soy <span class="h">' + esc(D.nombre) + '</span> — ' + esc(D.rol) + '.\nEscribe <span class="k">help</span> o toca un comando:');
-    add(chips(['about', 'skills', 'experience', 'projects', 'certificates', 'events', 'contact', 'help']), 'out');
-  }
-  intro(true);
-  inp.focus({ preventScroll: true });
-})();
-</script>
+    function intro(withLogin) {
+      if (withLogin) add('<span class="d">' + s('login') + ': ' + new Date().toLocaleString(L === 'es' ? 'es-PE' : 'en-US') + ' ttys001</span>');
+      add('<pre class="art" style="margin:0 0 14px">' + esc(art) + '</pre>', 'out');
+      add(s('hello') + ' <span class="h">' + esc(D.nombre) + '</span> — ' + esc(x(D.rol)) + '.\n' + s('tip'), 'out', true);
+      add(chips(['about', 'skills', 'experience', 'projects', 'certificates', 'events', 'contact', 'help']), 'out');
+    }
+
+    /* idioma */
+    function setLang(l, announce) {
+      finishAnim(); L = l;
+      try { localStorage.setItem('lang', l); } catch (e) {}
+      document.documentElement.lang = l;
+      inp.setAttribute('aria-label', s('aria'));
+      var bc = document.getElementById('b-close'), bm = document.getElementById('b-min'), bx = document.getElementById('b-max');
+      bc.setAttribute('aria-label', s('close')); bm.setAttribute('aria-label', s('min')); bx.setAttribute('aria-label', s('max'));
+      document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-l') === l ? 'true' : 'false'); });
+      tick();
+      log.innerHTML = ''; intro(false);
+      if (announce) add('<span class="g">✔</span> ' + s('langSet'), 'out');
+    }
+    document.querySelectorAll('.lang button').forEach(function (b) {
+      b.addEventListener('click', function () { setLang(b.getAttribute('data-l'), false); });
+    });
+
+    /* reloj de la barra de menú */
+    function tick() {
+      var d = new Date(), loc = L === 'es' ? 'es-PE' : 'en-US';
+      document.getElementById('clock').textContent = d.toLocaleDateString(loc, { weekday: 'short', day: 'numeric', month: 'short' }) + '  ' + d.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' });
+    }
+    setInterval(tick, 30000);
+
+    var saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    var start = saved === 'en' || saved === 'es' ? saved : ((navigator.language || 'es').slice(0, 2) === 'en' ? 'en' : 'es');
+    L = start; document.documentElement.lang = L;
+    inp.setAttribute('aria-label', s('aria'));
+    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-l') === L ? 'true' : 'false'); });
+    tick(); intro(true); sync();
+    inp.focus({ preventScroll: true });
+  })();
+  </script>
 </body>
 </html>
