@@ -1,6 +1,6 @@
 ---
 const nombre = 'Jhonn Pether';
-const alias = 'Pitxgoras';
+const alias = 'SalasJimenez';
 ---
 <!doctype html>
 <html lang="es">
@@ -8,7 +8,7 @@ const alias = 'Pitxgoras';
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{alias} — Portafolio</title>
-  <meta name="description" content="Portafolio de Jhonn Pether, desarrollador Full Stack con foco en Cloud y DevOps." />
+  <meta name="description" content="Portafolio de Jhonn Pether Salas Jimenez, desarrollador Full Stack con foco en Cloud y DevOps." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231c1c24'/><text x='5' y='22' font-size='16' fill='%2328c840' font-family='monospace'>%3E_</text></svg>" />
   <style is:global>
     :root {
@@ -82,6 +82,11 @@ const alias = 'Pitxgoras';
       .title { display: none; }
     }
     @media (prefers-reduced-motion: reduce) { .win { transition: none; } }
+    .ic { width: 1.05em; height: 1.05em; vertical-align: -.17em; margin-right: .45em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .chip .ic { margin-right: .4em; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 14px; }
+    .tag { font-size: 12.5px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 10px; color: var(--txt); background: rgba(255,255,255,.03); }
+    .art { white-space: pre; }
   </style>
 </head>
 <body>
@@ -97,150 +102,222 @@ const alias = 'Pitxgoras';
     <div class="screen" id="screen">
       <div id="log"></div>
       <label class="line" for="inp">
-        <span class="ps"><b>pitxgoras</b><i>@</i>portafolio <i>~</i> %</span>
+        <span class="ps"><b>salasjimenez</b><i>@</i>portafolio <i>~</i> %</span>
         <input id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Escribe un comando" />
       </label>
     </div>
   </main>
 
   <script is:inline>
-  (function () {
-    var D = {
-      nombre: 'Jhonn Pether',
-      alias: 'Pitxgoras',
-      rol: 'Desarrollador Full Stack · Cloud & DevOps',
-      exp: '3 años de experiencia profesional',
-      github: 'https://github.com/salasjimenez',
-      skills: {
-        'Frontend': ['Angular', 'Vue.js', 'Astro', 'React Native', 'TailwindCSS'],
-        'Backend': ['Node.js', 'Python / Flask', 'Go', '.NET', 'PostgreSQL', 'Supabase'],
-        'Cloud & DevOps': ['Azure', 'Google Cloud', 'Kubernetes', 'Terraform', 'GitHub Actions']
-      },
-      projects: [
-        { n: 'CLICK! — Retro Arcade', d: 'Juego incremental retro en TypeScript, HTML y CSS.', u: 'https://github.com/salasjimenez' },
-        { n: 'DeCoDe', d: 'Plataforma educativa web en Flask / Python.', u: 'https://github.com/salasjimenez' },
-        { n: 'Pythagoras', d: 'Plataforma de IA para la universidad (front-end + back-end).', u: 'https://github.com/salasjimenez' },
-        { n: 'CVForge AI', d: 'SaaS para crear CV con inteligencia artificial.', u: 'https://github.com/salasjimenez' }
-      ],
-      certificates: [
-        { n: 'Certificate name', i: 'Issuing organization', y: '2025' },
-        { n: 'Certificate name', i: 'Issuing organization', y: '2024' }
-      ],
-      contacto: [
-        ['GitHub', 'github.com/salasjimenez', 'https://github.com/salasjimenez']
-      ]
-    };
+(function () {
+  var P = function (d) { return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; };
+  var I = {
+    user: P('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/>'),
+    code: P('<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>'),
+    folder: P('<path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'),
+    award: P('<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>'),
+    brief: P('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>'),
+    mail: P('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'),
+    git: P('<circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 8v8M18 10c0 5-12 2-12 6"/>'),
+    cloud: P('<path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/>'),
+    cal: P('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
+    pin: P('<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>'),
+    globe: P('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'),
+    help: P('<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>'),
+    term: P('<path d="M4 17l6-5-6-5M12 19h8"/>'),
+    db: P('<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>'),
+    tool: P('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>'),
+    layout: P('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/>'),
+    check: P('<path d="M5 12l5 5 9-10"/>'),
+    x: P('<path d="M6 6l12 12M18 6L6 18"/>')
+  };
 
-    var art =
-' ____  _ _                                 \n' +
-'|  _ \\(_) |___  ____ _  ___  _ __ __ _ ___ \n' +
-'| |_) | | __\\ \\/ / _` |/ _ \\| \'__/ _` / __|\n' +
-'|  __/| | |_ >  < (_| | (_) | | | (_| \\__ \\\n' +
-'|_|   |_|\\__/_/\\_\\__, |\\___/|_|  \\__,_|___/\n' +
-'                 |___/                     ';
+  var D = {
+    nombre: 'Jhonn Pether Salas Jimenez',
+    alias: 'SalasJimenez',
+    rol: 'Desarrollador Full Stack · Cloud & DevOps',
+    exp: '3 años de experiencia profesional',
+    github: 'https://github.com/salasjimenez',
+    email: 'Jpsalasjimenez@gmail.com',
+    skills: [
+      ['Lenguajes', 'code', ['TypeScript', 'JavaScript', 'Python', 'Java', 'PHP / Laravel', 'HTML / CSS', 'Vue', 'Odoo']],
+      ['Frameworks', 'layout', ['Angular', 'React Native', 'Vue.js', 'Bootstrap']],
+      ['DevOps y automatización', 'tool', ['Terraform', 'Kubernetes', 'Docker', 'Grafana', 'GitHub', 'GitLab', 'Bash', 'PowerShell', 'n8n', 'Obsidian', 'Codex', 'Claude Code', 'OpenCode', 'GitHub Copilot']],
+      ['Database y Cloud', 'cloud', ['MySQL', 'SQL', 'PostgreSQL', 'Firebase', 'Supabase', 'R Studio', 'Google Cloud', 'AWS', 'Microsoft Azure']],
+      ['Office y soporte', 'brief', ['Word', 'Excel', 'Canva', 'ERP', 'SAP', 'CRM', 'Tickets', 'Soporte técnico N1/N2']]
+    ],
+    experience: [
+      ['Analista de Sistema TI', 'Overal Peru Sac', 'May 2026 – Sep 2026', ''],
+      ['Analista de Programación', 'Devioz', 'Feb 2025 – May 2026', 'Antes: Practicante Pre Profesional Backend (Ene – Mar 2026), desarrollo del sistema IaFinance.'],
+      ['Desarrollador de Sistemas Web', 'Freelance', 'Ago 2023 – Actualidad', ''],
+      ['Soporte Técnico y Coordinador de TI', 'RositaNet', 'Oct 2020 – Feb 2024', '']
+    ],
+    projects: [
+      ['2023', 'Sistema Empresarial ERP'],
+      ['2024', 'Sistema MiaServicios SaaS'],
+      ['2025', 'Software TweetSentimentPipeline'],
+      ['2026', 'Sistema CRM Odoo'],
+      ['2026', 'Website L4D2 Fénix'],
+      ['2026', 'Kiosco PWA'],
+      ['2026', 'Landing pages QfDigitalSolutions']
+    ],
+    certificates: [
+      ['Amazon Web Services (AWS)', [
+        ['AWS Partner: Technical Accredited – Training Badge', '2026'],
+        ['AWS Partner: Generative AI Essentials – Training Badge', '2026'],
+        ['Getting Started with DevOps on AWS', '2026'],
+        ['Fundamentals of Machine Learning and Artificial Intelligence', '2026']]],
+      ['Google Cloud / Google Digital Academy', [
+        ['Google Cloud Computing Foundations Certificate', '2024'],
+        ['Build a Secure Google Cloud Network – Skill Badge', '2024'],
+        ['Implement Load Balancing on Compute Engine – Skill Badge', '2024'],
+        ['Prepare Data for ML APIs on Google Cloud – Skill Badge', '2024'],
+        ['Set Up an App Dev Environment on Google Cloud – Skill Badge', '2024'],
+        ['Cloud Computing (Skillshop)', '2024'],
+        ['Protege tu Negocio: Ciberseguridad en el Teletrabajo (Skillshop)', '2026']]],
+      ['Universidad Autónoma del Perú', [
+        ['Certificación Progresiva: Administrador de Redes y Comunicaciones', '2024'],
+        ['Certificación Progresiva: Java Programming', '2023'],
+        ['Certificación Progresiva: Database Design and Programming with SQL', '2023'],
+        ['Gestión de Calidad – ISO 9001', '2022'],
+        ['Data Analytics con R Studio', '2022'],
+        ['Programa Intensivo en Excel y Power BI', '2022']]]
+    ],
+    events: [
+      ['2025', 'Congreso Internacional: Gestión y Comunicación 5.0'],
+      ['2025', 'Webinar Internacional: Revolución Digital – IA generativa, agentes inteligentes y desafíos de implementación'],
+      ['2025', 'Congreso Internacional Smart Design: Tecnología y Creatividad en la Ingeniería y Arquitectura'],
+      ['2024', 'Webinar: Ciberseguridad en la Era de la Inteligencia Artificial'],
+      ['2024', 'Semana de la Industria 5.0: IA, Empleabilidad y Productividad Empresarial'],
+      ['2024', 'Bootcamp Internacional'],
+      ['2024', 'Congreso Internacional: Tecnologías Emergentes Aplicadas a la Ingeniería y Arquitectura'],
+      ['2024', 'La Inteligencia Artificial: Ángel o Demonio'],
+      ['2023', 'Congreso Internacional de Ingeniería y Arquitectura'],
+      ['2023', 'Webinar Internacional de Ingeniería de Sistemas e Ingeniería de Software'],
+      ['2022', 'Taller de Empleabilidad – Caja Huancayo'],
+      ['2022', 'Congreso Internacional de la Facultad de Ciencias de Gestión'],
+      ['2022', 'Habilidades Digitales'],
+      ['2022', 'Semana de la Ingeniería y Arquitectura'],
+      ['2022', 'Webinar Internacional: Análisis Forense en la Nube']
+    ],
+    interests: ['Backend & Frontend', 'Cloud Computing', 'DevOps', 'Automatización', 'APIs REST', 'Bases de Datos', 'QA Funcional', 'Datos e IA', 'ERP', 'Soporte Técnico']
+  };
 
-    var log = document.getElementById('log');
-    var inp = document.getElementById('inp');
-    var screen = document.getElementById('screen');
-    var win = document.getElementById('win');
-    var hist = [], hi = 0;
+  var art = " ____        _               _ _\n/ ___|  __ _| | __ _ ___    | (_)_ __ ___   ___ _ __   ___ ____\n\\___ \\ / _` | |/ _` / __|_  | | | '_ ` _ \\ / _ \\ '_ \\ / _ \\_  /\n ___) | (_| | | (_| \\__ \\ |_| | | | | | | |  __/ | | |  __// /\n|____/ \\__,_|_|\\__,_|___/\\___/|_|_| |_| |_|\\___|_| |_|\\___/___|\n";
 
-    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-    function add(html, cls) {
-      var el = document.createElement('div');
-      el.className = cls || 'out';
-      el.innerHTML = html;
-      log.appendChild(el);
-      screen.scrollTop = screen.scrollHeight;
-    }
-    function chips(list) {
-      return '<div class="row">' + list.map(function (c) {
-        return '<button class="chip" data-cmd="' + c + '">' + c + '</button>';
-      }).join('') + '</div>';
-    }
+  var log = document.getElementById('log');
+  var inp = document.getElementById('inp');
+  var screen = document.getElementById('screen');
+  var win = document.getElementById('win');
+  var hist = [], hi = 0;
 
-    var C = {
-      help: function () {
-        return '<span class="h">Comandos disponibles</span>\n' +
-          '  <span class="k">about</span>      quién soy\n' +
-          '  <span class="k">skills</span>     tecnologías con las que trabajo\n' +
-          '  <span class="k">projects</span>   proyectos destacados\n' +
-          '  <span class="k">certificates</span> my certifications\n' +
-          '  <span class="k">contact</span>    cómo encontrarme\n' +
-          '  <span class="k">whoami</span>     tu usuario en esta terminal\n' +
-          '  <span class="k">clear</span>      limpiar la pantalla\n' +
-          '<span class="d">Tip: usa ↑ ↓ para recorrer el historial y Tab para autocompletar.</span>';
-      },
-      about: function () {
-        return '<span class="h">' + esc(D.nombre) + '</span> <span class="d">(' + esc(D.alias) + ')</span>\n' +
-          esc(D.rol) + '\n' + esc(D.exp) + '.\n\n' +
-          'Construyo aplicaciones de punta a punta y me gusta llevarlas a producción:\n' +
-          'infraestructura como código, contenedores y despliegues automatizados.';
-      },
-      skills: function () {
-        return Object.keys(D.skills).map(function (k) {
-          return '<span class="y">' + esc(k) + '</span>\n  ' +
-            D.skills[k].map(function (s) { return '<span class="g">▸</span> ' + esc(s); }).join('\n  ');
-        }).join('\n\n');
-      },
-      projects: function () {
-        return D.projects.map(function (p) {
-          return '<div class="proj"><span class="h">' + esc(p.n) + '</span>\n' + esc(p.d) +
-            '\n<a href="' + p.u + '" target="_blank" rel="noopener">ver en GitHub</a></div>';
-        }).join('');
-      },
-      certificates: function () {
-        return D.certificates.map(function (c) {
-          return '<span class="g">✔</span> <span class="h">' + esc(c.n) + '</span>\n   ' + esc(c.i) + ' <span class="d">· ' + esc(c.y) + '</span>';
-        }).join('\n\n');
-      },
-      contact: function () {
-        return D.contacto.map(function (c) {
-          return '<span class="y">' + c[0] + '</span>  <a href="' + c[2] + '" target="_blank" rel="noopener">' + esc(c[1]) + '</a>';
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function add(html, cls) {
+    var el = document.createElement('div');
+    el.className = cls || 'out';
+    el.innerHTML = html;
+    log.appendChild(el);
+    screen.scrollTop = screen.scrollHeight;
+  }
+  function H(icon, t) { return '<span class="h">' + I[icon] + esc(t) + '</span>'; }
+  function tags(list) { return '<div class="tags">' + list.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</div>'; }
+  var chipIcon = { about: 'user', skills: 'code', experience: 'brief', projects: 'folder', certificates: 'award', events: 'cal', contact: 'mail', help: 'help' };
+  function chips(list) {
+    return '<div class="row">' + list.map(function (c) {
+      return '<button class="chip" data-cmd="' + c + '">' + I[chipIcon[c]] + c + '</button>';
+    }).join('') + '</div>';
+  }
+
+  var C = {
+    help: function () {
+      return H('help', 'Comandos disponibles') + '\n' +
+        [['about','user','quién soy'],['skills','code','tecnologías y herramientas'],['experience','brief','experiencia laboral'],
+         ['projects','folder','proyectos'],['certificates','award','my certifications (English)'],['events','cal','congresos y webinars'],
+         ['contact','mail','cómo encontrarme'],['whoami','term','tu usuario'],['clear','x','limpiar pantalla']].map(function (r) {
+          return '  <span class="k">' + I[r[1]] + r[0] + '</span>' + new Array(Math.max(1, 15 - r[0].length)).join(' ') + r[2];
+        }).join('\n') +
+        '\n<span class="d">Tip: ↑ ↓ recorren el historial y Tab autocompleta.</span>';
+    },
+    about: function () {
+      return H('user', D.nombre) + '\n' + esc(D.rol) + ' · ' + esc(D.exp) + '.\n' +
+        'Egresado de Ingeniería de Sistemas — Universidad Autónoma del Perú (pronto bachiller).\n\n' +
+        '<span class="y">' + I.pin + 'Ubicación</span>  Chiclayo · Lima (San Juan de Miraflores)\n' +
+        '<span class="y">' + I.globe + 'Idiomas</span>    Español (nativo) · English (básico/intermedio) · Português (básico)\n\n' +
+        '<span class="y">' + I.code + 'Áreas de interés</span>' + tags(D.interests);
+    },
+    skills: function () {
+      return D.skills.map(function (g) { return '<span class="y">' + I[g[1]] + esc(g[0]) + '</span>' + tags(g[2]); }).join('');
+    },
+    experience: function () {
+      return D.experience.map(function (e) {
+        return H('brief', e[0]) + '\n  ' + esc(e[1]) + ' <span class="d">· ' + esc(e[2]) + '</span>' + (e[3] ? '\n  <span class="d">' + esc(e[3]) + '</span>' : '');
+      }).join('\n\n');
+    },
+    projects: function () {
+      return D.projects.map(function (p) {
+        return '<span class="g">' + I.folder + '</span><span class="d">' + p[0] + '</span>  <span class="h" style="font-weight:500">' + esc(p[1]) + '</span>';
+      }).join('\n') + '\n\n<a href="' + D.github + '" target="_blank" rel="noopener">' + I.git + 'más en GitHub</a>';
+    },
+    certificates: function () {
+      return D.certificates.map(function (g) {
+        return '<span class="y">' + I.award + esc(g[0]) + '</span>\n' + g[1].map(function (c) {
+          return '  <span class="g">' + I.check + '</span>' + esc(c[0]) + ' <span class="d">· ' + c[1] + '</span>';
         }).join('\n');
-      },
-      whoami: function () { return 'visitante'; },
-      clear: function () { log.innerHTML = ''; return null; }
-    };
-    var names = Object.keys(C);
+      }).join('\n\n');
+    },
+    events: function () {
+      return '<span class="y">' + I.cal + 'Congresos y webinars — Universidad Autónoma del Perú</span>\n' + D.events.map(function (e) {
+        return '  <span class="d">' + e[0] + '</span>  ' + esc(e[1]);
+      }).join('\n');
+    },
+    contact: function () {
+      return '<span class="y">' + I.mail + 'Email</span>   <a href="mailto:' + D.email + '">' + esc(D.email) + '</a>\n' +
+        '<span class="y">' + I.git + 'GitHub</span>  <a href="' + D.github + '" target="_blank" rel="noopener">github.com/salasjimenez</a>\n' +
+        '<span class="y">' + I.pin + 'Lugar</span>   Chiclayo · Lima';
+    },
+    whoami: function () { return 'visitante'; },
+    clear: function () { log.innerHTML = ''; return null; }
+  };
+  var names = Object.keys(C);
 
-    function run(raw) {
-      var cmd = raw.trim().toLowerCase();
-      add('<span class="ps"><b>pitxgoras</b><i>@</i>portafolio <i>~</i> %</span> <span class="cmd">' + esc(raw) + '</span>', 'out');
-      if (!cmd) return;
-      hist.push(raw); hi = hist.length;
-      if (C[cmd]) { var r = C[cmd](); if (r !== null) add(r); }
-      else add('zsh: command not found: <span class="y">' + esc(cmd) + '</span>. Escribe <span class="k">help</span> para ver los comandos.');
-    }
+  var PS = '<span class="ps"><b>salasjimenez</b><i>@</i>portafolio <i>~</i> %</span>';
+  function run(raw) {
+    var cmd = raw.trim().toLowerCase();
+    add(PS + ' <span class="cmd">' + esc(raw) + '</span>', 'out');
+    if (!cmd) return;
+    hist.push(raw); hi = hist.length;
+    if (C[cmd]) { var r = C[cmd](); if (r !== null) add(r); }
+    else add('zsh: command not found: <span class="y">' + esc(cmd) + '</span>. Escribe <span class="k">help</span> para ver los comandos.');
+  }
 
-    inp.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') { var v = inp.value; inp.value = ''; run(v); }
-      else if (e.key === 'ArrowUp') { e.preventDefault(); if (hi > 0) inp.value = hist[--hi]; }
-      else if (e.key === 'ArrowDown') { e.preventDefault(); inp.value = hi < hist.length - 1 ? hist[++hi] : (hi = hist.length, ''); }
-      else if (e.key === 'Tab') {
-        e.preventDefault();
-        var m = names.filter(function (n) { return n.indexOf(inp.value.toLowerCase()) === 0; });
-        if (m.length === 1) inp.value = m[0];
-      } else if (e.key === 'l' && e.ctrlKey) { e.preventDefault(); C.clear(); }
-    });
-    screen.addEventListener('click', function (e) {
-      var b = e.target.closest && e.target.closest('[data-cmd]');
-      if (b) { run(b.getAttribute('data-cmd')); inp.focus(); return; }
-      if (!window.getSelection().toString()) inp.focus();
-    });
-    document.getElementById('b-close').onclick = function () { C.clear(); intro(false); inp.focus(); };
-    document.getElementById('b-min').onclick = function () { win.classList.toggle('min'); win.classList.remove('max'); };
-    document.getElementById('b-max').onclick = function () { win.classList.remove('min'); win.classList.toggle('max'); };
+  inp.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { var v = inp.value; inp.value = ''; run(v); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); if (hi > 0) inp.value = hist[--hi]; }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); inp.value = hi < hist.length - 1 ? hist[++hi] : (hi = hist.length, ''); }
+    else if (e.key === 'Tab') {
+      e.preventDefault();
+      var m = names.filter(function (n) { return n.indexOf(inp.value.toLowerCase()) === 0; });
+      if (m.length === 1) inp.value = m[0];
+    } else if (e.key === 'l' && e.ctrlKey) { e.preventDefault(); C.clear(); }
+  });
+  screen.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-cmd]');
+    if (b) { run(b.getAttribute('data-cmd')); inp.focus(); return; }
+    if (!window.getSelection().toString()) inp.focus();
+  });
+  document.getElementById('b-close').onclick = function () { C.clear(); intro(false); inp.focus(); };
+  document.getElementById('b-min').onclick = function () { win.classList.toggle('min'); win.classList.remove('max'); };
+  document.getElementById('b-max').onclick = function () { win.classList.remove('min'); win.classList.toggle('max'); };
 
-    function intro(withLogin) {
-      if (withLogin) add('<span class="d">Last login: ' + new Date().toLocaleString('es-PE') + ' en ttys001</span>');
-      add('<pre class="art" style="margin:0 0 14px">' + esc(art) + '</pre>', 'out');
-      add('Hola, soy <span class="h">' + esc(D.nombre) + '</span> — ' + esc(D.rol) + '.\nEscribe <span class="k">help</span> o toca un comando:');
-      add(chips(['about', 'skills', 'projects', 'certificates', 'contact', 'help']), 'out');
-    }
-    intro(true);
-    inp.focus({ preventScroll: true });
-  })();
-  </script>
+  function intro(withLogin) {
+    if (withLogin) add('<span class="d">Last login: ' + new Date().toLocaleString('es-PE') + ' en ttys001</span>');
+    add('<pre class="art" style="margin:0 0 14px">' + esc(art) + '</pre>', 'out');
+    add('Hola, soy <span class="h">' + esc(D.nombre) + '</span> — ' + esc(D.rol) + '.\nEscribe <span class="k">help</span> o toca un comando:');
+    add(chips(['about', 'skills', 'experience', 'projects', 'certificates', 'events', 'contact', 'help']), 'out');
+  }
+  intro(true);
+  inp.focus({ preventScroll: true });
+})();
+</script>
 </body>
 </html>
