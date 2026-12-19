@@ -1,0 +1,146 @@
+---
+// Layout base: <head>, SEO, fondo de pantalla (webp) y variables/temas de color.
+interface Props { title: string; description: string; image: string; canonical: string; person: object; }
+const { title, description, image, canonical, person } = Astro.props;
+const ld = JSON.stringify(person).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#5b5d63" />
+  <link rel="canonical" href={canonical} />
+  <!-- Vista previa al compartir (WhatsApp, LinkedIn, X...) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={image} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={image} />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231c1c24'/><text x='5' y='22' font-size='16' fill='%2328c840' font-family='monospace'>%3E_</text></svg>" />
+  <script is:inline type="application/ld+json" set:html={ld} />
+  <style is:global>
+    /* ───── Variables y temas (comando `theme`) ───── */
+    :root {
+      --wall: #5b5d63;
+      --win: #1b1c23; --win-rgb: 27,28,35; --bar-a: #3a3b45; --bar-b: #2b2c35; --line: #3a3c48;
+      --txt: #d8dae5; --dim: #9094a8;
+      --green: #5af78e; --blue: #57c7ff; --pink: #ff6ac1; --yellow: #f3f99d; --red: #ff5c57;
+      --bd: #4a4c59; --bar-line: #14151b; --soft: rgba(255,255,255,.03); --scroll: #444654;
+      --mono: "SF Mono", SFMono-Regular, Menlo, Monaco, "Cascadia Mono", Consolas, ui-monospace, monospace;
+      --mb: 28px; --dock: 84px; --px: 0; --py: 0;
+    }
+    html[data-theme="amber"] {
+      --win: #1a1408; --win-rgb: 26,20,8; --txt: #ffcf70; --dim: #b39450; --green: #ffb000; --blue: #ffd166; --pink: #ff9f1c; --yellow: #ffe29a;
+      --line: #4a3a14; --bar-a: #3b2d10; --bar-b: #2a200b; --bd: #5a4618; --bar-line: #120d03; --scroll: #5a4618;
+    }
+    html[data-theme="matrix"] {
+      --win: #060d07; --win-rgb: 6,13,7; --txt: #b8f5c4; --dim: #5a9a69; --green: #39ff6a; --blue: #7dffa8; --pink: #c6ffd2; --yellow: #e5ffa8;
+      --line: #17361c; --bar-a: #12261a; --bar-b: #0c1a10; --bd: #1f4a28; --bar-line: #030804; --scroll: #1f4a28;
+    }
+    html[data-theme="light"] {
+      --win: #f7f7f9; --win-rgb: 247,247,249; --txt: #24262e; --dim: #686c7e; --green: #167a34; --blue: #0b64a8; --pink: #a81f72; --yellow: #7a5c00;
+      --line: #d0d2dc; --bar-a: #efeff3; --bar-b: #dfdfe6; --bd: #c3c5d0; --bar-line: #c9cbd5; --soft: rgba(0,0,0,.04); --scroll: #c3c5d0;
+    }
+    html[data-tone="light"] ::selection { background: rgba(11,100,168,.25); }
+    html[data-theme="dracula"] {
+      --win: #282a36; --win-rgb: 40,42,54; --txt: #f8f8f2; --dim: #7d86b5; --green: #50fa7b; --blue: #8be9fd; --pink: #ff79c6; --yellow: #f1fa8c; --red: #ff5555;
+      --line: #44475a; --bar-a: #44475a; --bar-b: #343746; --bd: #44475a; --bar-line: #242631; --soft: rgba(255,255,255,.03); --scroll: #44475a;
+    }
+    html[data-theme="nord"] {
+      --win: #2e3440; --win-rgb: 46,52,64; --txt: #d8dee9; --dim: #7b88a1; --green: #a3be8c; --blue: #88c0d0; --pink: #b48ead; --yellow: #ebcb8b; --red: #bf616a;
+      --line: #434c5e; --bar-a: #3b4252; --bar-b: #2e3440; --bd: #434c5e; --bar-line: #20242c; --soft: rgba(255,255,255,.03); --scroll: #434c5e;
+    }
+    html[data-theme="solarized-dark"] {
+      --win: #002b36; --win-rgb: 0,43,54; --txt: #93a1a1; --dim: #6d878f; --green: #859900; --blue: #268bd2; --pink: #d33682; --yellow: #b58900; --red: #dc322f;
+      --line: #0b3c49; --bar-a: #073642; --bar-b: #002b36; --bd: #0b3c49; --bar-line: #001e25; --soft: rgba(255,255,255,.03); --scroll: #0b3c49;
+    }
+    html[data-theme="solarized-light"] {
+      --win: #fdf6e3; --win-rgb: 253,246,227; --txt: #586e75; --dim: #7f9097; --green: #6b7f00; --blue: #1f78b8; --pink: #c02a73; --yellow: #9a7000; --red: #dc322f;
+      --line: #ddd6c1; --bar-a: #eee8d5; --bar-b: #e6dfc8; --bd: #ddd6c1; --bar-line: #a19c8c; --soft: rgba(0,0,0,.04); --scroll: #ddd6c1;
+    }
+    html[data-theme="gruvbox"] {
+      --win: #282828; --win-rgb: 40,40,40; --txt: #ebdbb2; --dim: #a1927f; --green: #b8bb26; --blue: #83a598; --pink: #d3869b; --yellow: #fabd2f; --red: #fb4934;
+      --line: #504945; --bar-a: #3c3836; --bar-b: #32302f; --bd: #504945; --bar-line: #232120; --soft: rgba(255,255,255,.03); --scroll: #504945;
+    }
+    html[data-theme="monokai"] {
+      --win: #272822; --win-rgb: 39,40,34; --txt: #f8f8f2; --dim: #8a8670; --green: #a6e22e; --blue: #66d9ef; --pink: #f92672; --yellow: #e6db74; --red: #f92672;
+      --line: #49483e; --bar-a: #3e3d32; --bar-b: #2d2e27; --bd: #49483e; --bar-line: #1f201b; --soft: rgba(255,255,255,.03); --scroll: #49483e;
+    }
+    html[data-theme="tokyo-night"] {
+      --win: #1a1b26; --win-rgb: 26,27,38; --txt: #c0caf5; --dim: #6a73a3; --green: #9ece6a; --blue: #7aa2f7; --pink: #bb9af7; --yellow: #e0af68; --red: #f7768e;
+      --line: #2f334d; --bar-a: #24283b; --bar-b: #1f2335; --bd: #2f334d; --bar-line: #151825; --soft: rgba(255,255,255,.03); --scroll: #2f334d;
+    }
+    html[data-theme="catppuccin"] {
+      --win: #1e1e2e; --win-rgb: 30,30,46; --txt: #cdd6f4; --dim: #8a8fa8; --green: #a6e3a1; --blue: #89b4fa; --pink: #f5c2e7; --yellow: #f9e2af; --red: #f38ba8;
+      --line: #45475a; --bar-a: #313244; --bar-b: #282839; --bd: #45475a; --bar-line: #1c1c27; --soft: rgba(255,255,255,.03); --scroll: #45475a;
+    }
+    html[data-theme="synthwave"] {
+      --win: #241b2f; --win-rgb: 36,27,47; --txt: #f4eefc; --dim: #9c86b8; --green: #72f1b8; --blue: #36f9f6; --pink: #ff7edb; --yellow: #fede5d; --red: #fe4450;
+      --line: #495495; --bar-a: #34294f; --bar-b: #2a2139; --bd: #495495; --bar-line: #1d1727; --soft: rgba(255,255,255,.03); --scroll: #495495;
+    }
+    html[data-theme="ocean"] {
+      --win: #0b1d2a; --win-rgb: 11,29,42; --txt: #cfe8f5; --dim: #6f94a9; --green: #5fd7a7; --blue: #4cc9f0; --pink: #7aa2ff; --yellow: #ffd166; --red: #ff6b6b;
+      --line: #1d4a66; --bar-a: #14354a; --bar-b: #0f283a; --bd: #1d4a66; --bar-line: #0a1c28; --soft: rgba(255,255,255,.03); --scroll: #1d4a66;
+    }
+    html[data-theme="sunset"] {
+      --win: #2a1426; --win-rgb: 42,20,38; --txt: #ffe3d0; --dim: #c0928f; --green: #ffb86b; --blue: #ff8fa3; --pink: #ff5d8f; --yellow: #ffd36e; --red: #ff5d5d;
+      --line: #5a2b4f; --bar-a: #4a2040; --bar-b: #35182f; --bd: #5a2b4f; --bar-line: #251020; --soft: rgba(255,255,255,.03); --scroll: #5a2b4f;
+    }
+    html[data-theme="cyberpunk"] {
+      --win: #0d0221; --win-rgb: 13,2,33; --txt: #f1f1f1; --dim: #8574a8; --green: #0aff9d; --blue: #00e5ff; --pink: #ff2a6d; --yellow: #f9f002; --red: #ff2a6d;
+      --line: #2d1566; --bar-a: #1a0b3a; --bar-b: #12062b; --bd: #2d1566; --bar-line: #0c041e; --soft: rgba(255,255,255,.03); --scroll: #2d1566;
+    }
+    html[data-theme="rose-pine"] {
+      --win: #191724; --win-rgb: 25,23,36; --txt: #e0def4; --dim: #7f7a99; --green: #9ccfd8; --blue: #c4a7e7; --pink: #ebbcba; --yellow: #f6c177; --red: #eb6f92;
+      --line: #403d52; --bar-a: #26233a; --bar-b: #1f1d2e; --bd: #403d52; --bar-line: #151420; --soft: rgba(255,255,255,.03); --scroll: #403d52;
+    }
+    html[data-theme="github-dark"] {
+      --win: #0d1117; --win-rgb: 13,17,23; --txt: #c9d1d9; --dim: #8b949e; --green: #56d364; --blue: #58a6ff; --pink: #db61a2; --yellow: #e3b341; --red: #ff7b72;
+      --line: #30363d; --bar-a: #161b22; --bar-b: #10151c; --bd: #30363d; --bar-line: #0b0e13; --soft: rgba(255,255,255,.03); --scroll: #30363d;
+    }
+    html[data-theme="mint"] {
+      --win: #f2fbf7; --win-rgb: 242,251,247; --txt: #1f3a33; --dim: #5f8277; --green: #0f8a5f; --blue: #1a73b8; --pink: #b0307a; --yellow: #8a6a00; --red: #c0392b;
+      --line: #c6e2d6; --bar-a: #e3f4ec; --bar-b: #d3ece1; --bd: #c6e2d6; --bar-line: #93a59d; --soft: rgba(0,0,0,.04); --scroll: #c6e2d6;
+    }
+    html, body, .win, .bar, .screen { transition: background-color .4s ease, color .4s ease, border-color .4s ease; }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: var(--mono); color: var(--txt); background: var(--wall); overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      padding: calc(var(--mb) + 18px) 16px calc(var(--dock) + 8px); min-height: 100dvh;
+    }
+    ::selection { background: rgba(87,199,255,.35); }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+    /* ───── Fondo de pantalla (webp) con parallax suave ───── */
+    .wall {
+      position: fixed; inset: -28px; z-index: -1; background: var(--wall) var(--wall-img, none) center / cover no-repeat;
+      transform: translate3d(calc(var(--px) * -16px), calc(var(--py) * -10px), 0) scale(1.03);
+      transition: transform .3s ease-out; will-change: transform;
+    }
+    .wall::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,.28)); }
+
+    @media (max-width: 640px) {
+      :root { --mb: 32px; --dock: 0px; }
+      body { padding: calc(var(--mb) + 8px) 8px 8px; }
+      .wall { background-position: 82% center; }
+    }
+    @media (prefers-reduced-motion: reduce) { .wall { transition: none; } }
+  </style>
+</head>
+<body style="--wall-img: url('fondo.webp')">
+  <div class="wall" aria-hidden="true"></div>
+  <slot />
+</body>
+</html>

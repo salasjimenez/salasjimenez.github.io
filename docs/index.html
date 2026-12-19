@@ -1,1530 +1,1879 @@
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-    />
-    <title>SalasJimenez — Portafolio</title>
-    <meta
-      name="description"
-      content="Portafolio de Jhonn Pether Salas Jimenez, desarrollador Full Stack con foco en Cloud y DevOps."
-    />
-    <meta name="theme-color" content="#5b5d63" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;rect width='32' height='32' rx='7' fill='%231c1c24'/&gt;&lt;text x='5' y='22' font-size='16' fill='%2328c840' font-family='monospace'&gt;%3E_&lt;/text&gt;&lt;/svg&gt;"
-    />
-    <style>
-      :root {
-        --wall: #5b5d63;
-        --win: #1b1c23;
-        --bar-a: #3a3b45;
-        --bar-b: #2b2c35;
-        --line: #3a3c48;
-        --txt: #d8dae5;
-        --dim: #9094a8;
-        --green: #5af78e;
-        --blue: #57c7ff;
-        --pink: #ff6ac1;
-        --yellow: #f3f99d;
-        --red: #ff5c57;
-        --mono:
-          "SF Mono", SFMono-Regular, Menlo, Monaco, "Cascadia Mono", Consolas,
-          ui-monospace, monospace;
-        --mb: 28px;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      html,
-      body {
-        height: 100%;
-        margin: 0;
-      }
-      body {
-        font-family: var(--mono);
-        color: var(--txt);
-        background: var(--wall);
-        padding: calc(var(--mb) + 22px) 16px 22px;
-        justify-content: center;
-        align-items: center;
-        min-height: 100dvh;
-        display: flex;
-      }
-      ::selection {
-        background: #57c7ff59;
-      }
-      :focus-visible {
-        outline: 2px solid var(--blue);
-        outline-offset: 2px;
-      }
-      .menubar {
-        height: var(--mb);
-        z-index: 5;
-        -webkit-backdrop-filter: blur(14px);
-        color: #eceef6;
-        background: #1c1c208c;
-        border-bottom: 1px solid #ffffff12;
-        justify-content: space-between;
-        align-items: center;
-        padding: 0 14px;
-        font-size: 12.5px;
-        display: flex;
-        position: fixed;
-        inset: 0 0 auto;
-      }
-      .mb-l,
-      .mb-r {
-        align-items: center;
-        gap: 16px;
-        display: flex;
-      }
-      .mb-l b {
-        font-weight: 700;
-      }
-      .mb-l .logo {
-        color: var(--green);
-        font-weight: 700;
-      }
-      .lang {
-        border: 1px solid #ffffff40;
-        border-radius: 6px;
-        display: flex;
-        overflow: hidden;
-      }
-      .lang button {
-        font: inherit;
-        color: #eceef6;
-        cursor: pointer;
-        background: 0 0;
-        border: 0;
-        min-height: 20px;
-        padding: 2px 9px;
-        font-size: 11.5px;
-      }
-      .lang button[aria-pressed="true"] {
-        color: #1b1c23;
-        background: #ffffffe6;
-        font-weight: 700;
-      }
-      time {
-        color: #eceef6;
-        white-space: nowrap;
-      }
-      .win {
-        width: min(940px, 100%);
-        height: min(680px, calc(100dvh - var(--mb) - 44px));
-        background: var(--win);
-        border: 1px solid #4a4c59;
-        border-radius: 12px;
-        flex-direction: column;
-        transition:
-          width 0.25s,
-          height 0.25s;
-        display: flex;
-        overflow: hidden;
-        box-shadow:
-          0 34px 90px #00000080,
-          inset 0 0 0 1px #ffffff0a,
-          inset 0 1px #ffffff14;
-      }
-      .win.max {
-        width: 100%;
-        height: calc(100dvh - var(--mb) - 44px);
-      }
-      .win.min {
-        height: 40px;
-      }
-      .bar {
-        background: linear-gradient(var(--bar-a), var(--bar-b));
-        user-select: none;
-        border-bottom: 1px solid #14151b;
-        flex: none;
-        align-items: center;
-        height: 40px;
-        padding: 0 14px;
-        display: flex;
-        position: relative;
-      }
-      .dots {
-        z-index: 1;
-        gap: 8px;
-        display: flex;
-      }
-      .dots button {
-        cursor: pointer;
-        border: 0;
-        border-radius: 50%;
-        width: 13px;
-        height: 13px;
-        padding: 0;
-        position: relative;
-        box-shadow: inset 0 0 0 0.5px #00000059;
-      }
-      .dots button:after {
-        font: 700 10px/1 var(--mono);
-        color: #0009;
-        opacity: 0;
-        justify-content: center;
-        align-items: center;
-        display: flex;
-        position: absolute;
-        inset: 0;
-      }
-      .dots:hover button:after,
-      .dots button:focus-visible:after {
-        opacity: 1;
-      }
-      .d-r {
-        background: #ff5f57;
-      }
-      .d-r:after {
-        content: "×";
-        font-size: 12px;
-      }
-      .d-y {
-        background: #febc2e;
-      }
-      .d-y:after {
-        content: "−";
-      }
-      .d-g {
-        background: #28c840;
-      }
-      .d-g:after {
-        content: "+";
-      }
-      .title {
-        text-align: center;
-        color: var(--dim);
-        pointer-events: none;
-        white-space: nowrap;
-        text-overflow: ellipsis;
-        padding: 0 70px;
-        font-size: 12.5px;
-        position: absolute;
-        left: 0;
-        right: 0;
-        overflow: hidden;
-      }
-      .screen {
-        scrollbar-width: thin;
-        scrollbar-color: #444654 transparent;
-        overscroll-behavior: contain;
-        flex: 1;
-        padding: 18px 20px 26px;
-        font-size: 14px;
-        line-height: 1.65;
-        overflow-y: auto;
-      }
-      .win.min .screen {
-        display: none;
-      }
-      .out {
-        white-space: pre-wrap;
-        word-break: break-word;
-        margin: 0 0 12px;
-      }
-      .ps {
-        color: var(--green);
-        white-space: nowrap;
-        text-shadow: 0 0 8px #5af78e40;
-      }
-      .ps b {
-        color: var(--blue);
-        font-weight: 600;
-      }
-      .ps i {
-        color: var(--dim);
-        font-style: normal;
-      }
-      .h {
-        color: var(--pink);
-        font-weight: 600;
-      }
-      .k {
-        color: var(--blue);
-      }
-      .y {
-        color: var(--yellow);
-      }
-      .g {
-        color: var(--green);
-      }
-      .d {
-        color: var(--dim);
-      }
-      a {
-        color: var(--blue);
-        text-underline-offset: 3px;
-      }
-      a:hover {
-        color: var(--green);
-      }
-      .art {
-        color: var(--green);
-        white-space: pre;
-        text-shadow: 0 0 10px #5af78e4d;
-        margin: 0 0 14px;
-        font-size: min(11.5px, 2.63158vw - 1.68421px);
-        line-height: 1.15;
-        overflow-x: auto;
-      }
-      .ic {
-        vertical-align: -0.17em;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 1.8px;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-        width: 1.05em;
-        height: 1.05em;
-        margin-right: 0.45em;
-      }
-      .row {
-        flex-wrap: wrap;
-        gap: 8px;
-        margin: 4px 0 14px;
-        display: flex;
-      }
-      .chip {
-        color: var(--txt);
-        border: 1px solid var(--line);
-        cursor: pointer;
-        background: #ffffff08;
-        border-radius: 7px;
-        min-height: 32px;
-        padding: 4px 11px;
-        font-family: inherit;
-        font-size: 13px;
-      }
-      .chip:hover {
-        border-color: var(--green);
-        color: var(--green);
-      }
-      .tags {
-        flex-wrap: wrap;
-        gap: 6px;
-        margin: 6px 0 14px;
-        display: flex;
-      }
-      .tag {
-        border: 1px solid var(--line);
-        background: #ffffff08;
-        border-radius: 999px;
-        padding: 1px 10px;
-        font-size: 12.5px;
-      }
-      .line {
-        align-items: baseline;
-        gap: 8px;
-        display: flex;
-      }
-      .field {
-        flex: 1;
-        min-width: 0;
-        position: relative;
-      }
-      #mirror {
-        white-space: pre-wrap;
-        word-break: break-all;
-        min-height: 1.65em;
-      }
-      #inp {
-        opacity: 0;
-        width: 100%;
-        height: 100%;
-        font: inherit;
-        color: #0000;
-        background: 0 0;
-        border: 0;
-        padding: 0;
-        font-size: 16px;
-        position: absolute;
-        inset: 0;
-      }
-      .cur {
-        background: var(--green);
-        color: var(--win);
-        animation: 1.1s step-end infinite blink;
-      }
-      .field.off .cur {
-        color: inherit;
-        outline: 1px solid var(--green);
-        outline-offset: -1px;
-        background: 0 0;
-        animation: none;
-      }
-      @keyframes blink {
-        50% {
-          color: inherit;
-          background: 0 0;
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>SalasJimenez — Portafolio · Full Stack, Cloud &amp; DevOps</title><meta name="description" content="Portafolio de Smith Jhonn Arthuro Pether Petherson Salas Jimenez: desarrollador Full Stack con foco en Cloud y DevOps. Navega la terminal para ver proyectos, certificados y contacto."><meta name="theme-color" content="#5b5d63"><link rel="canonical" href="https://salasjimenez.github.io/"><!-- Vista previa al compartir (WhatsApp, LinkedIn, X...) --><meta property="og:type" content="website"><meta property="og:title" content="SalasJimenez — Portafolio · Full Stack, Cloud &amp; DevOps"><meta property="og:description" content="Portafolio de Smith Jhonn Arthuro Pether Petherson Salas Jimenez: desarrollador Full Stack con foco en Cloud y DevOps. Navega la terminal para ver proyectos, certificados y contacto."><meta property="og:url" content="https://salasjimenez.github.io/"><meta property="og:image" content="https://salasjimenez.github.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="SalasJimenez — Portafolio · Full Stack, Cloud &amp; DevOps"><meta name="twitter:description" content="Portafolio de Smith Jhonn Arthuro Pether Petherson Salas Jimenez: desarrollador Full Stack con foco en Cloud y DevOps. Navega la terminal para ver proyectos, certificados y contacto."><meta name="twitter:image" content="https://salasjimenez.github.io/og.png"><link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;rect width='32' height='32' rx='7' fill='%231c1c24'/&gt;&lt;text x='5' y='22' font-size='16' fill='%2328c840' font-family='monospace'&gt;%3E_&lt;/text&gt;&lt;/svg&gt;"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Smith Jhonn Arthuro Pether Petherson Salas Jimenez","alternateName":"SalasJimenez","jobTitle":"Full Stack Developer","url":"https://salasjimenez.github.io/","email":"Jpsalasjimenez@gmail.com","sameAs":["https://github.com/salasjimenez"]}</script><style>:root{--wall:#5b5d63;--win:#1b1c23;--win-rgb:27,28,35;--bar-a:#3a3b45;--bar-b:#2b2c35;--line:#3a3c48;--txt:#d8dae5;--dim:#9094a8;--green:#5af78e;--blue:#57c7ff;--pink:#ff6ac1;--yellow:#f3f99d;--red:#ff5c57;--bd:#4a4c59;--bar-line:#14151b;--soft:#ffffff08;--scroll:#444654;--mono:"SF Mono", SFMono-Regular, Menlo, Monaco, "Cascadia Mono", Consolas, ui-monospace, monospace;--mb:28px;--dock:84px;--px:0;--py:0}html[data-theme=amber]{--win:#1a1408;--win-rgb:26,20,8;--txt:#ffcf70;--dim:#b39450;--green:#ffb000;--blue:#ffd166;--pink:#ff9f1c;--yellow:#ffe29a;--line:#4a3a14;--bar-a:#3b2d10;--bar-b:#2a200b;--bd:#5a4618;--bar-line:#120d03;--scroll:#5a4618}html[data-theme=matrix]{--win:#060d07;--win-rgb:6,13,7;--txt:#b8f5c4;--dim:#5a9a69;--green:#39ff6a;--blue:#7dffa8;--pink:#c6ffd2;--yellow:#e5ffa8;--line:#17361c;--bar-a:#12261a;--bar-b:#0c1a10;--bd:#1f4a28;--bar-line:#030804;--scroll:#1f4a28}html[data-theme=light]{--win:#f7f7f9;--win-rgb:247,247,249;--txt:#24262e;--dim:#686c7e;--green:#167a34;--blue:#0b64a8;--pink:#a81f72;--yellow:#7a5c00;--line:#d0d2dc;--bar-a:#efeff3;--bar-b:#dfdfe6;--bd:#c3c5d0;--bar-line:#c9cbd5;--soft:#0000000a;--scroll:#c3c5d0}html[data-tone=light] ::selection{background:#0b64a840}html[data-theme=dracula]{--win:#282a36;--win-rgb:40,42,54;--txt:#f8f8f2;--dim:#7d86b5;--green:#50fa7b;--blue:#8be9fd;--pink:#ff79c6;--yellow:#f1fa8c;--red:#f55;--line:#44475a;--bar-a:#44475a;--bar-b:#343746;--bd:#44475a;--bar-line:#242631;--soft:#ffffff08;--scroll:#44475a}html[data-theme=nord]{--win:#2e3440;--win-rgb:46,52,64;--txt:#d8dee9;--dim:#7b88a1;--green:#a3be8c;--blue:#88c0d0;--pink:#b48ead;--yellow:#ebcb8b;--red:#bf616a;--line:#434c5e;--bar-a:#3b4252;--bar-b:#2e3440;--bd:#434c5e;--bar-line:#20242c;--soft:#ffffff08;--scroll:#434c5e}html[data-theme=solarized-dark]{--win:#002b36;--win-rgb:0,43,54;--txt:#93a1a1;--dim:#6d878f;--green:#859900;--blue:#268bd2;--pink:#d33682;--yellow:#b58900;--red:#dc322f;--line:#0b3c49;--bar-a:#073642;--bar-b:#002b36;--bd:#0b3c49;--bar-line:#001e25;--soft:#ffffff08;--scroll:#0b3c49}html[data-theme=solarized-light]{--win:#fdf6e3;--win-rgb:253,246,227;--txt:#586e75;--dim:#7f9097;--green:#6b7f00;--blue:#1f78b8;--pink:#c02a73;--yellow:#9a7000;--red:#dc322f;--line:#ddd6c1;--bar-a:#eee8d5;--bar-b:#e6dfc8;--bd:#ddd6c1;--bar-line:#a19c8c;--soft:#0000000a;--scroll:#ddd6c1}html[data-theme=gruvbox]{--win:#282828;--win-rgb:40,40,40;--txt:#ebdbb2;--dim:#a1927f;--green:#b8bb26;--blue:#83a598;--pink:#d3869b;--yellow:#fabd2f;--red:#fb4934;--line:#504945;--bar-a:#3c3836;--bar-b:#32302f;--bd:#504945;--bar-line:#232120;--soft:#ffffff08;--scroll:#504945}html[data-theme=monokai]{--win:#272822;--win-rgb:39,40,34;--txt:#f8f8f2;--dim:#8a8670;--green:#a6e22e;--blue:#66d9ef;--pink:#f92672;--yellow:#e6db74;--red:#f92672;--line:#49483e;--bar-a:#3e3d32;--bar-b:#2d2e27;--bd:#49483e;--bar-line:#1f201b;--soft:#ffffff08;--scroll:#49483e}html[data-theme=tokyo-night]{--win:#1a1b26;--win-rgb:26,27,38;--txt:#c0caf5;--dim:#6a73a3;--green:#9ece6a;--blue:#7aa2f7;--pink:#bb9af7;--yellow:#e0af68;--red:#f7768e;--line:#2f334d;--bar-a:#24283b;--bar-b:#1f2335;--bd:#2f334d;--bar-line:#151825;--soft:#ffffff08;--scroll:#2f334d}html[data-theme=catppuccin]{--win:#1e1e2e;--win-rgb:30,30,46;--txt:#cdd6f4;--dim:#8a8fa8;--green:#a6e3a1;--blue:#89b4fa;--pink:#f5c2e7;--yellow:#f9e2af;--red:#f38ba8;--line:#45475a;--bar-a:#313244;--bar-b:#282839;--bd:#45475a;--bar-line:#1c1c27;--soft:#ffffff08;--scroll:#45475a}html[data-theme=synthwave]{--win:#241b2f;--win-rgb:36,27,47;--txt:#f4eefc;--dim:#9c86b8;--green:#72f1b8;--blue:#36f9f6;--pink:#ff7edb;--yellow:#fede5d;--red:#fe4450;--line:#495495;--bar-a:#34294f;--bar-b:#2a2139;--bd:#495495;--bar-line:#1d1727;--soft:#ffffff08;--scroll:#495495}html[data-theme=ocean]{--win:#0b1d2a;--win-rgb:11,29,42;--txt:#cfe8f5;--dim:#6f94a9;--green:#5fd7a7;--blue:#4cc9f0;--pink:#7aa2ff;--yellow:#ffd166;--red:#ff6b6b;--line:#1d4a66;--bar-a:#14354a;--bar-b:#0f283a;--bd:#1d4a66;--bar-line:#0a1c28;--soft:#ffffff08;--scroll:#1d4a66}html[data-theme=sunset]{--win:#2a1426;--win-rgb:42,20,38;--txt:#ffe3d0;--dim:#c0928f;--green:#ffb86b;--blue:#ff8fa3;--pink:#ff5d8f;--yellow:#ffd36e;--red:#ff5d5d;--line:#5a2b4f;--bar-a:#4a2040;--bar-b:#35182f;--bd:#5a2b4f;--bar-line:#251020;--soft:#ffffff08;--scroll:#5a2b4f}html[data-theme=cyberpunk]{--win:#0d0221;--win-rgb:13,2,33;--txt:#f1f1f1;--dim:#8574a8;--green:#0aff9d;--blue:#00e5ff;--pink:#ff2a6d;--yellow:#f9f002;--red:#ff2a6d;--line:#2d1566;--bar-a:#1a0b3a;--bar-b:#12062b;--bd:#2d1566;--bar-line:#0c041e;--soft:#ffffff08;--scroll:#2d1566}html[data-theme=rose-pine]{--win:#191724;--win-rgb:25,23,36;--txt:#e0def4;--dim:#7f7a99;--green:#9ccfd8;--blue:#c4a7e7;--pink:#ebbcba;--yellow:#f6c177;--red:#eb6f92;--line:#403d52;--bar-a:#26233a;--bar-b:#1f1d2e;--bd:#403d52;--bar-line:#151420;--soft:#ffffff08;--scroll:#403d52}html[data-theme=github-dark]{--win:#0d1117;--win-rgb:13,17,23;--txt:#c9d1d9;--dim:#8b949e;--green:#56d364;--blue:#58a6ff;--pink:#db61a2;--yellow:#e3b341;--red:#ff7b72;--line:#30363d;--bar-a:#161b22;--bar-b:#10151c;--bd:#30363d;--bar-line:#0b0e13;--soft:#ffffff08;--scroll:#30363d}html[data-theme=mint]{--win:#f2fbf7;--win-rgb:242,251,247;--txt:#1f3a33;--dim:#5f8277;--green:#0f8a5f;--blue:#1a73b8;--pink:#b0307a;--yellow:#8a6a00;--red:#c0392b;--line:#c6e2d6;--bar-a:#e3f4ec;--bar-b:#d3ece1;--bd:#c6e2d6;--bar-line:#93a59d;--soft:#0000000a;--scroll:#c6e2d6}html,body,.win,.bar,.screen{transition:background-color .4s,color .4s,border-color .4s}*{box-sizing:border-box}html,body{height:100%;margin:0}body{font-family:var(--mono);color:var(--txt);background:var(--wall);padding:calc(var(--mb) + 18px) 16px calc(var(--dock) + 8px);justify-content:center;align-items:center;min-height:100dvh;display:flex;overflow:hidden}::selection{background:#57c7ff59}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.wall{z-index:-1;background:var(--wall) var(--wall-img,none) center / cover no-repeat;transform:translate3d(calc(var(--px) * -16px), calc(var(--py) * -10px), 0) scale(1.03);will-change:transform;transition:transform .3s ease-out;position:fixed;inset:-28px}.wall:after{content:"";background:radial-gradient(#0000 50%,#00000047);position:absolute;inset:0}@media (width<=640px){:root{--mb:32px;--dock:0px}body{padding:calc(var(--mb) + 8px) 8px 8px}.wall{background-position:82%}}@media (prefers-reduced-motion:reduce){.wall{transition:none}}.menubar{height:var(--mb);z-index:8;-webkit-backdrop-filter:blur(16px)saturate(1.4);color:#eceef6;background:#1c1c2080;border-bottom:1px solid #ffffff14;justify-content:space-between;align-items:center;padding:0 14px;font-size:12.5px;animation:.6s both mbIn;display:flex;position:fixed;inset:0 0 auto}.mb-l,.mb-r{align-items:center;gap:16px;display:flex}.mb-l b{font-weight:700}.mb-l .logo{color:#5af78e;font-weight:700}.lang{border:1px solid #ffffff47;border-radius:6px;display:flex;overflow:hidden}.lang button{font:inherit;color:#eceef6;cursor:pointer;background:0 0;border:0;min-height:20px;padding:2px 9px;font-size:11.5px;transition:background .2s,color .2s,transform .15s}.lang button:hover{background:#ffffff2e}.lang button:active{transform:scale(.92)}.lang button[aria-pressed=true]{color:#1b1c23;background:#ffffffeb;font-weight:700}.menubar time{color:#eceef6;white-space:nowrap}@keyframes mbIn{0%{transform:translateY(-100%)}}@media (width<=640px){.mb-l span,.mb-l b{display:none}.lang button{min-height:24px;padding:2px 11px}}@media (prefers-reduced-motion:reduce){.menubar{animation:none}}.win{width:min(940px,100%);height:min(680px, calc(100dvh - var(--mb) - var(--dock) - 36px));background:rgba(var(--win-rgb), .84);-webkit-backdrop-filter:blur(22px)saturate(1.3);border:1px solid var(--bd);visibility:visible;transform:translate(var(--dx,0px), var(--dy,0px));border-radius:12px;flex-direction:column;transition:width .3s,height .3s,transform .4s cubic-bezier(.2,.9,.25,1.05),opacity .3s,background .3s;animation:.7s cubic-bezier(.2,.9,.25,1.05) backwards winIn;display:flex;position:relative;overflow:hidden;box-shadow:0 34px 90px #00000080,inset 0 0 0 1px #ffffff0a,inset 0 1px #ffffff14}.win.max{width:100%;height:calc(100dvh - var(--mb) - var(--dock) - 36px);transform:none}.win.dragging{user-select:none;transition:none}.win.gone{transform:translate(var(--dx,0px), calc(var(--dy,0px) + 46vh)) scale(.12);opacity:0;visibility:hidden;pointer-events:none;transform-origin:bottom;transition:transform .4s cubic-bezier(.5,0,.75,.4),opacity .3s,visibility 0s .4s}@keyframes winIn{0%{opacity:0;transform:translateY(24px)scale(.93)}}.bar{background:linear-gradient(var(--bar-a), var(--bar-b));border-bottom:1px solid var(--bar-line);user-select:none;cursor:grab;touch-action:none;flex:none;align-items:center;height:40px;padding:0 14px;display:flex;position:relative}.win.dragging .bar{cursor:grabbing}.dots{z-index:1;gap:8px;display:flex}.dots button{cursor:pointer;border:0;border-radius:50%;width:13px;height:13px;padding:0;transition:transform .15s;position:relative;box-shadow:inset 0 0 0 .5px #00000059}.dots button:hover{transform:scale(1.18)}.dots button:after{font:700 10px/1 var(--mono);color:#0009;opacity:0;justify-content:center;align-items:center;display:flex;position:absolute;inset:0}.dots:hover button:after,.dots button:focus-visible:after{opacity:1}.d-r{background:#ff5f57}.d-r:after{content:"×";font-size:12px}.d-y{background:#febc2e}.d-y:after{content:"−"}.d-g{background:#28c840}.d-g:after{content:"+"}.title{text-align:center;color:var(--dim);pointer-events:none;white-space:nowrap;text-overflow:ellipsis;padding:0 70px;font-size:12.5px;position:absolute;left:0;right:0;overflow:hidden}#fx{opacity:0;pointer-events:none;width:100%;height:calc(100% - 40px);transition:opacity .6s;position:absolute;inset:40px 0 0}#fx.on{opacity:.3}.screen{z-index:1;scrollbar-width:thin;scrollbar-color:var(--scroll) transparent;overscroll-behavior:contain;flex:1;padding:18px 20px 26px;font-size:14px;line-height:1.65;position:relative;overflow-y:auto}.out{white-space:pre-wrap;word-break:break-word;margin:0 0 12px;animation:.38s both rise}.nf{white-space:pre;word-break:normal;overflow-x:auto}.ps{color:var(--green);white-space:nowrap;text-shadow:0 0 8px #5af78e40}.ps b{color:var(--blue);font-weight:600}.ps i{color:var(--dim);font-style:normal}.h{color:var(--pink);font-weight:600}.k{color:var(--blue)}.y{color:var(--yellow)}.g{color:var(--green)}.d{color:var(--dim)}a{color:var(--blue);text-underline-offset:3px;transition:color .15s,text-shadow .15s}a:hover{color:var(--green);text-shadow:0 0 10px}.art{background:linear-gradient(90deg, var(--green), var(--blue), var(--pink), var(--yellow), var(--green));-webkit-text-fill-color:transparent;color:#0000;white-space:pre;filter:drop-shadow(0 0 8px color-mix(in srgb, var(--green) 45%, transparent));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;margin:0 0 14px;font-size:min(11.5px,2.63158vw - 1.68421px);line-height:1.15;animation:9s linear infinite flow;overflow-x:auto}html[data-tone=light] .ps{text-shadow:none}html[data-tone=light] .art{filter:none}.ic{vertical-align:-.17em;fill:none;stroke:currentColor;stroke-width:1.8px;stroke-linecap:round;stroke-linejoin:round;width:1.05em;height:1.05em;margin-right:.45em}.spin{width:1em;display:inline-block}.row{flex-wrap:wrap;gap:8px;margin:4px 0 14px;display:flex}.chip{color:var(--txt);background:var(--soft);border:1px solid var(--line);cursor:pointer;min-height:32px;animation:.45s cubic-bezier(.2,.9,.3,1.3) both pop;animation-delay:calc(var(--i,0) * 50ms);border-radius:8px;padding:4px 11px;font-family:inherit;font-size:13px;transition:transform .18s cubic-bezier(.2,.9,.3,1.4),border-color .2s,color .2s,box-shadow .2s,background .2s;position:relative;overflow:hidden}.chip:hover{border-color:var(--green);color:var(--green);box-shadow:0 8px 20px -8px var(--green);background:color-mix(in srgb, var(--green) 10%, transparent);transform:translateY(-3px)scale(1.05)}.chip:hover .ic{animation:.5s wiggle}.chip:active{transform:translateY(0)scale(.93)}.chip.on{border-color:var(--green);color:var(--green);box-shadow:0 0 0 1px var(--green) inset}.chip.on:after{content:"";pointer-events:none;background:linear-gradient(100deg,#0000 30%,#ffffff59 50%,#0000 70%);animation:1s sheen;position:absolute;inset:0;transform:translate(-120%)}.chip.mini{border-radius:6px;min-height:22px;margin-left:6px;padding:0 8px;font-size:11.5px}.rip{opacity:.35;pointer-events:none;background:currentColor;border-radius:50%;width:120px;height:120px;margin:-60px 0 0 -60px;animation:.6s ease-out forwards rip;position:absolute;transform:scale(0)}.tags{flex-wrap:wrap;gap:6px;margin:6px 0 14px;display:flex}.tag{--tc:var(--blue);border:1px solid color-mix(in srgb, var(--tc) 45%, var(--line));color:color-mix(in srgb, var(--tc) 72%, var(--txt));background:color-mix(in srgb, var(--tc) 7%, transparent);animation:.4s cubic-bezier(.2,.9,.3,1.3) both pop;animation-delay:calc(var(--i,0) * 32ms);cursor:default;border-radius:999px;padding:1px 10px;font-size:12.5px;transition:transform .18s cubic-bezier(.2,.9,.3,1.5),border-color .2s,color .2s,background .2s,box-shadow .2s}.tag:hover{border-color:var(--tc);color:var(--tc);box-shadow:0 6px 18px -6px var(--tc);background:color-mix(in srgb, var(--tc) 16%, transparent);transform:translateY(-3px)rotate(-2deg)scale(1.1)}.cc0{color:var(--green)}.cc1{color:var(--blue)}.cc2{color:var(--pink)}.cc3{color:var(--yellow)}.cc4{color:var(--red)}.n{color:var(--yellow)}.grad,html.fx-rainbow .h{background:linear-gradient(90deg, var(--pink), var(--blue), var(--green), var(--yellow), var(--pink));-webkit-text-fill-color:transparent;color:#0000;background-size:300% 100%;-webkit-background-clip:text;background-clip:text;animation:7s linear infinite flow}.tw-cur{vertical-align:text-bottom;background:var(--green);width:.55em;height:1.15em;box-shadow:0 0 8px var(--green);margin-left:1px;animation:1s step-end infinite blink;display:inline-block}html.fx-glow .screen{text-shadow:0 0 7px color-mix(in srgb, var(--txt) 35%, transparent)}html.fx-glow .screen .g,html.fx-glow .screen .k,html.fx-glow .screen .y,html.fx-glow .screen .h,html.fx-glow .screen .tag{text-shadow:0 0 11px}html.fx-crt .win:after{content:"";z-index:3;pointer-events:none;mix-blend-mode:multiply;background:repeating-linear-gradient(#00000038 0 1px,#0000 1px 3px),radial-gradient(#0000 55%,#0000006b);animation:5s infinite flicker;position:absolute;inset:0}html.fx-crt .screen{filter:contrast(1.06)saturate(1.18)}#confetti{z-index:30;pointer-events:none;width:100vw;height:100vh;position:fixed;inset:0}.line{align-items:baseline;gap:8px;display:flex}.field{flex:1;min-width:0;position:relative}#mirror{white-space:pre-wrap;word-break:break-all;min-height:1.65em}#inp{opacity:0;width:100%;height:100%;font:inherit;color:#0000;background:0 0;border:0;padding:0;font-size:16px;position:absolute;inset:0}.cur{background:var(--green);color:var(--win);animation:1.1s step-end infinite blink}.ghost{color:var(--dim);opacity:.55}.field.off .cur{color:inherit;outline:1px solid var(--green);outline-offset:-1px;background:0 0;animation:none}.toast{top:calc(var(--mb) + 12px);z-index:9;max-width:calc(100vw - 32px);color:var(--txt);background:rgba(var(--win-rgb), .92);border:1px solid var(--green);opacity:0;pointer-events:none;border-radius:10px;padding:8px 14px;font-size:13px;transition:transform .3s cubic-bezier(.2,.9,.3,1.2),opacity .25s;position:fixed;right:16px;transform:translate(24px);box-shadow:0 10px 30px #0006}.toast.show{opacity:1;transform:none}.sr{clip:rect(0 0 0 0);white-space:nowrap;width:1px;height:1px;position:absolute;overflow:hidden}noscript p{padding:20px;font-size:14px}@keyframes blink{50%{color:inherit;box-shadow:none;background:0 0}}@keyframes flow{to{background-position:300% 0}}@keyframes flicker{0%,to{opacity:.92}45%{opacity:1}92%{opacity:.72}}@keyframes rise{0%{opacity:0;transform:translateY(8px)}}@keyframes pop{0%{opacity:0;transform:scale(.6)translateY(6px)}}@keyframes wiggle{25%{transform:rotate(-14deg)scale(1.15)}60%{transform:rotate(10deg)scale(1.15)}}@keyframes sheen{to{transform:translate(120%)}}@keyframes rip{to{opacity:0;transform:scale(1)}}@keyframes glow{to{text-shadow:0 0 18px #5af78e8c}}@media (width<=640px){.win,.win.max{height:calc(100dvh - var(--mb) - 16px);border-radius:10px;transform:none}.bar{cursor:default}.screen{padding:14px;font-size:13px}.title{display:none}.chip{min-height:38px;font-size:13.5px}}@media (prefers-reduced-motion:reduce){.win,.out,.chip,.tag,.art,.cur,.toast,.grad,.tw-cur,html.fx-crt .win:after{transition:none!important;animation:none!important}.chip:hover,.tag:hover{transform:none}}.dock{z-index:7;-webkit-backdrop-filter:blur(20px)saturate(1.5);background:#ffffff29;border:1px solid #ffffff42;border-radius:20px;align-items:flex-end;gap:10px;padding:8px 12px;animation:.7s cubic-bezier(.2,.9,.25,1.1) .25s backwards dockIn;display:flex;position:fixed;bottom:10px;left:50%;transform:translate(-50%);box-shadow:0 14px 40px #00000059}.dk{cursor:pointer;color:#fff;background:linear-gradient(145deg, var(--c1), var(--c2));transform-origin:bottom;border:0;border-radius:12px;place-items:center;width:46px;height:46px;padding:0;transition:transform .14s ease-out;display:grid;position:relative;box-shadow:0 4px 10px #00000059,inset 0 1px #ffffff4d}.dk .ic{stroke-width:1.7px;width:24px;height:24px;margin:0}.dk[data-dk=terminal]{color:#5af78e}.dk:after{content:attr(data-tip);white-space:nowrap;opacity:0;pointer-events:none;color:#fff;background:#14141ae0;border-radius:7px;padding:3px 9px;font-size:12px;transition:all .18s;position:absolute;bottom:calc(100% + 12px);left:50%;transform:translate(-50%)translateY(6px)}.dk:hover:after,.dk:focus-visible:after{opacity:1;transform:translate(-50%)translateY(0)}.dk[data-dk=terminal]:before{content:"";background:#fff;border-radius:50%;width:5px;height:5px;margin-left:-2.5px;transition:opacity .2s;position:absolute;bottom:-7px;left:50%}.dock.closed .dk[data-dk=terminal]:before{opacity:0}.dk.bounce{animation:.6s bounce}@keyframes bounce{0%,to{translate:0}30%{translate:0 -18px}55%{translate:0}75%{translate:0 -7px}}@keyframes dockIn{0%{opacity:0;transform:translate(-50%)translateY(120%)}}@media (width<=640px){.dock{display:none}}@media (prefers-reduced-motion:reduce){.dock,.dk.bounce{animation:none}.dk{transition:none}}.tp-backdrop{z-index:20;-webkit-backdrop-filter:blur(6px);background:#08080c73;place-items:center;padding:16px;display:none;position:fixed;inset:0}.tp-backdrop.open{animation:.25s both tpFade;display:grid}.tp{background:rgba(var(--win-rgb), .95);width:min(780px,100%);max-height:min(660px,100dvh - 32px);color:var(--txt);border:1px solid var(--bd);scrollbar-width:thin;scrollbar-color:var(--scroll) transparent;border-radius:14px;padding:18px 18px 16px;font-size:13px;animation:.4s cubic-bezier(.2,.9,.25,1.15) both tpIn;overflow-y:auto;box-shadow:0 30px 80px #0000008c}.tp-head{justify-content:space-between;align-items:center;display:flex}.tp h2{color:var(--pink);margin:0;font-size:15px}.tp h3{letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:16px 0 8px;font-size:11.5px}.tp-x{border:1px solid var(--line);background:var(--soft);width:28px;height:28px;color:var(--txt);font:700 16px/1 var(--mono);cursor:pointer;border-radius:50%;transition:transform .2s,border-color .2s,color .2s}.tp-x:hover{border-color:var(--red);color:var(--red);transform:rotate(90deg)scale(1.1)}.tp-grid{grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:10px;display:grid}.sw{border:1px solid var(--line);background:var(--soft);color:var(--txt);font:inherit;text-align:left;cursor:pointer;animation:.45s cubic-bezier(.2,.9,.3,1.3) both pop;animation-delay:calc(var(--i,0) * 26ms);border-radius:11px;padding:7px;transition:transform .22s cubic-bezier(.2,.9,.3,1.4),border-color .2s,box-shadow .2s;position:relative}.sw:hover,.sw:focus-visible{border-color:var(--c1);box-shadow:0 14px 28px -14px var(--c1);transform:translateY(-4px)rotate(-1deg)scale(1.05)}.sw[aria-pressed=true]{border-color:var(--green);box-shadow:0 0 0 2px var(--green) inset}.sw[aria-pressed=true]:after{content:"✔";color:var(--c1);text-shadow:0 0 6px var(--b);font-size:11px;position:absolute;top:6px;right:8px}.sw .pv{background:var(--b);border:1px solid #80808047;border-radius:7px;flex-direction:column;gap:5px;height:56px;padding:8px 9px;display:flex}.sw .pv i{border-radius:3px;height:5px;display:block}.sw .nm{white-space:nowrap;text-overflow:ellipsis;margin-top:6px;font-size:12px;display:block;overflow:hidden}.tp-cols{grid-template-columns:1fr 1fr;gap:0 22px;display:grid}.tp-row{flex-wrap:wrap;align-items:center;gap:10px;display:flex}.tp-presets{margin-top:8px}.tp-toggles{gap:8px;display:grid}.tg{cursor:pointer;user-select:none;align-items:center;gap:10px;display:flex}.tg input{-webkit-appearance:none;appearance:none;background:var(--line);cursor:pointer;border-radius:999px;width:36px;height:20px;margin:0;transition:background .25s;position:relative}.tg input:after{content:"";background:var(--txt);border-radius:50%;width:16px;height:16px;transition:transform .28s cubic-bezier(.2,.9,.3,1.4);position:absolute;top:2px;left:2px}.tg input:checked{background:var(--green)}.tg input:checked:after{background:var(--win);transform:translate(16px)}.pb{font:inherit;color:var(--txt);background:var(--soft);border:1px solid var(--line);cursor:pointer;border-radius:8px;min-height:30px;padding:4px 12px;font-size:12px;transition:transform .18s cubic-bezier(.2,.9,.3,1.4),border-color .2s,color .2s}.pb:hover,.pb[aria-pressed=true]{border-color:var(--green);color:var(--green);transform:translateY(-2px)}.pb:active{transform:scale(.94)}#tp-accent{border:1px solid var(--line);cursor:pointer;background:0 0;border-radius:8px;width:44px;height:30px;padding:0}#tp-speed{min-width:160px;accent-color:var(--green);flex:1}#tp-speed-out{min-width:110px;color:var(--yellow)}.tp-foot{justify-content:flex-end;margin-top:16px;display:flex}@keyframes tpFade{0%{opacity:0}}@keyframes tpIn{0%{opacity:0;transform:translateY(18px)scale(.94)}}@media (width<=640px){.tp-cols{grid-template-columns:1fr}.tp-grid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}}@media (prefers-reduced-motion:reduce){.tp,.tp-backdrop.open,.sw{transition:none!important;animation:none!important}}
+</style></head><body style="--wall-img: url('fondo.webp')"><div class="wall" aria-hidden="true"></div><header class="menubar"><div class="mb-l" aria-hidden="true"><span class="logo">&gt;_</span><b>Terminal</b><span>Shell</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span></div><div class="mb-r"><div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-l="es" aria-pressed="true">ES</button><button type="button" data-l="en" aria-pressed="false">EN</button></div><time id="clock"></time></div></header><main class="win" id="win" aria-label="Terminal"><div class="bar"><div class="dots"><button type="button" class="d-r" id="b-close" aria-label="Limpiar terminal" title="Clear"></button><button type="button" class="d-y" id="b-min" aria-label="Minimizar" title="Minimize"></button><button type="button" class="d-g" id="b-max" aria-label="Maximizar" title="Zoom"></button></div><div class="title">SalasJimenez — -zsh — 100×30</div></div><canvas id="fx" aria-hidden="true"></canvas><div class="screen" id="screen"><div id="log"></div><noscript><p>SalasJimenez — Full Stack · Cloud &amp; DevOps<br>Jpsalasjimenez@gmail.com · <a href="https://github.com/salasjimenez">https://github.com/salasjimenez</a></p></noscript><label class="line" for="inp"><span class="ps"><b>salasjimenez</b><i>@</i>portafolio <i>~</i> %</span><span class="field" id="field"><span id="mirror" aria-hidden="true"></span><input id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Escribe un comando"></span></label></div></main><canvas id="confetti" aria-hidden="true"></canvas><div class="toast" id="toast" role="status" aria-live="polite"></div><div class="sr" id="sr" role="status" aria-live="polite"></div><nav class="dock" id="dock" aria-label="Dock"></nav><div class="tp-backdrop" id="tp" aria-hidden="true"><section class="tp" role="dialog" aria-modal="true" aria-labelledby="tp-title"><header class="tp-head"><h2 id="tp-title">Temas y apariencia</h2><button type="button" class="tp-x" id="tp-close" aria-label="Cerrar">×</button></header><h3 id="tp-h-themes">Temas</h3><div class="tp-grid" id="tp-grid"></div><div class="tp-cols"><div><h3 id="tp-h-fx">Efectos</h3><div class="tp-toggles" id="tp-fx"></div></div><div><h3 id="tp-h-accent">Color de acento</h3><div class="tp-row"><input type="color" id="tp-accent" value="#5af78e" aria-label="Color de acento"><button type="button" class="pb" id="tp-accent-reset">Restablecer</button></div></div></div><h3 id="tp-h-speed">Velocidad de escritura</h3><div class="tp-row"><input type="range" id="tp-speed" min="0" max="60" step="1" aria-labelledby="tp-h-speed"><output id="tp-speed-out" for="tp-speed"></output></div><div class="tp-row tp-presets" id="tp-presets"></div><footer class="tp-foot"><button type="button" class="pb" id="tp-random">Aleatorio</button></footer></section></div><script type="application/json" id="pt-data">{"D":{"typing":{"speed":14,"max":4000},"nombre":"Smith Jhonn Arthuro Pether Petherson Salas Jimenez","rol":["Desarrollador Full Stack · Cloud & DevOps","Full Stack Developer · Cloud & DevOps"],"exp":["3 años de experiencia profesional","3 years of professional experience"],"edu":["Ingeniería de Sistemas — Universidad Autónoma del Perú (egresado, pronto bachiller)","Systems Engineering — Universidad Autónoma del Perú (graduated, bachelor’s degree pending)"],"langs":["Español (nativo) · English (básico/intermedio) · Português (básico)","Spanish (native) · English (basic/intermediate) · Portuguese (basic)"],"lugar":"Chiclayo · Lima (San Juan de Miraflores)","github":"https://github.com/salasjimenez","email":"Jpsalasjimenez@gmail.com","phone":"+51 914 491 874","tel":"+51914491874","wa":"https://wa.me/51914491874","links":{"linkedin":null,"credly":null},"interests":[["Backend & Frontend","Backend & Frontend"],["Cloud Computing","Cloud Computing"],["DevOps","DevOps"],["Automatización","Automation"],["APIs REST","REST APIs"],["Bases de Datos","Databases"],["QA Funcional","Functional QA"],["Datos e IA","Data & AI"],["ERP","ERP"],["Soporte Técnico","Technical Support"]],"skills":[[["Lenguajes","Languages"],"code",["TypeScript","JavaScript","Python","Java","PHP / Laravel","HTML / CSS","Vue","Odoo"]],[["Frameworks","Frameworks"],"layout",["Angular","React Native","Vue.js","Bootstrap"]],[["DevOps y automatización","DevOps & automation"],"tool",["Terraform","Kubernetes","Docker","Grafana","GitHub","GitLab","Bash","PowerShell","n8n","Obsidian","Codex","Claude Code","OpenCode","GitHub Copilot"]],[["Database y Cloud","Database & Cloud"],"cloud",["MySQL","SQL","PostgreSQL","Firebase","Supabase","R Studio","Google Cloud","AWS","Microsoft Azure"]],[["Office y soporte","Office & support"],"brief",["Word","Excel","Canva","ERP","SAP","CRM","Tickets",["Soporte técnico N1/N2","Technical support L1/L2"]]]],"experience":[{"r":["Analista de Sistema TI","Systems IT Analyst"],"o":"Overal Peru Sac","d":["May 2026 – Sep 2026","May 2026 – Sep 2026"],"note":null,"wins":[]},{"r":["Analista de Programación","Programming Analyst"],"o":"Devioz","d":["Feb 2025 – May 2026","Feb 2025 – May 2026"],"note":["Antes: Practicante Pre Profesional Backend (Ene – Mar 2026), desarrollo del sistema IaFinance.","Before: Pre-professional Backend Intern (Jan – Mar 2026), building the IaFinance system."],"wins":[]},{"r":["Desarrollador de Sistemas Web","Web Systems Developer"],"o":"Freelance","d":["Ago 2023 – Actualidad","Aug 2023 – Present"],"note":null,"wins":[]},{"r":["Soporte Técnico y Coordinador de TI","Technical Support & IT Coordinator"],"o":"RositaNet","d":["Oct 2020 – Feb 2024","Oct 2020 – Feb 2024"],"note":null,"wins":[]}],"projects":[{"y":"2023","n":"Sistema Empresarial ERP","d":null,"u":null,"r":null},{"y":"2024","n":"Sistema MiaServicios SaaS","d":null,"u":null,"r":null},{"y":"2025","n":"Software TweetSentimentPipeline","d":null,"u":null,"r":null},{"y":"2026","n":"Sistema CRM Odoo","d":null,"u":null,"r":null},{"y":"2026","n":"Website L4D2 Fénix","d":null,"u":null,"r":null},{"y":"2026","n":"Kiosco PWA","d":null,"u":null,"r":null},{"y":"2026","n":"Landing pages QfDigitalSolutions","d":null,"u":null,"r":null}],"certificates":[["Amazon Web Services (AWS)",[["AWS Partner: Technical Accredited – Training Badge","2026"],["AWS Partner: Generative AI Essentials – Training Badge","2026"],["Getting Started with DevOps on AWS","2026"],["Fundamentals of Machine Learning and Artificial Intelligence","2026"]]],["Google Cloud / Google Digital Academy",[["Google Cloud Computing Foundations Certificate","2024"],["Build a Secure Google Cloud Network – Skill Badge","2024"],["Implement Load Balancing on Compute Engine – Skill Badge","2024"],["Prepare Data for ML APIs on Google Cloud – Skill Badge","2024"],["Set Up an App Dev Environment on Google Cloud – Skill Badge","2024"],["Cloud Computing (Skillshop)","2024"],["Protege tu Negocio: Ciberseguridad en el Teletrabajo (Skillshop)","2026"]]],["Universidad Autónoma del Perú",[["Certificación Progresiva: Administrador de Redes y Comunicaciones","2024"],["Certificación Progresiva: Java Programming","2023"],["Certificación Progresiva: Database Design and Programming with SQL","2023"],["Gestión de Calidad – ISO 9001","2022"],["Data Analytics con R Studio","2022"],["Programa Intensivo en Excel y Power BI","2022"]]]],"events":[["2025","Congreso Internacional: Gestión y Comunicación 5.0","International Congress: Management and Communication 5.0"],["2025","Webinar Internacional: Revolución Digital – IA generativa, agentes inteligentes y desafíos de implementación","International Webinar: Digital Revolution – Generative AI, Intelligent Agents and Implementation Challenges"],["2025","Congreso Internacional Smart Design: Tecnología y Creatividad en la Ingeniería y Arquitectura","International Congress Smart Design: Technology and Creativity in Engineering and Architecture"],["2024","Webinar: Ciberseguridad en la Era de la Inteligencia Artificial","Webinar: Cybersecurity in the Age of Artificial Intelligence"],["2024","Semana de la Industria 5.0: IA, Empleabilidad y Productividad Empresarial","Industry 5.0 Week: AI, Employability and Business Productivity"],["2024","Bootcamp Internacional","International Bootcamp"],["2024","Congreso Internacional: Tecnologías Emergentes Aplicadas a la Ingeniería y Arquitectura","International Congress: Emerging Technologies Applied to Engineering and Architecture"],["2024","La Inteligencia Artificial: Ángel o Demonio","Artificial Intelligence: Angel or Demon"],["2023","Congreso Internacional de Ingeniería y Arquitectura","International Congress of Engineering and Architecture"],["2023","Webinar Internacional de Ingeniería de Sistemas e Ingeniería de Software","International Webinar on Systems Engineering and Software Engineering"],["2022","Taller de Empleabilidad – Caja Huancayo","Employability Workshop – Caja Huancayo"],["2022","Congreso Internacional de la Facultad de Ciencias de Gestión","International Congress of the Faculty of Management Sciences"],["2022","Habilidades Digitales","Digital Skills"],["2022","Semana de la Ingeniería y Arquitectura","Engineering and Architecture Week"],["2022","Webinar Internacional: Análisis Forense en la Nube","International Webinar: Cloud Forensics"]],"fortunes":[["Primero hazlo funcionar, luego hazlo bonito y al final hazlo rápido.","Make it work, then make it pretty, and only then make it fast."],["Un bug es solo una función que aún no entiendes.","A bug is just a feature you do not understand yet."],["Haz commits pequeños: tu yo del futuro te lo agradecerá.","Make small commits: your future self will thank you."],["La mejor infraestructura es la que se recrea con un solo comando.","The best infrastructure is the one you can recreate with a single command."],["Si lo haces dos veces, automatízalo.","If you do it twice, automate it."],["Los logs de hoy son la tranquilidad de mañana.","Today's logs are tomorrow's peace of mind."],["La nube es la computadora de otra persona; Terraform es tu lista de compras.","The cloud is someone else's computer; Terraform is your shopping list."],["En producción nadie escucha excusas, solo métricas.","Production does not hear excuses, only metrics."],["Un buen README vale más que mil mensajes de “¿cómo se corre esto?”.","A good README beats a thousand “how do I run this?” messages."],["Duerme: el bug seguirá ahí mañana, pero tu cerebro lo verá distinto.","Sleep on it: the bug will still be there tomorrow, but your brain will see it differently."]]},"S":{"es":{"hello":"Hola, soy","tip":"Escribe \u003cspan class=\"k\">help\u003c/span> o toca un comando:","cmds":"Comandos disponibles","tip2":"Tip: ↑ ↓ historial · Tab o → autocompletan · Ctrl+L limpia · Esc salta la animación.","nf":"comando no encontrado","seeHelp":"Escribe","toSee":"para ver los comandos.","loc":"Ubicación","lang":"Idiomas","int":"Áreas de interés","edu":"Educación","more":"más en GitHub","ev":"Congresos y webinars — Universidad Autónoma del Perú","place":"Lugar","who":"visitante","login":"Último acceso","langNow":"Idioma actual: Español. Usa: lang en","langSet":"Idioma cambiado a Español.","aria":"Escribe un comando","close":"Limpiar terminal","min":"Minimizar","max":"Maximizar","wins":"Logros","viewCert":"ver","verify":"verificar","demo":"demo","repo":"código","shot":"captura","cvDl":"Descargar CV (PDF)","cvNone":"CV no disponible por ahora.","gh":"Consultando GitHub…","ghErr":"No pude consultar GitHub ahora (sin conexión o límite de la API). Reintenta en un momento.","ghRepos":"Repos públicos","ghFollowers":"Seguidores","ghLatest":"Repos más recientes","copied":"Copiado al portapapeles","copy":"copiar","mxOn":"Modo matrix activado. Escribe matrix otra vez (o pulsa Esc) para salir.","mxOff":"Modo matrix desactivado.","mxReduce":"Tienes “reducir movimiento” activado: no inicio la animación.","boot":["Cargando perfil","Montando certificados","Iniciando portafolio"],"dockTerm":"Terminal","nfRole":"Rol","nfExp":"Experiencia","nfStack":"Stack","nfUp":"Tiempo activo","nfTheme":"Tema","nfLang":"Idioma","nfLoc":"Lugar","nfShell":"Shell","themeNow":"Tema actual","themeUse":"Usa: theme \u003cnombre> | theme random | theme next","themeSet":"Tema cambiado a","themeBad":"Tema desconocido.","panelOpen":"Panel de temas abierto (Esc para cerrar). También puedes escribir el nombre:","pTitle":"Temas y apariencia","pThemes":"Temas","pFx":"Efectos","pSpeed":"Velocidad de escritura","pAccent":"Color de acento","pRandom":"Aleatorio","pReset":"Restablecer","pClose":"Cerrar","instant":"Instantáneo","perChar":"ms por letra","fxCrt":"Pantalla CRT","fxGlow":"Brillo neón","fxRainbow":"Letras arcoíris","speedNow":"Velocidad de escritura","speedSet":"Velocidad de escritura:","speedUse":"Usa: speed slow | normal | fast | instant | \u003cms por letra>","speedBad":"Valor no válido (0 a 200).","fxUse":"Usa: fx \u003ccrt|glow|rainbow> [on|off]","fxBad":"Efecto desconocido.","on":"activado","off":"desactivado","accentUse":"Usa: accent #ff8800 | accent reset","accentBad":"Color no válido (ejemplo: #ff8800).","accentSet":"Color de acento aplicado.","accentReset":"Color de acento restablecido.","lsNone":"No existe el archivo","openUse":"Usa: open github | whatsapp | email | linkedin | credly","openNone":"No hay enlace configurado para","opening":"Abriendo","histEmpty":"Aún no has ejecutado comandos.","cowDef":"¡Hola, visitante!","sudo":"visitante no está en el archivo sudoers. Este incidente será reportado.","rm":"rm: permiso denegado. Buen intento.","hire":"¡Hablemos! Aquí tienes cómo contactarme:"},"en":{"hello":"Hi, I'm","tip":"Type \u003cspan class=\"k\">help\u003c/span> or tap a command:","cmds":"Available commands","tip2":"Tip: ↑ ↓ history · Tab or → autocomplete · Ctrl+L clears · Esc skips the animation.","nf":"command not found","seeHelp":"Type","toSee":"to see the commands.","loc":"Location","lang":"Languages","int":"Areas of interest","edu":"Education","more":"more on GitHub","ev":"Conferences & webinars — Universidad Autónoma del Perú","place":"Location","who":"visitor","login":"Last login","langNow":"Current language: English. Use: lang es","langSet":"Language set to English.","aria":"Type a command","close":"Clear terminal","min":"Minimize","max":"Maximize","wins":"Achievements","viewCert":"view","verify":"verify","demo":"demo","repo":"code","shot":"screenshot","cvDl":"Download CV (PDF)","cvNone":"CV not available right now.","gh":"Querying GitHub…","ghErr":"Could not reach GitHub right now (offline or API limit). Try again shortly.","ghRepos":"Public repos","ghFollowers":"Followers","ghLatest":"Latest repos","copied":"Copied to clipboard","copy":"copy","mxOn":"Matrix mode on. Type matrix again (or press Esc) to exit.","mxOff":"Matrix mode off.","mxReduce":"You have “reduce motion” enabled: not starting the animation.","boot":["Loading profile","Mounting certificates","Starting portfolio"],"dockTerm":"Terminal","nfRole":"Role","nfExp":"Experience","nfStack":"Stack","nfUp":"Uptime","nfTheme":"Theme","nfLang":"Language","nfLoc":"Location","nfShell":"Shell","themeNow":"Current theme","themeUse":"Use: theme \u003cname> | theme random | theme next","themeSet":"Theme changed to","themeBad":"Unknown theme.","panelOpen":"Theme panel open (Esc to close). You can also type a name:","pTitle":"Themes & look","pThemes":"Themes","pFx":"Effects","pSpeed":"Typing speed","pAccent":"Accent color","pRandom":"Random","pReset":"Reset","pClose":"Close","instant":"Instant","perChar":"ms per letter","fxCrt":"CRT screen","fxGlow":"Neon glow","fxRainbow":"Rainbow letters","speedNow":"Typing speed","speedSet":"Typing speed:","speedUse":"Use: speed slow | normal | fast | instant | \u003cms per letter>","speedBad":"Invalid value (0 to 200).","fxUse":"Use: fx \u003ccrt|glow|rainbow> [on|off]","fxBad":"Unknown effect.","on":"on","off":"off","accentUse":"Use: accent #ff8800 | accent reset","accentBad":"Invalid color (example: #ff8800).","accentSet":"Accent color applied.","accentReset":"Accent color reset.","lsNone":"No such file","openUse":"Use: open github | whatsapp | email | linkedin | credly","openNone":"No link configured for","opening":"Opening","histEmpty":"You have not run any commands yet.","cowDef":"Hello, visitor!","sudo":"visitor is not in the sudoers file. This incident will be reported.","rm":"rm: permission denied. Nice try.","hire":"Let's talk! Here's how to reach me:"}},"HELP":[["main","about","user",["quién soy","who I am"]],["main","skills","code",["tecnologías y herramientas","technologies & tools"]],["main","experience","brief",["experiencia laboral","work experience"]],["main","projects","folder",["proyectos","projects"]],["main","certificates","award",["my certifications","my certifications"]],["main","events","cal",["congresos y webinars","conferences & webinars"]],["main","cv","file",["descargar mi CV","download my CV"],true],["main","github","git",["mis repos en vivo","my live repos"]],["main","contact","mail",["cómo encontrarme","how to reach me"]],["look","theme","palette",["panel con 19 temas (theme random)","panel with 19 themes (theme random)"]],["look","speed","play",["velocidad de escritura: speed fast","typing speed: speed fast"]],["look","fx","code",["efectos: fx crt on","effects: fx crt on"]],["look","accent","palette",["color de acento: accent #ff8800","accent color: accent #ff8800"]],["look","lang","globe",["idioma: lang en | lang es","language: lang en | lang es"]],["fun","neofetch","term",["resumen estilo sistema","system-style summary"]],["fun","matrix","code",["lluvia matrix (Esc sale)","matrix rain (Esc exits)"]],["fun","lolcat","palette",["texto arcoíris: lolcat hola","rainbow text: lolcat hi"]],["fun","cowsay","user",["una vaca que habla","a talking cow"]],["fun","fortune","help",["frase al azar","random quote"]],["fun","confetti","award",["celebración","celebration"]],["fun","hire","mail",["contrátame (con sorpresa)","hire me (with a surprise)"]],["sys","ls","folder",["lista de “archivos”","list “files”"]],["sys","cat","file",["abre uno: cat about.md","open one: cat about.md"]],["sys","open","link",["abre un enlace: open github","open a link: open github"]],["sys","banner","term",["muestra el logo","show the logo"]],["sys","history","term",["comandos usados","commands used"]],["sys","echo","term",["repite un texto","repeat a text"]],["sys","date","cal",["fecha y hora","date and time"]],["sys","pwd","folder",["ruta actual","current path"]],["sys","whoami","user",["tu usuario","your user"]],["sys","clear","x",["limpiar pantalla","clear screen"]]],"GROUPS":{"main":["Portafolio","Portfolio"],"look":["Apariencia","Look & feel"],"fun":["Diversión","Fun"],"sys":["Sistema","System"]},"THEMES":[{"id":"default","label":["Clásico oscuro","Classic dark"],"tone":"dark","c":["#1b1c23","#d8dae5","#5af78e","#57c7ff","#ff6ac1","#f3f99d"]},{"id":"amber","label":["Ámbar retro","Retro amber"],"tone":"dark","c":["#1a1408","#ffcf70","#ffb000","#ffd166","#ff9f1c","#ffe29a"]},{"id":"matrix","label":["Matrix","Matrix"],"tone":"dark","c":["#060d07","#b8f5c4","#39ff6a","#7dffa8","#c6ffd2","#e5ffa8"]},{"id":"light","label":["Claro","Light"],"tone":"light","c":["#f7f7f9","#24262e","#167a34","#0b64a8","#a81f72","#7a5c00"]},{"id":"dracula","label":["Drácula","Dracula"],"tone":"dark","c":["#282a36","#f8f8f2","#50fa7b","#8be9fd","#ff79c6","#f1fa8c"]},{"id":"nord","label":["Nord","Nord"],"tone":"dark","c":["#2e3440","#d8dee9","#a3be8c","#88c0d0","#b48ead","#ebcb8b"]},{"id":"solarized-dark","label":["Solarizado oscuro","Solarized dark"],"tone":"dark","c":["#002b36","#93a1a1","#859900","#268bd2","#d33682","#b58900"]},{"id":"solarized-light","label":["Solarizado claro","Solarized light"],"tone":"light","c":["#fdf6e3","#586e75","#6b7f00","#1f78b8","#c02a73","#9a7000"]},{"id":"gruvbox","label":["Gruvbox","Gruvbox"],"tone":"dark","c":["#282828","#ebdbb2","#b8bb26","#83a598","#d3869b","#fabd2f"]},{"id":"monokai","label":["Monokai","Monokai"],"tone":"dark","c":["#272822","#f8f8f2","#a6e22e","#66d9ef","#f92672","#e6db74"]},{"id":"tokyo-night","label":["Tokio de noche","Tokyo night"],"tone":"dark","c":["#1a1b26","#c0caf5","#9ece6a","#7aa2f7","#bb9af7","#e0af68"]},{"id":"catppuccin","label":["Catppuccin","Catppuccin"],"tone":"dark","c":["#1e1e2e","#cdd6f4","#a6e3a1","#89b4fa","#f5c2e7","#f9e2af"]},{"id":"synthwave","label":["Synthwave","Synthwave"],"tone":"dark","c":["#241b2f","#f4eefc","#72f1b8","#36f9f6","#ff7edb","#fede5d"]},{"id":"ocean","label":["Océano","Ocean"],"tone":"dark","c":["#0b1d2a","#cfe8f5","#5fd7a7","#4cc9f0","#7aa2ff","#ffd166"]},{"id":"sunset","label":["Atardecer","Sunset"],"tone":"dark","c":["#2a1426","#ffe3d0","#ffb86b","#ff8fa3","#ff5d8f","#ffd36e"]},{"id":"cyberpunk","label":["Cyberpunk","Cyberpunk"],"tone":"dark","c":["#0d0221","#f1f1f1","#0aff9d","#00e5ff","#ff2a6d","#f9f002"]},{"id":"rose-pine","label":["Rosé Pine","Rosé Pine"],"tone":"dark","c":["#191724","#e0def4","#9ccfd8","#c4a7e7","#ebbcba","#f6c177"]},{"id":"github-dark","label":["GitHub oscuro","GitHub dark"],"tone":"dark","c":["#0d1117","#c9d1d9","#56d364","#58a6ff","#db61a2","#e3b341"]},{"id":"mint","label":["Menta","Mint"],"tone":"light","c":["#f2fbf7","#1f3a33","#0f8a5f","#1a73b8","#b0307a","#8a6a00"]}],"I":{"user":"\u003csvg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\u003ccircle cx=\"12\" cy=\"8\" r=\"4\"/>\u003cpath d=\"M4 21c0-4 4-7 8-7s8 3 8 7\"/>\u003c/svg>","code":"\u003csvg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\u003cpath d=\"M8 7l-5 5 5 5M16 7l5 5-5 5\"/>\u003c/svg>","folder":"\u003csvg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\u003cpath d=\"M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>\u003c/svg>","award":"\u003csvg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\u003ccircle cx=\"12\" cy=\"9\" r=\"6\"/>\u003cpath d=\"M8.5 14L7 22l5-3 5 3-1.5-8\"/>\u003c/svg>","brief":"\u003csvg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\u003crect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/>\u003cpath d=\"M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18\"/>\u003c/svg>","mail":"\u003csvg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\u003crect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/>\u003cpath d=\"M3 7l9 6 9-6\"/>\u003c/svg>","phone":"\u003csvg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\u003cpath d=\"M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z\"/>\u003c/svg>","git":"\u003csvg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\u003ccircle cx=\"6\" cy=\"6\" r=\"2\"/>\u003ccircle cx=\"6\" cy=\"18\" r=\"2\"/>\u003ccircle cx=\"18\" cy=\"8\" r=\"2\"/>\u003cpath d=\"M6 8v8M18 10c0 5-12 2-12 6\"/>\u003c/svg>","cloud":"\u003csvg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\u003cpath d=\"M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z\"/>\u003c/svg>","cal":"\u003csvg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\u003crect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/>\u003cpath d=\"M3 10h18M8 3v4M16 3v4\"/>\u003c/svg>","pin":"\u003csvg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\u003cpath d=\"M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z\"/>\u003ccircle cx=\"12\" cy=\"10\" r=\"2.5\"/>\u003c/svg>","globe":"\u003csvg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\u003ccircle cx=\"12\" cy=\"12\" r=\"9\"/>\u003cpath d=\"M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18\"/>\u003c/svg>","help":"\u003csvg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\u003ccircle cx=\"12\" cy=\"12\" r=\"9\"/>\u003cpath d=\"M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01\"/>\u003c/svg>","term":"\u003csvg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\u003cpath d=\"M4 17l6-5-6-5M12 19h8\"/>\u003c/svg>","tool":"\u003csvg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\u003cpath d=\"M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z\"/>\u003c/svg>","layout":"\u003csvg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\u003crect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/>\u003cpath d=\"M3 9h18M9 9v11\"/>\u003c/svg>","check":"\u003csvg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\u003cpath d=\"M5 12l5 5 9-10\"/>\u003c/svg>","x":"\u003csvg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\u003cpath d=\"M6 6l12 12M18 6L6 18\"/>\u003c/svg>","link":"\u003csvg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\u003cpath d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1\"/>\u003c/svg>","cap":"\u003csvg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\u003cpath d=\"M2 9l10-5 10 5-10 5z\"/>\u003cpath d=\"M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5\"/>\u003c/svg>","file":"\u003csvg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\u003cpath d=\"M6 3h8l4 4v14H6z\"/>\u003cpath d=\"M14 3v4h4M9 13h6M9 17h6\"/>\u003c/svg>","download":"\u003csvg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\u003cpath d=\"M12 4v12M7 11l5 5 5-5M5 20h14\"/>\u003c/svg>","image":"\u003csvg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\u003crect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/>\u003ccircle cx=\"9\" cy=\"10\" r=\"1.5\"/>\u003cpath d=\"M21 16l-5-5-8 8\"/>\u003c/svg>","shield":"\u003csvg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\u003cpath d=\"M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z\"/>\u003cpath d=\"M9 12l2 2 4-4\"/>\u003c/svg>","palette":"\u003csvg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\u003ccircle cx=\"12\" cy=\"12\" r=\"9\"/>\u003ccircle cx=\"8\" cy=\"11\" r=\"1\"/>\u003ccircle cx=\"12\" cy=\"7.5\" r=\"1\"/>\u003ccircle cx=\"16\" cy=\"11\" r=\"1\"/>\u003c/svg>","play":"\u003csvg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\u003ccircle cx=\"12\" cy=\"12\" r=\"9\"/>\u003cpath d=\"M10 8.5l5 3.5-5 3.5z\"/>\u003c/svg>","linkedin":"\u003csvg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\u003crect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"/>\u003cpath d=\"M8 10v7M8 7v.01M12 17v-7M12 13c0-2 1.5-3 3-3s2 1 2 3v4\"/>\u003c/svg>"},"art":[" ____        _               _ _","/ ___|  __ _| | __ _ ___    | (_)_ __ ___   ___ _ __   ___ ____","\\___ \\ / _` | |/ _` / __|_  | | | '_ ` _ \\ / _ \\ '_ \\ / _ \\_  /"," ___) | (_| | | (_| \\__ \\ |_| | | | | | | |  __/ | | |  __// /","|____/ \\__,_|_|\\__,_|___/\\___/|_|_| |_| |_|\\___|_| |_|\\___/___|"],"alias":"SalasJimenez","files":{"certs":["certificacion-progresiva-database-design-and-programming-with-sql.pdf"],"projects":[],"cv":null}}</script><script>/* ─────────────────────────────────────────────────────────────────────────────
+   Lógica de la terminal (JavaScript independiente).
+   Se incrusta en docs/index.html al compilar (ver src/components/TerminalScript.astro).
+   Los datos llegan por <script id="pt-data"> (ver PortfolioData.astro y src/data/*).
+   Secciones: 1 Datos · 2 Ajustes · 3 Typewriter · 4 Render · 5 Cursor · 6 Panel de temas
+              7 Efectos · 8 Comandos · 9 Ejecución · 10 Ventana/Dock · 11 Arranque
+   ───────────────────────────────────────────────────────────────────────────── */
+(function () {
+  "use strict";
+
+  /* ── 1. Datos ── */
+  var DATA = JSON.parse(document.getElementById("pt-data").textContent);
+  var D = DATA.D,
+    S = DATA.S,
+    I = DATA.I,
+    THEMES = DATA.THEMES,
+    HELP = DATA.HELP,
+    GROUPS = DATA.GROUPS;
+  var art = DATA.art.join("\n"),
+    ALIAS = DATA.alias,
+    root = document.documentElement;
+  var L = "es";
+  function x(a) {
+    return Array.isArray(a) ? a[L === "es" ? 0 : 1] : a;
+  }
+  function s(k) {
+    return S[L][k];
+  }
+  function esc(t) {
+    return String(t).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+  function lsGet(k) {
+    try {
+      return localStorage.getItem(k);
+    } catch (e) {
+      return null;
+    }
+  }
+  function lsSet(k, v) {
+    try {
+      localStorage.setItem(k, v);
+    } catch (e) {}
+  }
+  function lsDel(k) {
+    try {
+      localStorage.removeItem(k);
+    } catch (e) {}
+  }
+
+  /* archivos subidos a public/ (certificados, capturas, CV) */
+  function slug(t) {
+    return String(t)
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  }
+  function indexFiles(list) {
+    var m = {};
+    list.forEach(function (f) {
+      m[f.replace(/\.[^.]+$/, "").toLowerCase()] = f;
+    });
+    return m;
+  }
+  var CERTS = indexFiles(DATA.files.certs),
+    SHOTS = indexFiles(DATA.files.projects),
+    CV = DATA.files.cv;
+
+  var log = document.getElementById("log"),
+    inp = document.getElementById("inp"),
+    screen = document.getElementById("screen");
+  var win = document.getElementById("win"),
+    mirror = document.getElementById("mirror"),
+    field = document.getElementById("field");
+  var sr = document.getElementById("sr"),
+    dock = document.getElementById("dock"),
+    fx = document.getElementById("fx");
+  var toastEl = document.getElementById("toast"),
+    conf = document.getElementById("confetti");
+  var reduce =
+    window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hist = [],
+    hi = 0,
+    theme = "default",
+    names = [];
+
+  /* ── 2. Ajustes guardados: velocidad de escritura, efectos, acento ── */
+  var TY = D.typing || { speed: 14, max: 4000 };
+  var cfg = { speed: TY.speed, max: TY.max > 0 ? TY.max : 1e9 };
+  var savedSpeed = lsGet("speed");
+  if (savedSpeed !== null && !isNaN(+savedSpeed)) cfg.speed = +savedSpeed;
+  var PRESETS = { slow: 30, normal: 14, fast: 6, instant: 0 };
+  function speedLabel(v) {
+    return v <= 0 ? s("instant") : v + " " + s("perChar");
+  }
+  function setSpeed(v) {
+    cfg.speed = v;
+    lsSet("speed", String(v));
+  }
+
+  var FXS = { crt: "fxCrt", glow: "fxGlow", rainbow: "fxRainbow" },
+    fxState = { crt: false, glow: false, rainbow: false };
+  try {
+    var sf = JSON.parse(lsGet("fx") || "{}");
+    Object.keys(FXS).forEach(function (k) {
+      fxState[k] = !!sf[k];
+    });
+  } catch (e) {}
+  function setFx(name, on) {
+    fxState[name] = on;
+    root.classList.toggle("fx-" + name, on);
+    lsSet("fx", JSON.stringify(fxState));
+  }
+
+  var ACCENTS = {
+    red: "#ff5c57",
+    orange: "#ff9f1c",
+    yellow: "#f3f99d",
+    green: "#5af78e",
+    cyan: "#4cd9f0",
+    blue: "#57a0ff",
+    purple: "#b86bff",
+    pink: "#ff6ac1",
+  };
+  function hex6(h) {
+    h = String(h).trim();
+    if (/^#[0-9a-f]{3}$/i.test(h))
+      h =
+        "#" +
+        h
+          .slice(1)
+          .split("")
+          .map(function (c) {
+            return c + c;
+          })
+          .join("");
+    return /^#[0-9a-f]{6}$/i.test(h) ? h.toLowerCase() : null;
+  }
+  function setAccent(h) {
+    root.style.setProperty("--green", h);
+    lsSet("accent", h);
+  }
+  function resetAccent() {
+    root.style.removeProperty("--green");
+    lsDel("accent");
+  }
+
+  /* ── 3. Efecto Typewriter: una sola animación a la vez, letra por letra ── */
+  var anim = null,
+    stick = true;
+  function scroll() {
+    if (stick) screen.scrollTop = screen.scrollHeight;
+  }
+  screen.addEventListener(
+    "wheel",
+    function (e) {
+      if (e.deltaY < 0) stick = false;
+    },
+    { passive: true },
+  );
+  screen.addEventListener(
+    "touchmove",
+    function () {
+      stick = false;
+    },
+    { passive: true },
+  );
+  screen.addEventListener("scroll", function () {
+    if (screen.scrollHeight - screen.scrollTop - screen.clientHeight < 24)
+      stick = true;
+  });
+
+  function finishAnim() {
+    if (anim) anim.finish();
+  }
+
+  /* Recorre el DOM del bloque: guarda cada texto y oculta iconos/cuadros hasta que les toque aparecer */
+  function collect(el) {
+    var items = [],
+      total = 0,
+      n,
+      w = document.createTreeWalker(
+        el,
+        NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT,
+        null,
+      );
+    while ((n = w.nextNode())) {
+      if (n.nodeType === 1) {
+        if (n.matches("svg, .tag, .chip, button")) {
+          n.style.visibility = "hidden";
+          items.push({ el: n });
         }
+      } else if (n.nodeValue) {
+        items.push({ n: n, s: n.nodeValue });
+        total += n.nodeValue.replace(/\s/g, "").length;
+        n.nodeValue = "";
       }
-      .sr {
-        clip: rect(0 0 0 0);
-        white-space: nowrap;
-        width: 1px;
-        height: 1px;
-        position: absolute;
-        overflow: hidden;
+    }
+    return { items: items, total: total };
+  }
+
+  /* typeInto(bloque, callback): escribe letra por letra; el ritmo sale de cfg.speed (ms por letra),
+     con tope cfg.max para respuestas largas. Los espacios y saltos de línea no cuestan tiempo. */
+  function typeInto(el, done) {
+    finishAnim();
+    if (reduce || cfg.speed <= 0) {
+      if (done) done();
+      return;
+    }
+    var c = collect(el),
+      items = c.items;
+    if (!c.total) {
+      items.forEach(function (it) {
+        if (it.el) it.el.style.visibility = "";
+      });
+      if (done) done();
+      return;
+    }
+    var per = Math.min(cfg.speed, cfg.max / c.total),
+      ii = 0,
+      ic = 0,
+      shown = 0,
+      t0 = 0,
+      raf = 0,
+      over = false;
+    var caret = document.createElement("span");
+    caret.className = "tw-cur";
+    caret.setAttribute("aria-hidden", "true");
+    el.insertBefore(caret, el.firstChild);
+
+    function reveal(budget) {
+      while (ii < items.length) {
+        var it = items[ii];
+        if (it.el) {
+          it.el.style.visibility = "";
+          ii++;
+          continue;
+        }
+        if (budget <= 0) break;
+        var str = it.s;
+        while (ic < str.length && budget > 0) {
+          if (!/\s/.test(str.charAt(ic))) budget--;
+          ic++;
+        }
+        while (ic < str.length && /\s/.test(str.charAt(ic))) ic++;
+        it.n.nodeValue = str.slice(0, ic);
+        it.n.parentNode.insertBefore(caret, it.n.nextSibling);
+        if (ic >= str.length) {
+          ii++;
+          ic = 0;
+        } else break;
       }
-      noscript p {
-        padding: 20px;
-        font-size: 14px;
+    }
+    function end() {
+      if (over) return;
+      over = true;
+      cancelAnimationFrame(raf);
+      caret.remove();
+      anim = null;
+      scroll();
+      if (done) done();
+    }
+    function frame(t) {
+      if (!t0) t0 = t;
+      var want = Math.min(c.total, Math.floor((t - t0) / per));
+      if (want > shown) {
+        reveal(want - shown);
+        shown = want;
+        scroll();
       }
-      @media (width<=640px) {
-        :root {
-          --mb: 32px;
-        }
-        body {
-          padding: calc(var(--mb) + 8px) 8px 8px;
-        }
-        .win,
-        .win.max {
-          height: calc(100dvh - var(--mb) - 16px);
-          border-radius: 10px;
-        }
-        .mb-l span,
-        .mb-l b {
-          display: none;
-        }
-        .screen {
-          padding: 14px;
-          font-size: 13px;
-        }
-        .title {
-          display: none;
-        }
-        .chip {
-          min-height: 38px;
-          font-size: 13.5px;
-        }
-        .lang button {
-          min-height: 24px;
-          padding: 2px 11px;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .win {
-          transition: none;
-        }
-        .cur {
-          animation: none;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <header class="menubar">
-      <div class="mb-l" aria-hidden="true">
-        <span class="logo">&gt;_</span><b>Terminal</b><span>Shell</span
-        ><span>Edit</span><span>View</span><span>Window</span><span>Help</span>
-      </div>
-      <div class="mb-r">
-        <div class="lang" role="group" aria-label="Idioma / Language">
-          <button type="button" data-l="es" aria-pressed="true">ES</button
-          ><button type="button" data-l="en" aria-pressed="false">EN</button>
-        </div>
-        <time id="clock"></time>
-      </div>
-    </header>
-    <main class="win" id="win" aria-label="Terminal">
-      <div class="bar">
-        <div class="dots">
-          <button
-            type="button"
-            class="d-r"
-            id="b-close"
-            aria-label="Limpiar terminal"
-            title="Clear"
-          ></button
-          ><button
-            type="button"
-            class="d-y"
-            id="b-min"
-            aria-label="Minimizar"
-            title="Minimize"
-          ></button
-          ><button
-            type="button"
-            class="d-g"
-            id="b-max"
-            aria-label="Maximizar"
-            title="Zoom"
-          ></button>
-        </div>
-        <div class="title">SalasJimenez — -zsh — 100×30</div>
-      </div>
-      <div class="screen" id="screen">
-        <div id="log"></div>
-        <noscript
-          ><p>
-            SalasJimenez — Jhonn Pether Salas Jimenez · Full Stack · Cloud &amp;
-            DevOps<br />Jpsalasjimenez@gmail.com ·
-            <a href="https://github.com/salasjimenez"
-              >github.com/salasjimenez</a
-            >
-          </p></noscript
-        ><label class="line" for="inp"
-          ><span class="ps"
-            ><b>salasjimenez</b><i>@</i>portafolio <i>~</i> %</span
-          ><span class="field" id="field"
-            ><span id="mirror" aria-hidden="true"></span
-            ><input
-              id="inp"
-              autocomplete="off"
-              autocapitalize="off"
-              autocorrect="off"
-              spellcheck="false"
-              enterkeyhint="send"
-              aria-label="Escribe un comando" /></span
-        ></label>
-      </div>
-    </main>
-    <div class="sr" id="sr" role="status" aria-live="polite"></div>
-    <script>
-      (function () {
-        var P = function (d) {
+      if (shown < c.total) raf = requestAnimationFrame(frame);
+      else anim.finish();
+    }
+    anim = {
+      finish: function () {
+        if (over) return;
+        items.forEach(function (it) {
+          if (it.el) it.el.style.visibility = "";
+          else it.n.nodeValue = it.s;
+        });
+        end();
+      },
+    };
+    raf = requestAnimationFrame(frame);
+  }
+
+  function add(html, cls, animate, done) {
+    var el = document.createElement("div");
+    el.className = cls || "out";
+    el.innerHTML = html;
+    log.appendChild(el);
+    scroll();
+    if (animate) {
+      sr.textContent = el.textContent;
+      typeInto(el, done);
+    } else if (done) done();
+    return el;
+  }
+
+  /* ── 4. Piezas de render ── */
+  var CC = ["green", "blue", "pink", "yellow", "red"];
+  function H(icon, t) {
+    return '<span class="h">' + I[icon] + esc(t) + "</span>";
+  }
+  function tags(list, ci) {
+    var col = CC[(ci || 0) % CC.length];
+    return (
+      '<div class="tags">' +
+      list
+        .map(function (t, i) {
           return (
-            '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' +
-            d +
-            "</svg>"
+            '<span class="tag" style="--i:' +
+            i +
+            ";--tc:var(--" +
+            col +
+            ')">' +
+            esc(x(t)) +
+            "</span>"
           );
-        };
-        var I = {
-          user: P(
-            '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/>',
-          ),
-          code: P('<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>'),
-          folder: P(
-            '<path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
-          ),
-          award: P(
-            '<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>',
-          ),
-          brief: P(
-            '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
-          ),
-          mail: P(
-            '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
-          ),
-          phone: P(
-            '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
-          ),
-          git: P(
-            '<circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 8v8M18 10c0 5-12 2-12 6"/>',
-          ),
-          cloud: P(
-            '<path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/>',
-          ),
-          cal: P(
-            '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
-          ),
-          pin: P(
-            '<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
-          ),
-          globe: P(
-            '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
-          ),
-          help: P(
-            '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>',
-          ),
-          term: P('<path d="M4 17l6-5-6-5M12 19h8"/>'),
-          tool: P(
-            '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
-          ),
-          layout: P(
-            '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/>',
-          ),
-          check: P('<path d="M5 12l5 5 9-10"/>'),
-          x: P('<path d="M6 6l12 12M18 6L6 18"/>'),
-          link: P(
-            '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
-          ),
-          cap: P(
-            '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>',
-          ),
-        };
-
-        var L = "es";
-        function x(a) {
-          return Array.isArray(a) ? a[L === "es" ? 0 : 1] : a;
-        }
-
-        var D = {
-          nombre: "Jhonn Pether Salas Jimenez",
-          rol: [
-            "Desarrollador Full Stack · Cloud & DevOps",
-            "Full Stack Developer · Cloud & DevOps",
-          ],
-          exp: [
-            "3 años de experiencia profesional",
-            "3 years of professional experience",
-          ],
-          edu: [
-            "Ingeniería de Sistemas — Universidad Autónoma del Perú (egresado, pronto bachiller)",
-            "Systems Engineering — Universidad Autónoma del Perú (graduated, bachelor’s degree pending)",
-          ],
-          langs: [
-            "Español (nativo) · English (básico/intermedio) · Português (básico)",
-            "Spanish (native) · English (basic/intermediate) · Portuguese (basic)",
-          ],
-          lugar: "Chiclayo · Lima (San Juan de Miraflores)",
-          github: "https://github.com/salasjimenez",
-          email: "Jpsalasjimenez@gmail.com",
-          phone: "+51 914 491 874",
-          tel: "+51914491874",
-          wa: "https://wa.me/51914491874",
-          interests: [
-            ["Backend & Frontend", "Backend & Frontend"],
-            ["Cloud Computing", "Cloud Computing"],
-            ["DevOps", "DevOps"],
-            ["Automatización", "Automation"],
-            ["APIs REST", "REST APIs"],
-            ["Bases de Datos", "Databases"],
-            ["QA Funcional", "Functional QA"],
-            ["Datos e IA", "Data & AI"],
-            ["ERP", "ERP"],
-            ["Soporte Técnico", "Technical Support"],
-          ],
-          skills: [
-            [
-              ["Lenguajes", "Languages"],
-              "code",
-              [
-                "TypeScript",
-                "JavaScript",
-                "Python",
-                "Java",
-                "PHP / Laravel",
-                "HTML / CSS",
-                "Vue",
-                "Odoo",
-              ],
-            ],
-            [
-              ["Frameworks", "Frameworks"],
-              "layout",
-              ["Angular", "React Native", "Vue.js", "Bootstrap"],
-            ],
-            [
-              ["DevOps y automatización", "DevOps & automation"],
-              "tool",
-              [
-                "Terraform",
-                "Kubernetes",
-                "Docker",
-                "Grafana",
-                "GitHub",
-                "GitLab",
-                "Bash",
-                "PowerShell",
-                "n8n",
-                "Obsidian",
-                "Codex",
-                "Claude Code",
-                "OpenCode",
-                "GitHub Copilot",
-              ],
-            ],
-            [
-              ["Database y Cloud", "Database & Cloud"],
-              "cloud",
-              [
-                "MySQL",
-                "SQL",
-                "PostgreSQL",
-                "Firebase",
-                "Supabase",
-                "R Studio",
-                "Google Cloud",
-                "AWS",
-                "Microsoft Azure",
-              ],
-            ],
-            [
-              ["Office y soporte", "Office & support"],
-              "brief",
-              [
-                "Word",
-                "Excel",
-                "Canva",
-                "ERP",
-                "SAP",
-                "CRM",
-                "Tickets",
-                ["Soporte técnico N1/N2", "Technical support L1/L2"],
-              ],
-            ],
-          ],
-          // wins: agrega logros como ['texto ES','text EN'] ; note: nota corta
-          experience: [
-            {
-              r: ["Analista de Sistema TI", "Systems IT Analyst"],
-              o: "Overal Peru Sac",
-              d: ["May 2026 – Sep 2026", "May 2026 – Sep 2026"],
-              note: null,
-              wins: [],
-            },
-            {
-              r: ["Analista de Programación", "Programming Analyst"],
-              o: "Devioz",
-              d: ["Feb 2025 – May 2026", "Feb 2025 – May 2026"],
-              note: [
-                "Antes: Practicante Pre Profesional Backend (Ene – Mar 2026), desarrollo del sistema IaFinance.",
-                "Before: Pre-professional Backend Intern (Jan – Mar 2026), building the IaFinance system.",
-              ],
-              wins: [],
-            },
-            {
-              r: ["Desarrollador de Sistemas Web", "Web Systems Developer"],
-              o: "Freelance",
-              d: ["Ago 2023 – Actualidad", "Aug 2023 – Present"],
-              note: null,
-              wins: [],
-            },
-            {
-              r: [
-                "Soporte Técnico y Coordinador de TI",
-                "Technical Support & IT Coordinator",
-              ],
-              o: "RositaNet",
-              d: ["Oct 2020 – Feb 2024", "Oct 2020 – Feb 2024"],
-              note: null,
-              wins: [],
-            },
-          ],
-          // d: descripción ['ES','EN'] y u: URL (opcionales; se muestran solo si existen)
-          projects: [
-            { y: "2023", n: "Sistema Empresarial ERP", d: null, u: null },
-            { y: "2024", n: "Sistema MiaServicios SaaS", d: null, u: null },
-            {
-              y: "2025",
-              n: "Software TweetSentimentPipeline",
-              d: null,
-              u: null,
-            },
-            { y: "2026", n: "Sistema CRM Odoo", d: null, u: null },
-            { y: "2026", n: "Website L4D2 Fénix", d: null, u: null },
-            { y: "2026", n: "Kiosco PWA", d: null, u: null },
-            {
-              y: "2026",
-              n: "Landing pages QfDigitalSolutions",
-              d: null,
-              u: null,
-            },
-          ],
-          certificates: [
-            [
-              "Amazon Web Services (AWS)",
-              [
-                ["AWS Partner: Technical Accredited – Training Badge", "2026"],
-                [
-                  "AWS Partner: Generative AI Essentials – Training Badge",
-                  "2026",
-                ],
-                ["Getting Started with DevOps on AWS", "2026"],
-                [
-                  "Fundamentals of Machine Learning and Artificial Intelligence",
-                  "2026",
-                ],
-              ],
-            ],
-            [
-              "Google Cloud / Google Digital Academy",
-              [
-                ["Google Cloud Computing Foundations Certificate", "2024"],
-                ["Build a Secure Google Cloud Network – Skill Badge", "2024"],
-                [
-                  "Implement Load Balancing on Compute Engine – Skill Badge",
-                  "2024",
-                ],
-                [
-                  "Prepare Data for ML APIs on Google Cloud – Skill Badge",
-                  "2024",
-                ],
-                [
-                  "Set Up an App Dev Environment on Google Cloud – Skill Badge",
-                  "2024",
-                ],
-                ["Cloud Computing (Skillshop)", "2024"],
-                [
-                  "Protege tu Negocio: Ciberseguridad en el Teletrabajo (Skillshop)",
-                  "2026",
-                ],
-              ],
-            ],
-            [
-              "Universidad Autónoma del Perú",
-              [
-                [
-                  "Certificación Progresiva: Administrador de Redes y Comunicaciones",
-                  "2024",
-                ],
-                ["Certificación Progresiva: Java Programming", "2023"],
-                [
-                  "Certificación Progresiva: Database Design and Programming with SQL",
-                  "2023",
-                ],
-                ["Gestión de Calidad – ISO 9001", "2022"],
-                ["Data Analytics con R Studio", "2022"],
-                ["Programa Intensivo en Excel y Power BI", "2022"],
-              ],
-            ],
-          ],
-          events: [
-            [
-              "2025",
-              "Congreso Internacional: Gestión y Comunicación 5.0",
-              "International Congress: Management and Communication 5.0",
-            ],
-            [
-              "2025",
-              "Webinar Internacional: Revolución Digital – IA generativa, agentes inteligentes y desafíos de implementación",
-              "International Webinar: Digital Revolution – Generative AI, Intelligent Agents and Implementation Challenges",
-            ],
-            [
-              "2025",
-              "Congreso Internacional Smart Design: Tecnología y Creatividad en la Ingeniería y Arquitectura",
-              "International Congress Smart Design: Technology and Creativity in Engineering and Architecture",
-            ],
-            [
-              "2024",
-              "Webinar: Ciberseguridad en la Era de la Inteligencia Artificial",
-              "Webinar: Cybersecurity in the Age of Artificial Intelligence",
-            ],
-            [
-              "2024",
-              "Semana de la Industria 5.0: IA, Empleabilidad y Productividad Empresarial",
-              "Industry 5.0 Week: AI, Employability and Business Productivity",
-            ],
-            ["2024", "Bootcamp Internacional", "International Bootcamp"],
-            [
-              "2024",
-              "Congreso Internacional: Tecnologías Emergentes Aplicadas a la Ingeniería y Arquitectura",
-              "International Congress: Emerging Technologies Applied to Engineering and Architecture",
-            ],
-            [
-              "2024",
-              "La Inteligencia Artificial: Ángel o Demonio",
-              "Artificial Intelligence: Angel or Demon",
-            ],
-            [
-              "2023",
-              "Congreso Internacional de Ingeniería y Arquitectura",
-              "International Congress of Engineering and Architecture",
-            ],
-            [
-              "2023",
-              "Webinar Internacional de Ingeniería de Sistemas e Ingeniería de Software",
-              "International Webinar on Systems Engineering and Software Engineering",
-            ],
-            [
-              "2022",
-              "Taller de Empleabilidad – Caja Huancayo",
-              "Employability Workshop – Caja Huancayo",
-            ],
-            [
-              "2022",
-              "Congreso Internacional de la Facultad de Ciencias de Gestión",
-              "International Congress of the Faculty of Management Sciences",
-            ],
-            ["2022", "Habilidades Digitales", "Digital Skills"],
-            [
-              "2022",
-              "Semana de la Ingeniería y Arquitectura",
-              "Engineering and Architecture Week",
-            ],
-            [
-              "2022",
-              "Webinar Internacional: Análisis Forense en la Nube",
-              "International Webinar: Cloud Forensics",
-            ],
-          ],
-        };
-
-        var S = {
-          es: {
-            hello: "Hola, soy",
-            tip: 'Escribe <span class="k">help</span> o toca un comando:',
-            cmds: "Comandos disponibles",
-            tip2: "Tip: ↑ ↓ recorren el historial, Tab autocompleta, Ctrl+L limpia.",
-            nf: "comando no encontrado",
-            seeHelp: "Escribe",
-            toSee: "para ver los comandos.",
-            loc: "Ubicación",
-            lang: "Idiomas",
-            int: "Áreas de interés",
-            edu: "Educación",
-            more: "más en GitHub",
-            view: "ver proyecto",
-            ev: "Congresos y webinars — Universidad Autónoma del Perú",
-            place: "Lugar",
-            who: "visitante",
-            login: "Último acceso",
-            langNow: "Idioma actual: Español. Usa: lang en",
-            langSet: "Idioma cambiado a Español.",
-            aria: "Escribe un comando",
-            close: "Limpiar terminal",
-            min: "Minimizar",
-            max: "Maximizar",
-            wins: "Logros",
-          },
-          en: {
-            hello: "Hi, I'm",
-            tip: 'Type <span class="k">help</span> or tap a command:',
-            cmds: "Available commands",
-            tip2: "Tip: ↑ ↓ browse history, Tab autocompletes, Ctrl+L clears.",
-            nf: "command not found",
-            seeHelp: "Type",
-            toSee: "to see the commands.",
-            loc: "Location",
-            lang: "Languages",
-            int: "Areas of interest",
-            edu: "Education",
-            more: "more on GitHub",
-            view: "view project",
-            ev: "Conferences & webinars — Universidad Autónoma del Perú",
-            place: "Location",
-            who: "visitor",
-            login: "Last login",
-            langNow: "Current language: English. Use: lang es",
-            langSet: "Language set to English.",
-            aria: "Type a command",
-            close: "Clear terminal",
-            min: "Minimize",
-            max: "Maximize",
-            wins: "Achievements",
-          },
-        };
-        function s(k) {
-          return S[L][k];
-        }
-
-        var art =
-          " ____        _               _ _\n/ ___|  __ _| | __ _ ___    | (_)_ __ ___   ___ _ __   ___ ____\n\\___ \\ / _` | |/ _` / __|_  | | | '_ ` _ \\ / _ \\ '_ \\ / _ \\_  /\n ___) | (_| | | (_| \\__ \\ |_| | | | | | | |  __/ | | |  __// /\n|____/ \\__,_|_|\\__,_|___/\\___/|_|_| |_| |_|\\___|_| |_|\\___/___|\n";
-
-        var log = document.getElementById("log"),
-          inp = document.getElementById("inp"),
-          screen = document.getElementById("screen");
-        var win = document.getElementById("win"),
-          mirror = document.getElementById("mirror"),
-          field = document.getElementById("field");
-        var sr = document.getElementById("sr");
-        var reduce =
-          window.matchMedia &&
-          matchMedia("(prefers-reduced-motion: reduce)").matches;
-        var hist = [],
-          hi = 0,
-          anim = null,
-          typing = false;
-
-        function esc(t) {
-          return String(t).replace(/[&<>"]/g, function (c) {
-            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
-          });
-        }
-        function H(icon, t) {
-          return '<span class="h">' + I[icon] + esc(t) + "</span>";
-        }
-        function tags(list) {
+        })
+        .join("") +
+      "</div>"
+    );
+  }
+  function a(href, icon, label) {
+    return (
+      '<a href="' +
+      esc(href) +
+      '" target="_blank" rel="noopener">' +
+      I[icon] +
+      esc(label) +
+      "</a>"
+    );
+  }
+  function certLinks(name, verify) {
+    var o = "",
+      f = CERTS[slug(name)];
+    if (f) o += "  " + a("certificados/" + encodeURI(f), "link", s("viewCert"));
+    if (verify) o += "  " + a(verify, "shield", s("verify"));
+    return o;
+  }
+  var chipIcon = {
+    about: "user",
+    skills: "code",
+    experience: "brief",
+    projects: "folder",
+    certificates: "award",
+    events: "cal",
+    cv: "file",
+    contact: "mail",
+    github: "git",
+    theme: "palette",
+    help: "help",
+  };
+  function chips(list) {
+    return (
+      '<div class="row">' +
+      list
+        .map(function (c, i) {
           return (
-            '<div class="tags">' +
-            list
-              .map(function (t) {
-                return '<span class="tag">' + esc(x(t)) + "</span>";
-              })
-              .join("") +
-            "</div>"
+            '<button type="button" class="chip" data-cmd="' +
+            c +
+            '" style="--i:' +
+            i +
+            '">' +
+            I[chipIcon[c]] +
+            c +
+            "</button>"
+          );
+        })
+        .join("") +
+      "</div>"
+    );
+  }
+  function pad(str, n) {
+    return new Array(Math.max(1, n - str.length + 1)).join(" ");
+  }
+  function rainbow(t, off) {
+    var o = "",
+      n = 0,
+      lum = root.getAttribute("data-tone") === "light" ? "40%" : "64%";
+    for (var i = 0; i < t.length; i++) {
+      var ch = t.charAt(i);
+      if (/\s/.test(ch)) o += esc(ch);
+      else
+        o +=
+          '<span style="color:hsl(' +
+          ((n++ * 16 + off) % 360) +
+          ",88%," +
+          lum +
+          ')">' +
+          esc(ch) +
+          "</span>";
+    }
+    return o;
+  }
+  var tt;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(tt);
+    tt = setTimeout(function () {
+      toastEl.classList.remove("show");
+    }, 2200);
+  }
+  function copyText(t) {
+    function ok() {
+      toast(s("copied") + ": " + t);
+    }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = t;
+      ta.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        ok();
+      } catch (e) {}
+      ta.remove();
+      inp.focus();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(t).then(ok, fallback);
+    else fallback();
+  }
+  function ripple(btn, e) {
+    if (reduce) return;
+    var r = btn.getBoundingClientRect(),
+      sp = document.createElement("span");
+    sp.className = "rip";
+    var cx = e.clientX || r.left + r.width / 2,
+      cy = e.clientY || r.top + r.height / 2;
+    sp.style.left = cx - r.left + "px";
+    sp.style.top = cy - r.top + "px";
+    btn.appendChild(sp);
+    setTimeout(function () {
+      sp.remove();
+    }, 650);
+  }
+
+  /* ── 5. Línea de comandos: cursor de bloque + autocompletado fantasma ── */
+  function ghostFor(v) {
+    if (!v) return "";
+    var lv = v.toLowerCase(),
+      m = names.filter(function (n) {
+        return n !== lv && n.indexOf(lv) === 0 && (n !== "cv" || CV);
+      });
+    return m.length === 1 ? m[0].slice(v.length) : "";
+  }
+  function sync() {
+    var v = inp.value,
+      p = inp.selectionStart == null ? v.length : inp.selectionStart,
+      g = p === v.length ? ghostFor(v) : "";
+    mirror.innerHTML =
+      esc(v.slice(0, p)) +
+      '<span class="cur">' +
+      (g ? esc(g.charAt(0)) : esc(v.charAt(p)) || "&nbsp;") +
+      "</span>" +
+      (g
+        ? '<span class="ghost">' + esc(g.slice(1)) + "</span>"
+        : esc(v.slice(p + 1)));
+  }
+  ["input", "keyup", "click", "select"].forEach(function (ev) {
+    inp.addEventListener(ev, sync);
+  });
+  document.addEventListener("selectionchange", function () {
+    if (document.activeElement === inp) sync();
+  });
+  inp.addEventListener("focus", function () {
+    field.classList.remove("off");
+    sync();
+  });
+  inp.addEventListener("blur", function () {
+    field.classList.add("off");
+  });
+
+  /* ── 6. Temas y panel de apariencia ── */
+  function findTheme(id) {
+    return THEMES.filter(function (t) {
+      return t.id === id;
+    })[0];
+  }
+  function setThemeAttrs(id) {
+    var t = findTheme(id);
+    if (id === "default") root.removeAttribute("data-theme");
+    else root.setAttribute("data-theme", id);
+    root.setAttribute("data-tone", t && t.tone === "light" ? "light" : "dark");
+  }
+  function applyTheme(id) {
+    theme = id;
+    setThemeAttrs(id);
+    lsSet("theme", id);
+    markPanel();
+  }
+
+  var tp = document.getElementById("tp"),
+    tpGrid = document.getElementById("tp-grid"),
+    tpOpen = false;
+  var tpSpeed = document.getElementById("tp-speed"),
+    tpOut = document.getElementById("tp-speed-out"),
+    tpAccent = document.getElementById("tp-accent");
+  function markPanel() {
+    tpGrid.querySelectorAll(".sw").forEach(function (b) {
+      b.setAttribute(
+        "aria-pressed",
+        b.getAttribute("data-th") === theme ? "true" : "false",
+      );
+    });
+  }
+  function buildPanel() {
+    document.getElementById("tp-title").textContent = s("pTitle");
+    document.getElementById("tp-h-themes").textContent = s("pThemes");
+    document.getElementById("tp-h-fx").textContent = s("pFx");
+    document.getElementById("tp-h-accent").textContent = s("pAccent");
+    document.getElementById("tp-h-speed").textContent = s("pSpeed");
+    document.getElementById("tp-close").setAttribute("aria-label", s("pClose"));
+    document.getElementById("tp-random").textContent = s("pRandom");
+    document.getElementById("tp-accent-reset").textContent = s("pReset");
+    tpGrid.innerHTML = THEMES.map(function (t, i) {
+      var c = t.c;
+      return (
+        '<button type="button" class="sw" data-th="' +
+        t.id +
+        '" aria-pressed="false" style="--i:' +
+        i +
+        ";--b:" +
+        c[0] +
+        ";--c0:" +
+        c[1] +
+        ";--c1:" +
+        c[2] +
+        ";--c2:" +
+        c[3] +
+        ";--c3:" +
+        c[4] +
+        ";--c4:" +
+        c[5] +
+        '">' +
+        '<span class="pv"><i style="width:44%;background:var(--c1)"></i><i style="width:80%;background:var(--c0)"></i><i style="width:62%;background:var(--c2)"></i><i style="width:36%;background:var(--c3)"></i></span>' +
+        '<span class="nm">' +
+        esc(x(t.label)) +
+        "</span></button>"
+      );
+    }).join("");
+    document.getElementById("tp-fx").innerHTML = Object.keys(FXS)
+      .map(function (k) {
+        return (
+          '<label class="tg"><input type="checkbox" data-fx="' +
+          k +
+          '"' +
+          (fxState[k] ? " checked" : "") +
+          "><span>" +
+          esc(s(FXS[k])) +
+          "</span></label>"
+        );
+      })
+      .join("");
+    document.getElementById("tp-presets").innerHTML = Object.keys(PRESETS)
+      .map(function (k) {
+        return (
+          '<button type="button" class="pb" data-sp="' +
+          PRESETS[k] +
+          '" aria-pressed="' +
+          (cfg.speed === PRESETS[k]) +
+          '">' +
+          k +
+          "</button>"
+        );
+      })
+      .join("");
+    tpSpeed.value = Math.min(60, cfg.speed);
+    tpOut.textContent = speedLabel(cfg.speed);
+    var cur = hex6(getComputedStyle(root).getPropertyValue("--green"));
+    if (cur) tpAccent.value = cur;
+    markPanel();
+  }
+  function openPanel() {
+    buildPanel();
+    tp.classList.add("open");
+    tp.setAttribute("aria-hidden", "false");
+    tpOpen = true;
+    setTimeout(function () {
+      var b =
+        tpGrid.querySelector('.sw[aria-pressed="true"]') ||
+        tpGrid.querySelector(".sw");
+      if (b) b.focus({ preventScroll: true });
+    }, 60);
+  }
+  function closePanel() {
+    if (!tpOpen) return;
+    tp.classList.remove("open");
+    tp.setAttribute("aria-hidden", "true");
+    tpOpen = false;
+    setThemeAttrs(theme);
+    inp.focus({ preventScroll: true });
+  }
+  tpGrid.addEventListener("click", function (e) {
+    var b = e.target.closest(".sw");
+    if (b) applyTheme(b.getAttribute("data-th"));
+  });
+  tpGrid.addEventListener("pointerover", function (e) {
+    if (e.pointerType !== "mouse") return;
+    var b = e.target.closest(".sw");
+    if (b) setThemeAttrs(b.getAttribute("data-th"));
+  });
+  tpGrid.addEventListener("pointerleave", function () {
+    setThemeAttrs(theme);
+  });
+  document.getElementById("tp-fx").addEventListener("change", function (e) {
+    var k = e.target.getAttribute("data-fx");
+    if (k) setFx(k, e.target.checked);
+  });
+  tpSpeed.addEventListener("input", function () {
+    setSpeed(+tpSpeed.value);
+    tpOut.textContent = speedLabel(cfg.speed);
+    document.querySelectorAll("#tp-presets .pb").forEach(function (b) {
+      b.setAttribute(
+        "aria-pressed",
+        String(+b.getAttribute("data-sp") === cfg.speed),
+      );
+    });
+  });
+  document.getElementById("tp-presets").addEventListener("click", function (e) {
+    var b = e.target.closest(".pb");
+    if (!b) return;
+    setSpeed(+b.getAttribute("data-sp"));
+    tpSpeed.value = Math.min(60, cfg.speed);
+    tpOut.textContent = speedLabel(cfg.speed);
+    document.querySelectorAll("#tp-presets .pb").forEach(function (p) {
+      p.setAttribute("aria-pressed", String(p === b));
+    });
+  });
+  tpAccent.addEventListener("input", function () {
+    setAccent(tpAccent.value);
+  });
+  document
+    .getElementById("tp-accent-reset")
+    .addEventListener("click", function () {
+      resetAccent();
+      var cur = hex6(getComputedStyle(root).getPropertyValue("--green"));
+      if (cur) tpAccent.value = cur;
+    });
+  document.getElementById("tp-random").addEventListener("click", function () {
+    randomTheme();
+  });
+  document.getElementById("tp-close").addEventListener("click", closePanel);
+  tp.addEventListener("click", function (e) {
+    if (e.target === tp) closePanel();
+  });
+  function randomTheme() {
+    var others = THEMES.filter(function (t) {
+      return t.id !== theme;
+    });
+    var t = others[Math.floor(Math.random() * others.length)];
+    applyTheme(t.id);
+    return t;
+  }
+
+  /* ── 7. Efectos: matrix y confeti ── */
+  var mx = 0;
+  function matrixStop(say) {
+    if (!mx) return;
+    cancelAnimationFrame(mx);
+    mx = 0;
+    fx.classList.remove("on");
+    setTimeout(function () {
+      var c = fx.getContext("2d");
+      c.clearRect(0, 0, fx.width, fx.height);
+    }, 650);
+    if (say) add(s("mxOff"), "out");
+  }
+  function matrixStart() {
+    var c = fx,
+      ctx = c.getContext("2d"),
+      size = 15,
+      last = 0;
+    c.width = c.offsetWidth;
+    c.height = c.offsetHeight;
+    var cols = Math.ceil(c.width / size),
+      heads = [],
+      chars = "01アイウエオカキクケコサシスセソ{}[]<>/=+*$#";
+    for (var i = 0; i < cols; i++) heads[i] = Math.random() * -40;
+    c.classList.add("on");
+    function frame(t) {
+      mx = requestAnimationFrame(frame);
+      if (t - last < 60) return;
+      last = t;
+      var col =
+        getComputedStyle(root).getPropertyValue("--green").trim() || "#5af78e";
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.font = size + "px monospace";
+      ctx.fillStyle = col;
+      for (var i = 0; i < cols; i++) {
+        for (var j = 0; j < 12; j++) {
+          var y = (heads[i] - j) * size;
+          if (y < -size || y > c.height + size) continue;
+          ctx.globalAlpha = Math.max(0, 1 - j / 12);
+          ctx.fillText(
+            chars.charAt(Math.floor(Math.random() * chars.length)),
+            i * size,
+            y,
           );
         }
-        var chipIcon = {
-          about: "user",
-          skills: "code",
-          experience: "brief",
-          projects: "folder",
-          certificates: "award",
-          events: "cal",
-          contact: "mail",
-          help: "help",
-        };
-        function chips(list) {
+        heads[i] += 1;
+        if (heads[i] * size > c.height + 12 * size && Math.random() > 0.96)
+          heads[i] = Math.random() * -10;
+      }
+      ctx.globalAlpha = 1;
+    }
+    mx = requestAnimationFrame(frame);
+  }
+  function confetti() {
+    if (reduce) return;
+    var ctx = conf.getContext("2d"),
+      cs = getComputedStyle(root),
+      P = [],
+      t0 = 0,
+      i;
+    conf.width = innerWidth;
+    conf.height = innerHeight;
+    var cols = ["--green", "--blue", "--pink", "--yellow", "--red"].map(
+      function (v) {
+        return cs.getPropertyValue(v).trim() || "#fff";
+      },
+    );
+    for (i = 0; i < 150; i++)
+      P.push({
+        x: innerWidth / 2 + (Math.random() - 0.5) * 180,
+        y: innerHeight * 0.55,
+        vx: (Math.random() - 0.5) * 15,
+        vy: -(Math.random() * 13 + 5),
+        r: Math.random() * 5 + 3,
+        rot: Math.random() * 6,
+        vr: (Math.random() - 0.5) * 0.4,
+        c: cols[i % cols.length],
+      });
+    function f(t) {
+      if (!t0) t0 = t;
+      ctx.clearRect(0, 0, conf.width, conf.height);
+      var alive = false;
+      P.forEach(function (p) {
+        p.vy += 0.34;
+        p.vx *= 0.995;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vr;
+        if (p.y < conf.height + 20) alive = true;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.c;
+        ctx.globalAlpha = Math.max(0, 1 - (t - t0) / 3200);
+        ctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r);
+        ctx.restore();
+      });
+      if (alive && t - t0 < 3200) requestAnimationFrame(f);
+      else ctx.clearRect(0, 0, conf.width, conf.height);
+    }
+    requestAnimationFrame(f);
+  }
+
+  /* ── 8. Comandos ── */
+  function ghRender(u, repos) {
+    var user = D.github.replace(/\/+$/, "").split("/").pop();
+    var o =
+      H("git", "github.com/" + user) +
+      "\n" +
+      '<span class="y">' +
+      s("ghRepos") +
+      '</span> <span class="n">' +
+      (Number(u.public_repos) || 0) +
+      '</span>   <span class="y">' +
+      s("ghFollowers") +
+      '</span> <span class="n">' +
+      (Number(u.followers) || 0) +
+      "</span>\n\n" +
+      '<span class="y">' +
+      I.folder +
+      s("ghLatest") +
+      "</span>";
+    (Array.isArray(repos) ? repos : []).slice(0, 6).forEach(function (r) {
+      var url = /^https:\/\/github\.com\//.test(r.html_url || "")
+        ? r.html_url
+        : D.github;
+      o +=
+        '\n  <span class="g">▸</span> ' +
+        a(url, "link", String(r.name || "")) +
+        ' <span class="d">' +
+        (r.language ? "· " + esc(r.language) + " " : "") +
+        "· ★ " +
+        (Number(r.stargazers_count) || 0) +
+        "</span>" +
+        (r.description
+          ? '\n     <span class="d">' +
+            esc(String(r.description).slice(0, 80)) +
+            "</span>"
+          : "");
+    });
+    return o;
+  }
+  var FILES = [
+    ["about.md", "about"],
+    ["skills.md", "skills"],
+    ["experience.md", "experience"],
+    ["projects.md", "projects"],
+    ["certificates.md", "certificates"],
+    ["events.md", "events"],
+    ["contact.md", "contact"],
+    ["github.url", "github"],
+    ["cv.pdf", "cv"],
+  ];
+  var GCLASS = { main: "k", look: "h", fun: "y", sys: "g" };
+
+  var C = {
+    help: function () {
+      var o = H("help", s("cmds")),
+        gi = 0;
+      Object.keys(GROUPS).forEach(function (g) {
+        o +=
+          '\n\n<span class="cc' +
+          (gi++ % 5) +
+          '">' +
+          I.tool +
+          esc(x(GROUPS[g])) +
+          "</span>";
+        HELP.filter(function (r) {
+          return r[0] === g && (!r[4] || CV);
+        }).forEach(function (r) {
+          o +=
+            '\n  <span class="' +
+            GCLASS[g] +
+            '">' +
+            I[r[2]] +
+            r[1] +
+            "</span>" +
+            pad(r[1], 15) +
+            x(r[3]);
+        });
+      });
+      return o + '\n\n<span class="d">' + s("tip2") + "</span>";
+    },
+    about: function () {
+      return (
+        H("user", D.nombre) +
+        "\n" +
+        esc(x(D.rol)) +
+        " · " +
+        esc(x(D.exp)) +
+        ".\n\n" +
+        '<span class="y">' +
+        I.cap +
+        s("edu") +
+        "</span>  " +
+        esc(x(D.edu)) +
+        "\n" +
+        '<span class="y">' +
+        I.pin +
+        s("loc") +
+        "</span>  " +
+        esc(D.lugar) +
+        "\n" +
+        '<span class="y">' +
+        I.globe +
+        s("lang") +
+        "</span>  " +
+        esc(x(D.langs)) +
+        "\n\n" +
+        '<span class="y">' +
+        I.code +
+        s("int") +
+        "</span>" +
+        tags(D.interests, 2)
+      );
+    },
+    skills: function () {
+      return D.skills
+        .map(function (g, gi) {
           return (
-            '<div class="row">' +
-            list
+            '<span class="cc' +
+            (gi % 5) +
+            '">' +
+            I[g[1]] +
+            esc(x(g[0])) +
+            "</span>" +
+            tags(g[2], gi)
+          );
+        })
+        .join("");
+    },
+    experience: function () {
+      var bar = '<span class="d">│</span>';
+      return D.experience
+        .map(function (e, i) {
+          var o =
+            '<span class="cc' +
+            (i % 5) +
+            '">●</span> <span class="h">' +
+            esc(x(e.r)) +
+            "</span>\n" +
+            bar +
+            '  <span class="k">' +
+            esc(e.o) +
+            '</span> <span class="d">·</span> <span class="n">' +
+            esc(x(e.d)) +
+            "</span>";
+          if (e.note)
+            o += "\n" + bar + '  <span class="d">' + esc(x(e.note)) + "</span>";
+          if (e.wins && e.wins.length)
+            o +=
+              "\n" +
+              bar +
+              '  <span class="y">' +
+              s("wins") +
+              "</span>\n" +
+              e.wins
+                .map(function (w) {
+                  return bar + '  <span class="g">▸</span> ' + esc(x(w));
+                })
+                .join("\n");
+          return o;
+        })
+        .join("\n" + bar + "\n");
+    },
+    projects: function () {
+      return (
+        D.projects
+          .map(function (p, i) {
+            var o =
+              '<span class="cc' +
+              (i % 5) +
+              '">' +
+              I.folder +
+              '</span><span class="n">' +
+              p.y +
+              '</span>  <span class="cc' +
+              (i % 5) +
+              '">' +
+              esc(p.n) +
+              "</span>";
+            if (p.d) o += '\n     <span class="d">' + esc(x(p.d)) + "</span>";
+            var links = [],
+              shot = SHOTS[slug(p.n)];
+            if (p.u) links.push(a(p.u, "play", s("demo")));
+            if (p.r) links.push(a(p.r, "git", s("repo")));
+            if (shot)
+              links.push(a("proyectos/" + encodeURI(shot), "image", s("shot")));
+            if (links.length) o += "\n     " + links.join("  ");
+            return o;
+          })
+          .join("\n") +
+        "\n\n" +
+        a(D.github, "git", s("more"))
+      );
+    },
+    certificates: function () {
+      return D.certificates
+        .map(function (g, gi) {
+          return (
+            '<span class="cc' +
+            (gi % 5) +
+            '">' +
+            I.award +
+            esc(g[0]) +
+            "</span>\n" +
+            g[1]
               .map(function (c) {
                 return (
-                  '<button type="button" class="chip" data-cmd="' +
-                  c +
-                  '">' +
-                  I[chipIcon[c]] +
-                  c +
-                  "</button>"
-                );
-              })
-              .join("") +
-            "</div>"
-          );
-        }
-
-        /* cursor de bloque */
-        function sync() {
-          var v = inp.value,
-            p = inp.selectionStart == null ? v.length : inp.selectionStart;
-          mirror.innerHTML =
-            esc(v.slice(0, p)) +
-            '<span class="cur">' +
-            (esc(v.charAt(p)) || "&nbsp;") +
-            "</span>" +
-            esc(v.slice(p + 1));
-        }
-        ["input", "keyup", "click", "select"].forEach(function (ev) {
-          inp.addEventListener(ev, sync);
-        });
-        document.addEventListener("selectionchange", function () {
-          if (document.activeElement === inp) sync();
-        });
-        inp.addEventListener("focus", function () {
-          field.classList.remove("off");
-          sync();
-        });
-        inp.addEventListener("blur", function () {
-          field.classList.add("off");
-        });
-
-        /* animación de escritura sobre el DOM (conserva etiquetas e iconos) */
-        function finishAnim() {
-          if (anim) anim.finish();
-        }
-        function typeInto(el) {
-          if (reduce) return;
-          var nodes = [],
-            w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null),
-            n,
-            total = 0;
-          while ((n = w.nextNode())) {
-            nodes.push([n, n.nodeValue]);
-            total += n.nodeValue.length;
-            n.nodeValue = "";
-          }
-          var per = Math.max(4, Math.ceil(total / 60)),
-            i = 0,
-            k = 0,
-            raf;
-          function step() {
-            var left = per;
-            while (left > 0 && i < nodes.length) {
-              var o = nodes[i],
-                take = Math.min(left, o[1].length - k);
-              k += take;
-              o[0].nodeValue = o[1].slice(0, k);
-              left -= take;
-              if (k >= o[1].length) {
-                i++;
-                k = 0;
-              }
-            }
-            screen.scrollTop = screen.scrollHeight;
-            if (i < nodes.length) raf = requestAnimationFrame(step);
-            else anim = null;
-          }
-          anim = {
-            finish: function () {
-              cancelAnimationFrame(raf);
-              nodes.forEach(function (o) {
-                o[0].nodeValue = o[1];
-              });
-              anim = null;
-              screen.scrollTop = screen.scrollHeight;
-            },
-          };
-          step();
-        }
-        function add(html, cls, animate) {
-          var el = document.createElement("div");
-          el.className = cls || "out";
-          el.innerHTML = html;
-          log.appendChild(el);
-          if (animate) {
-            sr.textContent = el.textContent;
-            typeInto(el);
-          }
-          screen.scrollTop = screen.scrollHeight;
-        }
-
-        var C = {
-          help: function () {
-            var rows = [
-              ["about", "user", ["quién soy", "who I am"]],
-              [
-                "skills",
-                "code",
-                ["tecnologías y herramientas", "technologies & tools"],
-              ],
-              [
-                "experience",
-                "brief",
-                ["experiencia laboral", "work experience"],
-              ],
-              ["projects", "folder", ["proyectos", "projects"]],
-              [
-                "certificates",
-                "award",
-                ["my certifications", "my certifications"],
-              ],
-              [
-                "events",
-                "cal",
-                ["congresos y webinars", "conferences & webinars"],
-              ],
-              ["contact", "mail", ["cómo encontrarme", "how to reach me"]],
-              [
-                "lang",
-                "globe",
-                [
-                  "cambiar idioma: lang en | lang es",
-                  "switch language: lang en | lang es",
-                ],
-              ],
-              ["whoami", "term", ["tu usuario", "your user"]],
-              ["clear", "x", ["limpiar pantalla", "clear screen"]],
-            ];
-            return (
-              H("help", s("cmds")) +
-              "\n" +
-              rows
-                .map(function (r) {
-                  return (
-                    '  <span class="k">' +
-                    I[r[1]] +
-                    r[0] +
-                    "</span>" +
-                    new Array(Math.max(1, 15 - r[0].length)).join(" ") +
-                    x(r[2])
-                  );
-                })
-                .join("\n") +
-              '\n<span class="d">' +
-              s("tip2") +
-              "</span>"
-            );
-          },
-          about: function () {
-            return (
-              H("user", D.nombre) +
-              "\n" +
-              esc(x(D.rol)) +
-              " · " +
-              esc(x(D.exp)) +
-              ".\n\n" +
-              '<span class="y">' +
-              I.cap +
-              s("edu") +
-              "</span>  " +
-              esc(x(D.edu)) +
-              "\n" +
-              '<span class="y">' +
-              I.pin +
-              s("loc") +
-              "</span>  " +
-              esc(D.lugar) +
-              "\n" +
-              '<span class="y">' +
-              I.globe +
-              s("lang") +
-              "</span>  " +
-              esc(x(D.langs)) +
-              "\n\n" +
-              '<span class="y">' +
-              I.code +
-              s("int") +
-              "</span>" +
-              tags(D.interests)
-            );
-          },
-          skills: function () {
-            return D.skills
-              .map(function (g) {
-                return (
-                  '<span class="y">' +
-                  I[g[1]] +
-                  esc(x(g[0])) +
+                  '  <span class="g">' +
+                  I.check +
                   "</span>" +
-                  tags(g[2])
+                  esc(c[0]) +
+                  ' <span class="n">· ' +
+                  c[1] +
+                  "</span>" +
+                  certLinks(c[0], c[2])
                 );
               })
-              .join("");
-          },
-          experience: function () {
-            return D.experience
-              .map(function (e) {
-                var out =
-                  H("brief", x(e.r)) +
-                  "\n  " +
-                  esc(e.o) +
-                  ' <span class="d">· ' +
-                  esc(x(e.d)) +
-                  "</span>";
-                if (e.note)
-                  out += '\n  <span class="d">' + esc(x(e.note)) + "</span>";
-                if (e.wins && e.wins.length)
-                  out +=
-                    '\n  <span class="y">' +
-                    s("wins") +
-                    "</span>\n" +
-                    e.wins
-                      .map(function (w) {
-                        return '  <span class="g">▸</span> ' + esc(x(w));
-                      })
-                      .join("\n");
-                return out;
-              })
-              .join("\n\n");
-          },
-          projects: function () {
+              .join("\n")
+          );
+        })
+        .join("\n\n");
+    },
+    events: function () {
+      return (
+        '<span class="y">' +
+        I.cal +
+        s("ev") +
+        "</span>\n" +
+        D.events
+          .map(function (e) {
             return (
-              D.projects
-                .map(function (p) {
-                  var o =
-                    '<span class="g">' +
-                    I.folder +
-                    '</span><span class="d">' +
-                    p.y +
-                    '</span>  <span class="h" style="font-weight:500">' +
-                    esc(p.n) +
-                    "</span>";
-                  if (p.d)
-                    o += '\n     <span class="d">' + esc(x(p.d)) + "</span>";
-                  if (p.u)
-                    o +=
-                      '\n     <a href="' +
-                      esc(p.u) +
-                      '" target="_blank" rel="noopener">' +
-                      I.link +
-                      s("view") +
-                      "</a>";
-                  return o;
-                })
-                .join("\n") +
-              '\n\n<a href="' +
-              D.github +
-              '" target="_blank" rel="noopener">' +
-              I.git +
-              s("more") +
-              "</a>"
-            );
-          },
-          certificates: function () {
-            return D.certificates
-              .map(function (g) {
-                return (
-                  '<span class="y">' +
-                  I.award +
-                  esc(g[0]) +
-                  "</span>\n" +
-                  g[1]
-                    .map(function (c) {
-                      return (
-                        '  <span class="g">' +
-                        I.check +
-                        "</span>" +
-                        esc(c[0]) +
-                        ' <span class="d">· ' +
-                        c[1] +
-                        "</span>"
-                      );
-                    })
-                    .join("\n")
-                );
-              })
-              .join("\n\n");
-          },
-          events: function () {
-            return (
-              '<span class="y">' +
-              I.cal +
-              s("ev") +
-              "</span>\n" +
-              D.events
-                .map(function (e) {
-                  return (
-                    '  <span class="d">' +
-                    e[0] +
-                    "</span>  " +
-                    esc(L === "es" ? e[1] : e[2])
-                  );
-                })
-                .join("\n")
-            );
-          },
-          contact: function () {
-            return (
-              '<span class="y">' +
-              I.mail +
-              'Email</span>     <a href="mailto:' +
-              D.email +
-              '">' +
-              esc(D.email) +
-              "</a>\n" +
-              '<span class="y">' +
-              I.phone +
-              'WhatsApp</span>  <a href="' +
-              D.wa +
-              '" target="_blank" rel="noopener">' +
-              D.phone +
-              '</a> <span class="d">(<a href="tel:' +
-              D.tel +
-              '">call</a>)</span>\n' +
-              '<span class="y">' +
-              I.git +
-              'GitHub</span>    <a href="' +
-              D.github +
-              '" target="_blank" rel="noopener">github.com/salasjimenez</a>\n' +
-              '<span class="y">' +
-              I.pin +
-              s("place") +
+              '  <span class="n">' +
+              e[0] +
               "</span>  " +
-              esc(D.lugar)
+              esc(L === "es" ? e[1] : e[2]) +
+              certLinks(e[1], e[3])
             );
-          },
-          lang: function (arg) {
-            if (arg === "es" || arg === "en") {
-              setLang(arg, true);
-              return null;
-            }
-            return s("langNow");
-          },
-          whoami: function () {
-            return s("who");
-          },
-          clear: function () {
-            log.innerHTML = "";
-            intro(false);
-            return null;
-          },
-        };
-        var names = Object.keys(C);
+          })
+          .join("\n")
+      );
+    },
+    cv: function () {
+      if (!CV) return s("cvNone");
+      return (
+        '<span class="y">' +
+        I.file +
+        'CV</span>  <a href="cv/' +
+        encodeURI(CV) +
+        '" target="_blank" rel="noopener" download>' +
+        I.download +
+        s("cvDl") +
+        "</a>"
+      );
+    },
+    contact: function () {
+      var cp = function (t) {
+        return (
+          '<button type="button" class="chip mini" data-copy="' +
+          esc(t) +
+          '">' +
+          s("copy") +
+          "</button>"
+        );
+      };
+      var o =
+        '<span class="y">' +
+        I.mail +
+        'Email</span>     <a href="mailto:' +
+        D.email +
+        '">' +
+        esc(D.email) +
+        "</a>" +
+        cp(D.email) +
+        "\n" +
+        '<span class="y">' +
+        I.phone +
+        'WhatsApp</span>  <a href="' +
+        D.wa +
+        '" target="_blank" rel="noopener">' +
+        D.phone +
+        "</a>" +
+        cp(D.phone) +
+        "\n" +
+        '<span class="y">' +
+        I.git +
+        'GitHub</span>    <a href="' +
+        D.github +
+        '" target="_blank" rel="noopener">github.com/salasjimenez</a>';
+      if (D.links.linkedin)
+        o +=
+          '\n<span class="y">' +
+          I.linkedin +
+          "LinkedIn</span>  " +
+          a(
+            D.links.linkedin,
+            "link",
+            D.links.linkedin.replace(/^https?:\/\/(www\.)?/, ""),
+          );
+      if (D.links.credly)
+        o +=
+          '\n<span class="y">' +
+          I.shield +
+          "Credly</span>    " +
+          a(
+            D.links.credly,
+            "link",
+            D.links.credly.replace(/^https?:\/\/(www\.)?/, ""),
+          );
+      return (
+        o +
+        '\n<span class="y">' +
+        I.pin +
+        s("place") +
+        "</span>   " +
+        esc(D.lugar)
+      );
+    },
+    github: function () {
+      var user = D.github.replace(/\/+$/, "").split("/").pop(),
+        api = "https://api.github.com/users/" + encodeURIComponent(user);
+      var el = add('<span class="y spin">⠋</span> ' + s("gh"), "out"),
+        fr = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"],
+        n = 0;
+      var iv = setInterval(function () {
+        el.innerHTML =
+          '<span class="y spin">' + fr[++n % fr.length] + "</span> " + s("gh");
+        scroll();
+      }, 80);
+      Promise.all([fetch(api), fetch(api + "/repos?sort=updated&per_page=6")])
+        .then(function (rs) {
+          if (!rs[0].ok || !rs[1].ok) throw new Error("api");
+          return Promise.all([rs[0].json(), rs[1].json()]);
+        })
+        .then(function (r) {
+          clearInterval(iv);
+          el.innerHTML = ghRender(r[0], r[1]);
+          sr.textContent = el.textContent;
+          typeInto(el);
+        })
+        .catch(function () {
+          clearInterval(iv);
+          el.innerHTML = '<span class="y">✖</span> ' + s("ghErr");
+        });
+      return null;
+    },
+    neofetch: function () {
+      var kv = function (k, v) {
+        return (
+          '<span class="y">' +
+          esc(k) +
+          '</span><span class="d">:</span> ' +
+          esc(v)
+        );
+      };
+      var up = Math.round(performance.now() / 1000),
+        upS = up < 60 ? up + "s" : Math.floor(up / 60) + "m " + (up % 60) + "s";
+      var logo = [
+        "  ╭──────────────╮",
+        "  │ ● ● ●        │",
+        "  │ $ ./portfolio│",
+        "  │ █            │",
+        "  ╰──────────────╯",
+      ];
+      var pal = ["red", "yellow", "green", "blue", "pink"]
+        .map(function (c) {
+          return '<span style="color:var(--' + c + ')">███</span>';
+        })
+        .join("");
+      var info = [
+        '<span class="h">' +
+          ALIAS.toLowerCase() +
+          '</span><span class="d">@</span><span class="h">portafolio</span>',
+        '<span class="d">' + new Array(24).join("─") + "</span>",
+        kv(s("nfRole"), x(D.rol)),
+        kv(s("nfExp"), x(D.exp)),
+        kv(s("nfStack"), "Angular · Vue · Kubernetes · Terraform · GCP · AWS"),
+        kv(s("nfLoc"), D.lugar),
+        kv(s("nfLang"), L.toUpperCase()),
+        kv(s("nfTheme"), theme),
+        kv(s("nfShell"), "zsh · Astro"),
+        kv(s("nfUp"), upS),
+        pal,
+      ];
+      var rows = [],
+        n = Math.max(logo.length, info.length),
+        blank = new Array(21).join(" ");
+      for (var i = 0; i < n; i++)
+        rows.push(
+          '<span class="g">' +
+            (logo[i] || blank) +
+            "</span>  " +
+            (info[i] || ""),
+        );
+      return '<div class="nf">' + rows.join("\n") + "</div>";
+    },
+    matrix: function () {
+      if (mx) {
+        matrixStop(true);
+        return null;
+      }
+      if (reduce) return s("mxReduce");
+      matrixStart();
+      return s("mxOn");
+    },
+    theme: function (arg) {
+      if (!arg) {
+        openPanel();
+        return (
+          H("palette", s("themeNow") + ": " + theme) +
+          "\n" +
+          s("panelOpen") +
+          tags(
+            THEMES.map(function (t) {
+              return t.id;
+            }),
+            2,
+          ) +
+          '<span class="d">' +
+          s("themeUse") +
+          "</span>"
+        );
+      }
+      var ids = THEMES.map(function (t) {
+          return t.id;
+        }),
+        t;
+      if (arg === "random") t = randomTheme();
+      else if (arg === "next" || arg === "prev") {
+        var i = ids.indexOf(theme) + (arg === "next" ? 1 : -1 + ids.length);
+        t = THEMES[i % ids.length];
+        applyTheme(t.id);
+      } else {
+        t = findTheme(arg);
+        if (!t) return s("themeBad") + " " + s("themeUse");
+        applyTheme(t.id);
+      }
+      return (
+        '<span class="g">✔</span> ' +
+        s("themeSet") +
+        ' <span class="y">' +
+        t.id +
+        "</span> · " +
+        esc(x(t.label)) +
+        "."
+      );
+    },
+    speed: function (arg) {
+      if (!arg)
+        return (
+          H("play", s("speedNow") + ": " + speedLabel(cfg.speed)) +
+          "\n" +
+          Object.keys(PRESETS)
+            .map(function (k) {
+              return (
+                '  <span class="k">' +
+                k +
+                "</span>" +
+                pad(k, 10) +
+                speedLabel(PRESETS[k])
+              );
+            })
+            .join("\n") +
+          '\n<span class="d">' +
+          s("speedUse") +
+          "</span>"
+        );
+      var v = PRESETS.hasOwnProperty(arg)
+        ? PRESETS[arg]
+        : /^\d+$/.test(arg)
+          ? +arg
+          : -1;
+      if (v < 0 || v > 200) return s("speedBad") + " " + s("speedUse");
+      setSpeed(v);
+      return (
+        '<span class="g">✔</span> ' +
+        s("speedSet") +
+        ' <span class="y">' +
+        speedLabel(v) +
+        "</span>"
+      );
+    },
+    fx: function (arg, rest) {
+      var p = rest.toLowerCase().split(/\s+/),
+        name = p[0],
+        mode = p[1];
+      if (!name)
+        return (
+          H("code", s("pFx")) +
+          "\n" +
+          Object.keys(FXS)
+            .map(function (k) {
+              return (
+                '  <span class="k">' +
+                k +
+                "</span>" +
+                pad(k, 10) +
+                (fxState[k]
+                  ? '<span class="g">' + s("on") + "</span>"
+                  : '<span class="d">' + s("off") + "</span>")
+              );
+            })
+            .join("\n") +
+          '\n<span class="d">' +
+          s("fxUse") +
+          "</span>"
+        );
+      if (!FXS[name]) return s("fxBad") + " " + s("fxUse");
+      var on = mode === "on" ? true : mode === "off" ? false : !fxState[name];
+      setFx(name, on);
+      return (
+        '<span class="g">✔</span> ' +
+        esc(s(FXS[name])) +
+        ': <span class="y">' +
+        s(on ? "on" : "off") +
+        "</span>"
+      );
+    },
+    accent: function (arg) {
+      if (!arg) return s("accentUse");
+      if (arg === "reset") {
+        resetAccent();
+        return '<span class="g">✔</span> ' + s("accentReset");
+      }
+      var h = hex6(ACCENTS[arg] || arg);
+      if (!h) return s("accentBad") + " " + s("accentUse");
+      setAccent(h);
+      return (
+        '<span class="g">✔</span> ' +
+        s("accentSet") +
+        ' <span style="color:' +
+        h +
+        '">' +
+        h +
+        "</span>"
+      );
+    },
+    lang: function (arg) {
+      if (arg === "es" || arg === "en") {
+        setLang(arg, true);
+        return null;
+      }
+      return s("langNow");
+    },
+    lolcat: function (arg, rest) {
+      return rainbow(rest || D.nombre, Math.floor(Math.random() * 360));
+    },
+    cowsay: function (arg, rest) {
+      var t = (rest || s("cowDef")).slice(0, 38),
+        bar = new Array(t.length + 3).join("_"),
+        dash = new Array(t.length + 3).join("-");
+      return (
+        '<div class="nf cc2">' +
+        " " +
+        bar +
+        "\n&lt; " +
+        esc(t) +
+        " &gt;\n " +
+        dash +
+        "\n        \\   ^__^\n         \\  (oo)\\_______\n            (__)\\       )\\/\\\n                ||----w |\n                ||     ||</div>"
+      );
+    },
+    fortune: function () {
+      var f = D.fortunes[Math.floor(Math.random() * D.fortunes.length)];
+      return (
+        '<span class="cc2">“</span>' + esc(x(f)) + '<span class="cc2">”</span>'
+      );
+    },
+    confetti: function () {
+      confetti();
+      return '<span class="y">🎉</span> ' + rainbow("Confetti!", 40);
+    },
+    hire: function () {
+      confetti();
+      return '<span class="h">' + s("hire") + "</span>\n\n" + C.contact();
+    },
+    ls: function () {
+      var f = FILES.filter(function (r) {
+        return r[1] !== "cv" || CV;
+      });
+      return f
+        .map(function (r, i) {
+          return '<span class="cc' + (i % 5) + '">' + r[0] + "</span>";
+        })
+        .join("   ");
+    },
+    cat: function (arg) {
+      if (!arg) return "cat: " + s("lsNone");
+      var f = FILES.filter(function (r) {
+        return r[0] === arg && (r[1] !== "cv" || CV);
+      })[0];
+      return f ? C[f[1]]() : "cat: " + esc(arg) + ": " + s("lsNone");
+    },
+    open: function (arg) {
+      if (!arg) return s("openUse");
+      var map = {
+        github: D.github,
+        whatsapp: D.wa,
+        email: "mailto:" + D.email,
+        linkedin: D.links.linkedin,
+        credly: D.links.credly,
+        cv: CV ? "cv/" + encodeURI(CV) : null,
+      };
+      if (!map.hasOwnProperty(arg)) return s("openUse");
+      if (!map[arg]) return s("openNone") + " " + esc(arg) + ".";
+      if (/^mailto:/.test(map[arg])) location.href = map[arg];
+      else window.open(map[arg], "_blank", "noopener");
+      return s("opening") + ' <span class="y">' + esc(arg) + "</span>…";
+    },
+    banner: function () {
+      return '<pre class="art" style="margin:0">' + esc(art) + "</pre>";
+    },
+    history: function () {
+      return hist.length
+        ? hist
+            .map(function (h, i) {
+              return '  <span class="n">' + (i + 1) + "</span>  " + esc(h);
+            })
+            .join("\n")
+        : s("histEmpty");
+    },
+    echo: function (arg, rest) {
+      return esc(rest);
+    },
+    date: function () {
+      return (
+        '<span class="n">' +
+        new Date().toLocaleString(L === "es" ? "es-PE" : "en-US", {
+          dateStyle: "full",
+          timeStyle: "medium",
+        }) +
+        "</span>"
+      );
+    },
+    pwd: function () {
+      return "/home/visitante/portafolio";
+    },
+    whoami: function () {
+      return s("who");
+    },
+    sudo: function () {
+      return '<span class="y">' + s("sudo") + "</span>";
+    },
+    rm: function () {
+      return '<span class="y">' + s("rm") + "</span>";
+    },
+    clear: function () {
+      log.innerHTML = "";
+      intro(false);
+      return null;
+    },
+  };
+  names = Object.keys(C).filter(function (n) {
+    return n !== "sudo" && n !== "rm";
+  });
 
-        var PS =
-          '<span class="ps"><b>salasjimenez</b><i>@</i>portafolio <i>~</i> %</span>';
-        function run(raw) {
-          finishAnim();
-          var parts = raw.trim().toLowerCase().split(/\s+/),
-            cmd = parts[0] || "";
-          add(PS + " <span>" + esc(raw) + "</span>", "out");
-          if (!cmd) return;
-          hist.push(raw);
-          hi = hist.length;
-          if (C[cmd]) {
-            var r = C[cmd](parts[1]);
-            if (r !== null && r !== undefined) add(r, "out", true);
-          } else
-            add(
-              "zsh: " +
-                s("nf") +
-                ': <span class="y">' +
-                esc(cmd) +
-                "</span>. " +
-                s("seeHelp") +
-                ' <span class="k">help</span> ' +
-                s("toSee"),
-              "out",
-              true,
-            );
-        }
-        function typeCmd(cmd) {
-          finishAnim();
-          if (reduce || typing) {
-            if (!typing) run(cmd);
-            return;
-          }
-          typing = true;
+  /* ── 9. Ejecución: un solo comando y una sola animación a la vez ── */
+  var PS =
+    '<span class="ps"><b>' +
+    ALIAS.toLowerCase() +
+    "</b><i>@</i>portafolio <i>~</i> %</span>";
+  function run(raw) {
+    finishAnim();
+    stick = true;
+    var tokens = raw.trim().split(/\s+/),
+      cmd = (tokens[0] || "").toLowerCase(),
+      args = tokens.slice(1),
+      rest = args.join(" ");
+    add(PS + " <span>" + esc(raw) + "</span>", "out");
+    if (!cmd) return;
+    hist.push(raw);
+    hi = hist.length;
+    document.querySelectorAll(".chip[data-cmd]").forEach(function (c) {
+      c.classList.toggle("on", c.getAttribute("data-cmd") === cmd);
+    });
+    if (C.hasOwnProperty(cmd)) {
+      var r = C[cmd](args[0] ? args[0].toLowerCase() : undefined, rest, args);
+      if (r !== null && r !== undefined) add(r, "out", true);
+    } else
+      add(
+        "zsh: " +
+          s("nf") +
+          ': <span class="y">' +
+          esc(cmd) +
+          "</span>. " +
+          s("seeHelp") +
+          ' <span class="k">help</span> ' +
+          s("toSee"),
+        "out",
+        true,
+      );
+  }
+
+  /* Escribe el comando en la línea del prompt (letra por letra) y luego lo ejecuta. */
+  var pending = null;
+  function settle() {
+    finishAnim();
+    if (pending) {
+      var p = pending;
+      pending = null;
+      clearTimeout(p.timer);
+      inp.value = "";
+      sync();
+      run(p.cmd);
+      finishAnim();
+    }
+  }
+  function typeCmd(cmd) {
+    settle();
+    if (reduce || cfg.speed <= 0) {
+      run(cmd);
+      return;
+    }
+    var step = Math.max(22, Math.min(70, cfg.speed * 3)),
+      i = 0,
+      p = (pending = { cmd: cmd, timer: 0 });
+    inp.value = "";
+    (function tick() {
+      if (pending !== p) return;
+      inp.value = cmd.slice(0, i);
+      sync();
+      if (i++ < cmd.length) p.timer = setTimeout(tick, step);
+      else
+        p.timer = setTimeout(function () {
+          if (pending !== p) return;
+          pending = null;
           inp.value = "";
-          var i = 0;
-          (function tick() {
-            inp.value = cmd.slice(0, i);
-            sync();
-            if (i++ < cmd.length) setTimeout(tick, 38);
-            else
-              setTimeout(function () {
-                inp.value = "";
-                sync();
-                typing = false;
-                run(cmd);
-              }, 140);
-          })();
-        }
+          sync();
+          run(cmd);
+        }, 160);
+    })();
+  }
 
-        inp.addEventListener("keydown", function (e) {
-          if (typing) {
-            e.preventDefault();
-            return;
-          }
-          if (e.key === "Enter") {
-            var v = inp.value;
-            inp.value = "";
-            sync();
-            run(v);
-          } else if (e.key === "ArrowUp") {
-            e.preventDefault();
-            if (hi > 0) {
-              inp.value = hist[--hi];
-              sync();
-            }
-          } else if (e.key === "ArrowDown") {
-            e.preventDefault();
-            inp.value =
-              hi < hist.length - 1 ? hist[++hi] : ((hi = hist.length), "");
-            sync();
-          } else if (e.key === "Tab") {
-            e.preventDefault();
-            var m = names.filter(function (n) {
-              return n.indexOf(inp.value.toLowerCase()) === 0;
-            });
-            if (m.length === 1) {
-              inp.value = m[0];
-              sync();
-            }
-          } else if (e.key === "l" && e.ctrlKey) {
-            e.preventDefault();
-            C.clear();
-          } else finishAnim();
-        });
-        screen.addEventListener("click", function (e) {
-          var b = e.target.closest && e.target.closest("[data-cmd]");
-          if (b) {
-            typeCmd(b.getAttribute("data-cmd"));
-            inp.focus();
-            return;
-          }
-          if (!window.getSelection().toString()) inp.focus();
-        });
-        document.getElementById("b-close").onclick = function () {
-          C.clear();
-          inp.focus();
-        };
-        document.getElementById("b-min").onclick = function () {
-          win.classList.toggle("min");
-          win.classList.remove("max");
-        };
-        document.getElementById("b-max").onclick = function () {
-          win.classList.remove("min");
-          win.classList.toggle("max");
-        };
-
-        function intro(withLogin) {
-          if (withLogin)
-            add(
-              '<span class="d">' +
-                s("login") +
-                ": " +
-                new Date().toLocaleString(L === "es" ? "es-PE" : "en-US") +
-                " ttys001</span>",
-            );
-          add(
-            '<pre class="art" style="margin:0 0 14px">' + esc(art) + "</pre>",
-            "out",
-          );
-          add(
-            s("hello") +
-              ' <span class="h">' +
-              esc(D.nombre) +
-              "</span> — " +
-              esc(x(D.rol)) +
-              ".\n" +
-              s("tip"),
-            "out",
-            true,
-          );
-          add(
-            chips([
-              "about",
-              "skills",
-              "experience",
-              "projects",
-              "certificates",
-              "events",
-              "contact",
-              "help",
-            ]),
-            "out",
-          );
-        }
-
-        /* idioma */
-        function setLang(l, announce) {
-          finishAnim();
-          L = l;
-          try {
-            localStorage.setItem("lang", l);
-          } catch (e) {}
-          document.documentElement.lang = l;
-          inp.setAttribute("aria-label", s("aria"));
-          var bc = document.getElementById("b-close"),
-            bm = document.getElementById("b-min"),
-            bx = document.getElementById("b-max");
-          bc.setAttribute("aria-label", s("close"));
-          bm.setAttribute("aria-label", s("min"));
-          bx.setAttribute("aria-label", s("max"));
-          document.querySelectorAll(".lang button").forEach(function (b) {
-            b.setAttribute(
-              "aria-pressed",
-              b.getAttribute("data-l") === l ? "true" : "false",
-            );
-          });
-          tick();
-          log.innerHTML = "";
-          intro(false);
-          if (announce) add('<span class="g">✔</span> ' + s("langSet"), "out");
-        }
-        document.querySelectorAll(".lang button").forEach(function (b) {
-          b.addEventListener("click", function () {
-            setLang(b.getAttribute("data-l"), false);
-          });
-        });
-
-        /* reloj de la barra de menú */
-        function tick() {
-          var d = new Date(),
-            loc = L === "es" ? "es-PE" : "en-US";
-          document.getElementById("clock").textContent =
-            d.toLocaleDateString(loc, {
-              weekday: "short",
-              day: "numeric",
-              month: "short",
-            }) +
-            "  " +
-            d.toLocaleTimeString(loc, { hour: "2-digit", minute: "2-digit" });
-        }
-        setInterval(tick, 30000);
-
-        var saved = null;
-        try {
-          saved = localStorage.getItem("lang");
-        } catch (e) {}
-        var start =
-          saved === "en" || saved === "es"
-            ? saved
-            : (navigator.language || "es").slice(0, 2) === "en"
-              ? "en"
-              : "es";
-        L = start;
-        document.documentElement.lang = L;
-        inp.setAttribute("aria-label", s("aria"));
-        document.querySelectorAll(".lang button").forEach(function (b) {
-          b.setAttribute(
-            "aria-pressed",
-            b.getAttribute("data-l") === L ? "true" : "false",
-          );
-        });
-        tick();
-        intro(true);
+  inp.addEventListener("keydown", function (e) {
+    if (pending) settle();
+    if (e.key === "Enter") {
+      var v = inp.value;
+      inp.value = "";
+      sync();
+      run(v);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (hi > 0) {
+        inp.value = hist[--hi];
         sync();
+      }
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      inp.value = hi < hist.length - 1 ? hist[++hi] : ((hi = hist.length), "");
+      sync();
+    } else if (
+      e.key === "ArrowRight" &&
+      inp.selectionStart === inp.value.length
+    ) {
+      var g = ghostFor(inp.value);
+      if (g) {
+        e.preventDefault();
+        inp.value += g;
+        sync();
+      }
+    } else if (e.key === "Tab") {
+      e.preventDefault();
+      var m = names.filter(function (n) {
+        return n.indexOf(inp.value.toLowerCase()) === 0 && (n !== "cv" || CV);
+      });
+      if (m.length === 1) {
+        inp.value = m[0];
+        sync();
+      }
+    } else if (e.key === "l" && e.ctrlKey) {
+      e.preventDefault();
+      C.clear();
+    } else finishAnim();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    if (tpOpen) closePanel();
+    else {
+      settle();
+      matrixStop(true);
+    }
+  });
+  screen.addEventListener("click", function (e) {
+    var chip = e.target.closest && e.target.closest(".chip");
+    if (chip) ripple(chip, e);
+    var cp = e.target.closest && e.target.closest("[data-copy]");
+    if (cp) {
+      copyText(cp.getAttribute("data-copy"));
+      return;
+    }
+    var b = e.target.closest && e.target.closest("[data-cmd]");
+    if (b) {
+      typeCmd(b.getAttribute("data-cmd"));
+      inp.focus();
+      return;
+    }
+    if (!window.getSelection().toString()) inp.focus();
+  });
+
+  /* ── 10. Ventana: limpiar, minimizar al dock, maximizar, arrastrar; dock con lupa ── */
+  var pos = { x: 0, y: 0 },
+    MB = 30;
+  function applyPos() {
+    win.style.setProperty("--dx", pos.x + "px");
+    win.style.setProperty("--dy", pos.y + "px");
+  }
+  function setGone(g) {
+    win.classList.toggle("gone", g);
+    dock.classList.toggle("closed", g);
+    if (g) win.setAttribute("inert", "");
+    else {
+      win.removeAttribute("inert");
+      setTimeout(function () {
         inp.focus({ preventScroll: true });
-      })();
-    </script>
-  </body>
-</html>
+      }, 60);
+    }
+  }
+  function toggleMax() {
+    win.classList.toggle("max");
+  }
+  document.getElementById("b-close").onclick = function () {
+    settle();
+    C.clear();
+    inp.focus();
+  };
+  document.getElementById("b-min").onclick = function () {
+    setGone(true);
+  };
+  document.getElementById("b-max").onclick = toggleMax;
+
+  var bar = document.querySelector(".bar"),
+    drag = null;
+  bar.addEventListener("pointerdown", function (e) {
+    if (
+      e.target.closest(".dots") ||
+      win.classList.contains("max") ||
+      window.innerWidth <= 640 ||
+      (e.button && e.pointerType === "mouse")
+    )
+      return;
+    var r = win.getBoundingClientRect();
+    drag = {
+      sx: e.clientX,
+      sy: e.clientY,
+      ox: pos.x,
+      oy: pos.y,
+      bl: r.left - pos.x,
+      bt: r.top - pos.y,
+      w: r.width,
+    };
+    win.classList.add("dragging");
+    try {
+      bar.setPointerCapture(e.pointerId);
+    } catch (er) {}
+  });
+  bar.addEventListener("pointermove", function (e) {
+    if (!drag) return;
+    var left = drag.bl + drag.ox + e.clientX - drag.sx,
+      top = drag.bt + drag.oy + e.clientY - drag.sy;
+    left = Math.min(Math.max(left, -(drag.w - 120)), window.innerWidth - 120);
+    top = Math.min(Math.max(top, MB), window.innerHeight - 60);
+    pos.x = left - drag.bl;
+    pos.y = top - drag.bt;
+    applyPos();
+  });
+  function endDrag() {
+    drag = null;
+    win.classList.remove("dragging");
+  }
+  bar.addEventListener("pointerup", endDrag);
+  bar.addEventListener("pointercancel", endDrag);
+  bar.addEventListener("dblclick", function (e) {
+    if (!e.target.closest(".dots")) toggleMax();
+  });
+
+  var DK = [
+    ["terminal", "term", "#2b2c36", "#0d0e12"],
+    ["about", "user", "#5b8cff", "#3558d6"],
+    ["projects", "folder", "#f5a623", "#e07b00"],
+    ["certificates", "award", "#ff6a8a", "#d62f5a"],
+    ["github", "git", "#7a5cc2", "#43307a"],
+    ["cv", "file", "#34c7a0", "#14917a"],
+    ["contact", "mail", "#4cc9f0", "#1b8fc0"],
+    ["theme", "palette", "#b86bff", "#7a35d6"],
+  ];
+  function buildDock() {
+    dock.innerHTML = DK.filter(function (d) {
+      return d[0] !== "cv" || CV;
+    })
+      .map(function (d) {
+        var tip = d[0] === "terminal" ? s("dockTerm") : d[0];
+        return (
+          '<button type="button" class="dk" data-dk="' +
+          d[0] +
+          '" data-tip="' +
+          esc(tip) +
+          '" aria-label="' +
+          esc(tip) +
+          '" style="--c1:' +
+          d[2] +
+          ";--c2:" +
+          d[3] +
+          '">' +
+          I[d[1]] +
+          "</button>"
+        );
+      })
+      .join("");
+  }
+  dock.addEventListener("pointermove", function (e) {
+    if (e.pointerType !== "mouse" || reduce) return;
+    dock.querySelectorAll(".dk").forEach(function (b) {
+      var r = b.getBoundingClientRect(),
+        d = Math.abs(e.clientX - (r.left + r.width / 2)),
+        sc = 1 + 0.75 * Math.max(0, 1 - d / 110);
+      b.style.transform =
+        "scale(" +
+        sc.toFixed(3) +
+        ") translateY(" +
+        (-(sc - 1) * 6).toFixed(1) +
+        "px)";
+    });
+  });
+  dock.addEventListener("pointerleave", function () {
+    dock.querySelectorAll(".dk").forEach(function (b) {
+      b.style.transform = "";
+    });
+  });
+  dock.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".dk");
+    if (!b) return;
+    var k = b.getAttribute("data-dk");
+    if (!reduce) {
+      b.classList.remove("bounce");
+      void b.offsetWidth;
+      b.classList.add("bounce");
+    }
+    if (k === "terminal") {
+      setGone(!win.classList.contains("gone"));
+      return;
+    }
+    if (win.classList.contains("gone")) setGone(false);
+    typeCmd(k);
+  });
+
+  var praf = 0,
+    pxv = 0,
+    pyv = 0;
+  if (!reduce)
+    addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse") return;
+      pxv = (e.clientX / innerWidth - 0.5) * 2;
+      pyv = (e.clientY / innerHeight - 0.5) * 2;
+      if (!praf)
+        praf = requestAnimationFrame(function () {
+          praf = 0;
+          root.style.setProperty("--px", pxv.toFixed(3));
+          root.style.setProperty("--py", pyv.toFixed(3));
+        });
+    });
+
+  /* ── 11. Bienvenida, idioma, reloj y arranque ── */
+  function intro(withLogin) {
+    if (withLogin)
+      add(
+        '<span class="d">' +
+          s("login") +
+          ": " +
+          new Date().toLocaleString(L === "es" ? "es-PE" : "en-US") +
+          " ttys001</span>",
+      );
+    add(
+      '<pre class="art" style="margin:0 0 14px">' + esc(art) + "</pre>",
+      "out",
+    );
+    var list = [
+      "about",
+      "skills",
+      "experience",
+      "projects",
+      "certificates",
+      "events",
+    ];
+    if (CV) list.push("cv");
+    list.push("github", "contact", "theme", "help");
+    add(
+      s("hello") +
+        ' <span class="grad">' +
+        esc(D.nombre) +
+        "</span> — " +
+        esc(x(D.rol)) +
+        ".\n" +
+        s("tip"),
+      "out",
+      true,
+      function () {
+        add(chips(list), "out");
+      },
+    );
+  }
+  var booting = false,
+    bootCancel = null;
+  function boot(done) {
+    var seen = null;
+    try {
+      seen = sessionStorage.getItem("booted");
+    } catch (e) {}
+    if (reduce || seen) {
+      done();
+      return;
+    }
+    booting = true;
+    var lines = S[L].boot,
+      i = 0,
+      timer;
+    function finish() {
+      if (!booting) return;
+      booting = false;
+      clearTimeout(timer);
+      removeEventListener("keydown", finish, true);
+      removeEventListener("pointerdown", finish, true);
+      try {
+        sessionStorage.setItem("booted", "1");
+      } catch (e) {}
+      log.innerHTML = "";
+      done();
+    }
+    bootCancel = finish;
+    addEventListener("keydown", finish, true);
+    addEventListener("pointerdown", finish, true);
+    (function next() {
+      if (!booting) return;
+      if (i < lines.length) {
+        add('<span class="g">[ OK ]</span> ' + esc(lines[i++]) + "…");
+        timer = setTimeout(next, 280);
+      } else timer = setTimeout(finish, 450);
+    })();
+  }
+
+  function setLang(l, announce) {
+    if (booting && bootCancel) bootCancel();
+    settle();
+    L = l;
+    lsSet("lang", l);
+    document.documentElement.lang = l;
+    inp.setAttribute("aria-label", s("aria"));
+    document.getElementById("b-close").setAttribute("aria-label", s("close"));
+    document.getElementById("b-min").setAttribute("aria-label", s("min"));
+    document.getElementById("b-max").setAttribute("aria-label", s("max"));
+    document.querySelectorAll(".lang button").forEach(function (b) {
+      b.setAttribute(
+        "aria-pressed",
+        b.getAttribute("data-l") === l ? "true" : "false",
+      );
+    });
+    tick();
+    buildDock();
+    log.innerHTML = "";
+    intro(false);
+    if (announce) add('<span class="g">✔</span> ' + s("langSet"), "out");
+  }
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      setLang(b.getAttribute("data-l"), false);
+    });
+  });
+
+  function tick() {
+    var d = new Date(),
+      loc = L === "es" ? "es-PE" : "en-US";
+    document.getElementById("clock").textContent =
+      d.toLocaleDateString(loc, {
+        weekday: "short",
+        day: "numeric",
+        month: "short",
+      }) +
+      "  " +
+      d.toLocaleTimeString(loc, { hour: "2-digit", minute: "2-digit" });
+  }
+  setInterval(tick, 30000);
+
+  var savedL = lsGet("lang"),
+    savedT = lsGet("theme"),
+    savedA = lsGet("accent");
+  L =
+    savedL === "en" || savedL === "es"
+      ? savedL
+      : (navigator.language || "es").slice(0, 2) === "en"
+        ? "en"
+        : "es";
+  if (savedT && findTheme(savedT)) {
+    theme = savedT;
+    setThemeAttrs(savedT);
+  } else setThemeAttrs("default");
+  Object.keys(fxState).forEach(function (k) {
+    root.classList.toggle("fx-" + k, fxState[k]);
+  });
+  if (savedA && hex6(savedA)) setAccent(hex6(savedA));
+  document.documentElement.lang = L;
+  inp.setAttribute("aria-label", s("aria"));
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.setAttribute(
+      "aria-pressed",
+      b.getAttribute("data-l") === L ? "true" : "false",
+    );
+  });
+  tick();
+  buildDock();
+  sync();
+  boot(function () {
+    intro(true);
+  });
+  inp.focus({ preventScroll: true });
+})();
+</script></body></html>

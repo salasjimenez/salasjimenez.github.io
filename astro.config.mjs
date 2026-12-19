@@ -1,8 +1,15 @@
-import { defineConfig } from 'astro/config';
+import { defineConfig } from "astro/config";
+import fs from "node:fs";
 
-// El build se genera en /docs (GitHub Pages: Settings > Pages > Branch main, carpeta /docs)
-// Todo el CSS queda dentro del index.html y el JS usa <script is:inline>.
+// Si pones tu dominio propio en public/CNAME (una sola línea, ej. salasjimenez.dev),
+// el sitio lo usa automáticamente para las vistas previas al compartir (Open Graph).
+const cname = fs.existsSync("./public/CNAME")
+  ? fs.readFileSync("./public/CNAME", "utf8").trim()
+  : "";
+
 export default defineConfig({
-  outDir: './docs',
-  build: { inlineStylesheets: 'always' },
+  site: cname ? `https://${cname}` : "https://salasjimenez.github.io",
+  // base: '/nombre-del-repo/',   // descomenta si tu repo NO se llama salasjimenez.github.io
+  outDir: "./docs", // GitHub Pages: Settings > Pages > main / docs
+  build: { inlineStylesheets: "always" }, // todo el CSS dentro del index.html
 });

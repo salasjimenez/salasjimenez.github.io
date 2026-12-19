@@ -1,0 +1,41 @@
+---
+// Barra de menú tipo macOS: menús decorativos, selector ES/EN y reloj
+---
+<header class="menubar">
+  <div class="mb-l" aria-hidden="true"><span class="logo">&gt;_</span><b>Terminal</b><span>Shell</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span></div>
+  <div class="mb-r">
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-l="es" aria-pressed="true">ES</button>
+      <button type="button" data-l="en" aria-pressed="false">EN</button>
+    </div>
+    <time id="clock"></time>
+  </div>
+</header>
+
+<style is:global>
+  .menubar {
+    position: fixed; inset: 0 0 auto 0; height: var(--mb); z-index: 8;
+    display: flex; align-items: center; justify-content: space-between; padding: 0 14px;
+    background: rgba(28,28,32,.5); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    border-bottom: 1px solid rgba(255,255,255,.08); font-size: 12.5px; color: #eceef6;
+    animation: mbIn .6s ease both;
+  }
+  .mb-l, .mb-r { display: flex; align-items: center; gap: 16px; }
+  .mb-l b { font-weight: 700; }
+  .mb-l .logo { color: #5af78e; font-weight: 700; }
+  .lang { display: flex; border: 1px solid rgba(255,255,255,.28); border-radius: 6px; overflow: hidden; }
+  .lang button {
+    font: inherit; font-size: 11.5px; color: #eceef6; background: transparent; border: 0;
+    padding: 2px 9px; cursor: pointer; min-height: 20px; transition: background .2s, color .2s, transform .15s;
+  }
+  .lang button:hover { background: rgba(255,255,255,.18); }
+  .lang button:active { transform: scale(.92); }
+  .lang button[aria-pressed="true"] { background: rgba(255,255,255,.92); color: #1b1c23; font-weight: 700; }
+  .menubar time { color: #eceef6; white-space: nowrap; }
+  @keyframes mbIn { from { transform: translateY(-100%); } }
+  @media (max-width: 640px) {
+    .mb-l span, .mb-l b { display: none; }
+    .lang button { min-height: 24px; padding: 2px 11px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .menubar { animation: none; } }
+</style>

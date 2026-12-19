@@ -1,0 +1,7 @@
+---
+// La lógica vive en un archivo JavaScript independiente: src/scripts/terminal.js
+// Se incrusta al compilar para que docs/index.html siga siendo un único archivo
+// (los datos llegan por <script id="pt-data">, ver PortfolioData.astro).
+import code from '../scripts/terminal.js?raw';
+---
+<script is:inline set:html={code} />
