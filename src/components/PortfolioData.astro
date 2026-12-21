@@ -1,5 +1,5 @@
 ---
-// Serializa los datos (src/data/*) como JSON para el script de la terminal
+
 interface Props { data: object; }
 const json = JSON.stringify(Astro.props.data).replace(/</g, '\\u003c');
 ---

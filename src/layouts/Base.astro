@@ -1,7 +1,7 @@
 ---
-// Layout base: <head>, SEO, fondo de pantalla (webp) y variables/temas de color.
-interface Props { title: string; description: string; image: string; canonical: string; person: object; }
-const { title, description, image, canonical, person } = Astro.props;
+
+interface Props { title: string; description: string; canonical: string; person: object; }
+const { title, description, canonical, person } = Astro.props;
 const ld = JSON.stringify(person).replace(/</g, '\\u003c');
 ---
 <!doctype html>
@@ -13,22 +13,18 @@ const ld = JSON.stringify(person).replace(/</g, '\\u003c');
   <meta name="description" content={description} />
   <meta name="theme-color" content="#5b5d63" />
   <link rel="canonical" href={canonical} />
-  <!-- Vista previa al compartir (WhatsApp, LinkedIn, X...) -->
+  
   <meta property="og:type" content="website" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
-  <meta property="og:image" content={image} />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
-  <meta name="twitter:image" content={image} />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231c1c24'/><text x='5' y='22' font-size='16' fill='%2328c840' font-family='monospace'>%3E_</text></svg>" />
   <script is:inline type="application/ld+json" set:html={ld} />
   <style is:global>
-    /* ───── Variables y temas (comando `theme`) ───── */
+    
     :root {
       --wall: #5b5d63;
       --win: #1b1c23; --win-rgb: 27,28,35; --bar-a: #3a3b45; --bar-b: #2b2c35; --line: #3a3c48;
@@ -36,7 +32,7 @@ const ld = JSON.stringify(person).replace(/</g, '\\u003c');
       --green: #5af78e; --blue: #57c7ff; --pink: #ff6ac1; --yellow: #f3f99d; --red: #ff5c57;
       --bd: #4a4c59; --bar-line: #14151b; --soft: rgba(255,255,255,.03); --scroll: #444654;
       --mono: "SF Mono", SFMono-Regular, Menlo, Monaco, "Cascadia Mono", Consolas, ui-monospace, monospace;
-      --mb: 28px; --dock: 84px; --px: 0; --py: 0;
+      --mb: 30px; --dock: 98px; --px: 0; --py: 0;
     }
     html[data-theme="amber"] {
       --win: #1a1408; --win-rgb: 26,20,8; --txt: #ffcf70; --dim: #b39450; --green: #ffb000; --blue: #ffd166; --pink: #ff9f1c; --yellow: #ffe29a;
@@ -123,7 +119,7 @@ const ld = JSON.stringify(person).replace(/</g, '\\u003c');
     ::selection { background: rgba(87,199,255,.35); }
     :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 
-    /* ───── Fondo de pantalla (webp) con parallax suave ───── */
+    
     .wall {
       position: fixed; inset: -28px; z-index: -1; background: var(--wall) var(--wall-img, none) center / cover no-repeat;
       transform: translate3d(calc(var(--px) * -16px), calc(var(--py) * -10px), 0) scale(1.03);
@@ -131,8 +127,18 @@ const ld = JSON.stringify(person).replace(/</g, '\\u003c');
     }
     .wall::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,.28)); }
 
+    .paper {
+      position: fixed; z-index: -1; left: clamp(14px, 3vw, 76px); top: 50%; width: clamp(240px, 26vw, 470px); margin: 0; pointer-events: none;
+      transform: translate3d(calc(var(--px) * -30px), calc(-50% + var(--py) * -18px), 0) rotate(-5deg);
+      transition: transform .35s ease-out; filter: drop-shadow(0 26px 38px rgba(0,0,0,.5)); animation: paperIn .9s .2s cubic-bezier(.2,.9,.25,1.05) backwards;
+    }
+    .paper img { display: block; width: 100%; height: auto; border-radius: 3px; background: #fff; }
+    @keyframes paperIn { from { opacity: 0; transform: translate3d(-60px, -50%, 0) rotate(-12deg); } }
+    @media (max-width: 1150px) { .paper { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .paper { animation: none; transition: none; } }
+
     @media (max-width: 640px) {
-      :root { --mb: 32px; --dock: 0px; }
+      :root { --mb: 34px; --dock: 0px; }
       body { padding: calc(var(--mb) + 8px) 8px 8px; }
       .wall { background-position: 82% center; }
     }
@@ -141,6 +147,10 @@ const ld = JSON.stringify(person).replace(/</g, '\\u003c');
 </head>
 <body style="--wall-img: url('fondo.webp')">
   <div class="wall" aria-hidden="true"></div>
+  
+  <figure class="paper">
+    <img src="documento.webp" alt="Diploma de Bachiller en Ingeniería de Sistemas (documento sin valor oficial)" width="690" height="610" decoding="async" />
+  </figure>
   <slot />
 </body>
 </html>

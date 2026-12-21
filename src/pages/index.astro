@@ -1,4 +1,5 @@
 ---
+import fs from 'node:fs';
 import Base from '../layouts/Base.astro';
 import MenuBar from '../components/MenuBar.astro';
 import TerminalWindow from '../components/TerminalWindow.astro';
@@ -6,18 +7,606 @@ import Dock from '../components/Dock.astro';
 import ThemePanel from '../components/ThemePanel.astro';
 import PortfolioData from '../components/PortfolioData.astro';
 import TerminalScript from '../components/TerminalScript.astro';
-import { D, ART } from '../data/portfolio.js';
-import { S, HELP, GROUPS } from '../data/i18n.js';
-import { ICONS } from '../data/icons.js';
-import { THEMES } from '../data/themes.js';
-import { certFiles, projectFiles, cvFile } from '../data/files.js';
+
+const P = (d) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const ICONS = {
+  user: P('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/>'),
+  code: P('<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>'),
+  folder: P('<path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'),
+  award: P('<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>'),
+  brief: P('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>'),
+  mail: P('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'),
+  phone: P('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'),
+  git: P('<circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 8v8M18 10c0 5-12 2-12 6"/>'),
+  cloud: P('<path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/>'),
+  cal: P('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
+  pin: P('<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>'),
+  globe: P('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'),
+  help: P('<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>'),
+  term: P('<path d="M4 17l6-5-6-5M12 19h8"/>'),
+  tool: P('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>'),
+  layout: P('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/>'),
+  check: P('<path d="M5 12l5 5 9-10"/>'),
+  x: P('<path d="M6 6l12 12M18 6L6 18"/>'),
+  link: P('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
+  cap: P('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>'),
+  file: P('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>'),
+  download: P('<path d="M12 4v12M7 11l5 5 5-5M5 20h14"/>'),
+  image: P('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/>'),
+  shield: P('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'),
+  palette: P('<circle cx="12" cy="12" r="9"/><circle cx="8" cy="11" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16" cy="11" r="1"/>'),
+  play: P('<circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/>'),
+  linkedin: P('<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-7M12 13c0-2 1.5-3 3-3s2 1 2 3v4"/>'),
+};
+
+const THEMES = [
+  {
+    "id": "default",
+    "label": [
+      "Clásico oscuro",
+      "Classic dark"
+    ],
+    "tone": "dark",
+    "c": [
+      "#1b1c23",
+      "#d8dae5",
+      "#5af78e",
+      "#57c7ff",
+      "#ff6ac1",
+      "#f3f99d"
+    ]
+  },
+  {
+    "id": "amber",
+    "label": [
+      "Ámbar retro",
+      "Retro amber"
+    ],
+    "tone": "dark",
+    "c": [
+      "#1a1408",
+      "#ffcf70",
+      "#ffb000",
+      "#ffd166",
+      "#ff9f1c",
+      "#ffe29a"
+    ]
+  },
+  {
+    "id": "matrix",
+    "label": [
+      "Matrix",
+      "Matrix"
+    ],
+    "tone": "dark",
+    "c": [
+      "#060d07",
+      "#b8f5c4",
+      "#39ff6a",
+      "#7dffa8",
+      "#c6ffd2",
+      "#e5ffa8"
+    ]
+  },
+  {
+    "id": "light",
+    "label": [
+      "Claro",
+      "Light"
+    ],
+    "tone": "light",
+    "c": [
+      "#f7f7f9",
+      "#24262e",
+      "#167a34",
+      "#0b64a8",
+      "#a81f72",
+      "#7a5c00"
+    ]
+  },
+  {
+    "id": "dracula",
+    "label": [
+      "Drácula",
+      "Dracula"
+    ],
+    "tone": "dark",
+    "c": [
+      "#282a36",
+      "#f8f8f2",
+      "#50fa7b",
+      "#8be9fd",
+      "#ff79c6",
+      "#f1fa8c"
+    ]
+  },
+  {
+    "id": "nord",
+    "label": [
+      "Nord",
+      "Nord"
+    ],
+    "tone": "dark",
+    "c": [
+      "#2e3440",
+      "#d8dee9",
+      "#a3be8c",
+      "#88c0d0",
+      "#b48ead",
+      "#ebcb8b"
+    ]
+  },
+  {
+    "id": "solarized-dark",
+    "label": [
+      "Solarizado oscuro",
+      "Solarized dark"
+    ],
+    "tone": "dark",
+    "c": [
+      "#002b36",
+      "#93a1a1",
+      "#859900",
+      "#268bd2",
+      "#d33682",
+      "#b58900"
+    ]
+  },
+  {
+    "id": "solarized-light",
+    "label": [
+      "Solarizado claro",
+      "Solarized light"
+    ],
+    "tone": "light",
+    "c": [
+      "#fdf6e3",
+      "#586e75",
+      "#6b7f00",
+      "#1f78b8",
+      "#c02a73",
+      "#9a7000"
+    ]
+  },
+  {
+    "id": "gruvbox",
+    "label": [
+      "Gruvbox",
+      "Gruvbox"
+    ],
+    "tone": "dark",
+    "c": [
+      "#282828",
+      "#ebdbb2",
+      "#b8bb26",
+      "#83a598",
+      "#d3869b",
+      "#fabd2f"
+    ]
+  },
+  {
+    "id": "monokai",
+    "label": [
+      "Monokai",
+      "Monokai"
+    ],
+    "tone": "dark",
+    "c": [
+      "#272822",
+      "#f8f8f2",
+      "#a6e22e",
+      "#66d9ef",
+      "#f92672",
+      "#e6db74"
+    ]
+  },
+  {
+    "id": "tokyo-night",
+    "label": [
+      "Tokio de noche",
+      "Tokyo night"
+    ],
+    "tone": "dark",
+    "c": [
+      "#1a1b26",
+      "#c0caf5",
+      "#9ece6a",
+      "#7aa2f7",
+      "#bb9af7",
+      "#e0af68"
+    ]
+  },
+  {
+    "id": "catppuccin",
+    "label": [
+      "Catppuccin",
+      "Catppuccin"
+    ],
+    "tone": "dark",
+    "c": [
+      "#1e1e2e",
+      "#cdd6f4",
+      "#a6e3a1",
+      "#89b4fa",
+      "#f5c2e7",
+      "#f9e2af"
+    ]
+  },
+  {
+    "id": "synthwave",
+    "label": [
+      "Synthwave",
+      "Synthwave"
+    ],
+    "tone": "dark",
+    "c": [
+      "#241b2f",
+      "#f4eefc",
+      "#72f1b8",
+      "#36f9f6",
+      "#ff7edb",
+      "#fede5d"
+    ]
+  },
+  {
+    "id": "ocean",
+    "label": [
+      "Océano",
+      "Ocean"
+    ],
+    "tone": "dark",
+    "c": [
+      "#0b1d2a",
+      "#cfe8f5",
+      "#5fd7a7",
+      "#4cc9f0",
+      "#7aa2ff",
+      "#ffd166"
+    ]
+  },
+  {
+    "id": "sunset",
+    "label": [
+      "Atardecer",
+      "Sunset"
+    ],
+    "tone": "dark",
+    "c": [
+      "#2a1426",
+      "#ffe3d0",
+      "#ffb86b",
+      "#ff8fa3",
+      "#ff5d8f",
+      "#ffd36e"
+    ]
+  },
+  {
+    "id": "cyberpunk",
+    "label": [
+      "Cyberpunk",
+      "Cyberpunk"
+    ],
+    "tone": "dark",
+    "c": [
+      "#0d0221",
+      "#f1f1f1",
+      "#0aff9d",
+      "#00e5ff",
+      "#ff2a6d",
+      "#f9f002"
+    ]
+  },
+  {
+    "id": "rose-pine",
+    "label": [
+      "Rosé Pine",
+      "Rosé Pine"
+    ],
+    "tone": "dark",
+    "c": [
+      "#191724",
+      "#e0def4",
+      "#9ccfd8",
+      "#c4a7e7",
+      "#ebbcba",
+      "#f6c177"
+    ]
+  },
+  {
+    "id": "github-dark",
+    "label": [
+      "GitHub oscuro",
+      "GitHub dark"
+    ],
+    "tone": "dark",
+    "c": [
+      "#0d1117",
+      "#c9d1d9",
+      "#56d364",
+      "#58a6ff",
+      "#db61a2",
+      "#e3b341"
+    ]
+  },
+  {
+    "id": "mint",
+    "label": [
+      "Menta",
+      "Mint"
+    ],
+    "tone": "light",
+    "c": [
+      "#f2fbf7",
+      "#1f3a33",
+      "#0f8a5f",
+      "#1a73b8",
+      "#b0307a",
+      "#8a6a00"
+    ]
+  }
+];
+
+const S = {
+  es: { hello: 'Hola, soy', tip: 'Escribe <span class="k">help</span> o toca un comando:', cmds: 'Comandos disponibles',
+    tip2: 'Tip: ↑ ↓ historial · Tab o → autocompletan · Ctrl+L limpia · Esc salta la animación.', nf: 'comando no encontrado', seeHelp: 'Escribe', toSee: 'para ver los comandos.',
+    loc: 'Ubicación', lang: 'Idiomas', int: 'Áreas de interés', edu: 'Educación', more: 'más en GitHub',
+    ev: 'Congresos y webinars — Universidad Autónoma del Perú', place: 'Lugar', who: 'visitante', login: 'Último acceso',
+    langNow: 'Idioma actual: Español. Usa: lang en', langSet: 'Idioma cambiado a Español.', aria: 'Escribe un comando',
+    close: 'Limpiar terminal', min: 'Minimizar', max: 'Maximizar', wins: 'Logros',
+    viewCert: 'ver', verify: 'verificar', demo: 'demo', repo: 'código', shot: 'captura',
+    cvDl: 'Descargar CV (PDF)', cvNone: 'CV no disponible por ahora.',
+    gh: 'Consultando GitHub…', ghErr: 'No pude consultar GitHub ahora (sin conexión o límite de la API). Reintenta en un momento.',
+    ghRepos: 'Repos públicos', ghFollowers: 'Seguidores', ghLatest: 'Repos más recientes',
+    copied: 'Copiado al portapapeles', copy: 'copiar',
+    mxOn: 'Modo matrix activado. Escribe matrix otra vez (o pulsa Esc) para salir.', mxOff: 'Modo matrix desactivado.', mxReduce: 'Tienes “reducir movimiento” activado: no inicio la animación.',
+    boot: ['Cargando perfil', 'Montando certificados', 'Iniciando portafolio'], dockTerm: 'Terminal',
+    nfRole: 'Rol', nfExp: 'Experiencia', nfStack: 'Stack', nfUp: 'Tiempo activo', nfTheme: 'Tema', nfLang: 'Idioma', nfLoc: 'Lugar', nfShell: 'Shell',
+    tCert: 'Certificados', tCons: 'Constancias', tCong: 'Congresos y encuentros', tWeb: 'Webinars y talleres',
+    next: 'Sigue con:', guideHint: '¿Primera vez en una terminal? No hace falta escribir: toca cualquier botón. ¿Eres de RR. HH.? Prueba',
+    hints: ['toca un botón de arriba…', 'o escribe help y pulsa Enter…', 'prueba: summary (resumen rápido)', 'prueba: certificates', 'prueba: theme (cambia los colores)'],
+    gTitle: 'Guía rápida · 30 segundos', g1: 'Toca un botón: cada cuadro abre una sección (about = quién soy, projects = proyectos, contact = cómo contactarme).',
+    g2: 'También sirven el dock de abajo y los menús de arriba (Shell, View, Help…).', g3: '¿Prefieres escribir? Escribe help y pulsa Enter; con Tab se autocompleta.',
+    g4: 'Para reclutadores: summary muestra lo esencial en una sola pantalla.',
+    sumTitle: 'Resumen para reclutadores', sumLast: 'Último cargo', sumTrain: 'Formación continua', sumContact: 'Contacto',
+    guideBtn: 'Guía rápida',
+    themeNow: 'Tema actual', themeUse: 'Usa: theme <nombre> | theme random | theme next', themeSet: 'Tema cambiado a', themeBad: 'Tema desconocido.',
+    panelOpen: 'Panel de temas abierto (Esc para cerrar). También puedes escribir el nombre:',
+    pTitle: 'Temas y apariencia', pThemes: 'Temas', pFx: 'Efectos', pSpeed: 'Velocidad de escritura', pAccent: 'Color de acento',
+    pRandom: 'Aleatorio', pReset: 'Restablecer', pClose: 'Cerrar', instant: 'Instantáneo', perChar: 'ms por letra',
+    fxCrt: 'Pantalla CRT', fxGlow: 'Brillo neón', fxRainbow: 'Letras arcoíris',
+    speedNow: 'Velocidad de escritura', speedSet: 'Velocidad de escritura:', speedUse: 'Usa: speed slow | normal | fast | instant | <ms por letra>', speedBad: 'Valor no válido (0 a 200).',
+    fxUse: 'Usa: fx <crt|glow|rainbow> [on|off]', fxBad: 'Efecto desconocido.', on: 'activado', off: 'desactivado',
+    accentUse: 'Usa: accent #ff8800 | accent reset', accentBad: 'Color no válido (ejemplo: #ff8800).', accentSet: 'Color de acento aplicado.', accentReset: 'Color de acento restablecido.',
+    lsNone: 'No existe el archivo', openUse: 'Usa: open github | whatsapp | email | linkedin | credly', openNone: 'No hay enlace configurado para', opening: 'Abriendo',
+    histEmpty: 'Aún no has ejecutado comandos.', cowDef: '¡Hola, visitante!',
+    sudo: 'visitante no está en el archivo sudoers. Este incidente será reportado.', rm: 'rm: permiso denegado. Buen intento.',
+    hire: '¡Hablemos! Aquí tienes cómo contactarme:' },
+  en: { hello: "Hi, I'm", tip: 'Type <span class="k">help</span> or tap a command:', cmds: 'Available commands',
+    tip2: 'Tip: ↑ ↓ history · Tab or → autocomplete · Ctrl+L clears · Esc skips the animation.', nf: 'command not found', seeHelp: 'Type', toSee: 'to see the commands.',
+    loc: 'Location', lang: 'Languages', int: 'Areas of interest', edu: 'Education', more: 'more on GitHub',
+    ev: 'Conferences & webinars — Universidad Autónoma del Perú', place: 'Location', who: 'visitor', login: 'Last login',
+    langNow: 'Current language: English. Use: lang es', langSet: 'Language set to English.', aria: 'Type a command',
+    close: 'Clear terminal', min: 'Minimize', max: 'Maximize', wins: 'Achievements',
+    viewCert: 'view', verify: 'verify', demo: 'demo', repo: 'code', shot: 'screenshot',
+    cvDl: 'Download CV (PDF)', cvNone: 'CV not available right now.',
+    gh: 'Querying GitHub…', ghErr: 'Could not reach GitHub right now (offline or API limit). Try again shortly.',
+    ghRepos: 'Public repos', ghFollowers: 'Followers', ghLatest: 'Latest repos',
+    copied: 'Copied to clipboard', copy: 'copy',
+    mxOn: 'Matrix mode on. Type matrix again (or press Esc) to exit.', mxOff: 'Matrix mode off.', mxReduce: 'You have “reduce motion” enabled: not starting the animation.',
+    boot: ['Loading profile', 'Mounting certificates', 'Starting portfolio'], dockTerm: 'Terminal',
+    nfRole: 'Role', nfExp: 'Experience', nfStack: 'Stack', nfUp: 'Uptime', nfTheme: 'Theme', nfLang: 'Language', nfLoc: 'Location', nfShell: 'Shell',
+    tCert: 'Certificates', tCons: 'Attendance records', tCong: 'Congresses & meetings', tWeb: 'Webinars & workshops',
+    next: 'Keep going:', guideHint: 'First time in a terminal? No typing needed: just tap any button. Recruiter? Try',
+    hints: ['tap a button above…', 'or type help and press Enter…', 'try: summary (quick overview)', 'try: certificates', 'try: theme (change the colors)'],
+    gTitle: 'Quick guide · 30 seconds', g1: 'Tap a button: each box opens a section (about = who I am, projects = my work, contact = how to reach me).',
+    g2: 'The dock below and the menus above (Shell, View, Help…) work too.', g3: 'Prefer typing? Type help and press Enter; Tab autocompletes.',
+    g4: 'For recruiters: summary shows the essentials on a single screen.',
+    sumTitle: 'Recruiter summary', sumLast: 'Latest role', sumTrain: 'Continuing education', sumContact: 'Contact',
+    guideBtn: 'Quick guide',
+    themeNow: 'Current theme', themeUse: 'Use: theme <name> | theme random | theme next', themeSet: 'Theme changed to', themeBad: 'Unknown theme.',
+    panelOpen: 'Theme panel open (Esc to close). You can also type a name:',
+    pTitle: 'Themes & look', pThemes: 'Themes', pFx: 'Effects', pSpeed: 'Typing speed', pAccent: 'Accent color',
+    pRandom: 'Random', pReset: 'Reset', pClose: 'Close', instant: 'Instant', perChar: 'ms per letter',
+    fxCrt: 'CRT screen', fxGlow: 'Neon glow', fxRainbow: 'Rainbow letters',
+    speedNow: 'Typing speed', speedSet: 'Typing speed:', speedUse: 'Use: speed slow | normal | fast | instant | <ms per letter>', speedBad: 'Invalid value (0 to 200).',
+    fxUse: 'Use: fx <crt|glow|rainbow> [on|off]', fxBad: 'Unknown effect.', on: 'on', off: 'off',
+    accentUse: 'Use: accent #ff8800 | accent reset', accentBad: 'Invalid color (example: #ff8800).', accentSet: 'Accent color applied.', accentReset: 'Accent color reset.',
+    lsNone: 'No such file', openUse: 'Use: open github | whatsapp | email | linkedin | credly', openNone: 'No link configured for', opening: 'Opening',
+    histEmpty: 'You have not run any commands yet.', cowDef: 'Hello, visitor!',
+    sudo: 'visitor is not in the sudoers file. This incident will be reported.', rm: 'rm: permission denied. Nice try.',
+    hire: "Let's talk! Here's how to reach me:" },
+};
+
+const GROUPS = {
+  main: ['Portafolio', 'Portfolio'],
+  look: ['Apariencia', 'Look & feel'],
+  fun: ['Diversión', 'Fun'],
+  sys: ['Sistema', 'System'],
+};
+
+const HELP = [
+  ['main', 'guide', 'help', ['guía de 30 segundos', '30-second guide']],
+  ['main', 'summary', 'user', ['resumen para reclutadores', 'recruiter summary']],
+  ['main', 'about', 'user', ['quién soy', 'who I am']],
+  ['main', 'skills', 'code', ['tecnologías y herramientas', 'technologies & tools']],
+  ['main', 'experience', 'brief', ['experiencia laboral', 'work experience']],
+  ['main', 'projects', 'folder', ['proyectos', 'projects']],
+  ['main', 'certificates', 'award', ['mis certificados', 'my certificates']],
+  ['main', 'constancias', 'check', ['mis constancias', 'my attendance records']],
+  ['main', 'congresses', 'cal', ['congresos y encuentros', 'congresses & meetings']],
+  ['main', 'webinars', 'play', ['webinars y talleres', 'webinars & workshops']],
+  ['main', 'cv', 'file', ['descargar mi CV', 'download my CV'], true],
+  ['main', 'github', 'git', ['mis repos en vivo', 'my live repos']],
+  ['main', 'contact', 'mail', ['cómo encontrarme', 'how to reach me']],
+  ['look', 'theme', 'palette', ['panel con 19 temas (theme random)', 'panel with 19 themes (theme random)']],
+  ['look', 'speed', 'play', ['velocidad de escritura: speed fast', 'typing speed: speed fast']],
+  ['look', 'fx', 'code', ['efectos: fx crt on', 'effects: fx crt on']],
+  ['look', 'accent', 'palette', ['color de acento: accent #ff8800', 'accent color: accent #ff8800']],
+  ['look', 'lang', 'globe', ['idioma: lang en | lang es', 'language: lang en | lang es']],
+  ['fun', 'neofetch', 'term', ['resumen estilo sistema', 'system-style summary']],
+  ['fun', 'matrix', 'code', ['lluvia matrix (Esc sale)', 'matrix rain (Esc exits)']],
+  ['fun', 'lolcat', 'palette', ['texto arcoíris: lolcat hola', 'rainbow text: lolcat hi']],
+  ['fun', 'cowsay', 'user', ['una vaca que habla', 'a talking cow']],
+  ['fun', 'fortune', 'help', ['frase al azar', 'random quote']],
+  ['fun', 'confetti', 'award', ['celebración', 'celebration']],
+  ['fun', 'hire', 'mail', ['contrátame (con sorpresa)', 'hire me (with a surprise)']],
+  ['sys', 'ls', 'folder', ['lista de “archivos”', 'list “files”']],
+  ['sys', 'cat', 'file', ['abre uno: cat about.md', 'open one: cat about.md']],
+  ['sys', 'open', 'link', ['abre un enlace: open github', 'open a link: open github']],
+  ['sys', 'banner', 'term', ['muestra el logo', 'show the logo']],
+  ['sys', 'history', 'term', ['comandos usados', 'commands used']],
+  ['sys', 'echo', 'term', ['repite un texto', 'repeat a text']],
+  ['sys', 'date', 'cal', ['fecha y hora', 'date and time']],
+  ['sys', 'pwd', 'folder', ['ruta actual', 'current path']],
+  ['sys', 'whoami', 'user', ['tu usuario', 'your user']],
+  ['sys', 'clear', 'x', ['limpiar pantalla', 'clear screen']],
+];
+
+function listFiles(dir, re) {
+  try { return fs.readdirSync(dir).filter((f) => re.test(f)); } catch { return []; }
+}
+const certFiles = () => listFiles('./public/certificados', /\.(pdf|png|jpe?g|webp)$/i);
+const projectFiles = () => listFiles('./public/proyectos', /\.(png|jpe?g|webp|gif)$/i);
+const cvFile = () => listFiles('./public/cv', /\.pdf$/i)[0] || null;
+
+const D = {
+
+  typing: { speed: 14, max: 4000 },
+  nombre: 'Smith Jhonn Arthuro Pether Petherson Salas Jimenez',
+  rol: ['Desarrollador Full Stack · Cloud & DevOps', 'Full Stack Developer · Cloud & DevOps'],
+  exp: ['3 años de experiencia profesional', '3 years of professional experience'],
+  edu: ['Bachiller en Ingeniería de Sistemas — Universidad Autónoma del Perú (grado: 20 ene 2027)',
+        "Bachelor's degree in Systems Engineering — Universidad Autónoma del Perú (degree date: Jan 20, 2027)"],
+  langs: ['Español (nativo) · English (básico/intermedio) · Português (básico)',
+          'Spanish (native) · English (basic/intermediate) · Portuguese (basic)'],
+  lugar: 'Lima, Perú',
+  github: 'https://github.com/salasjimenez',
+  email: 'Jpsalasjimenez@gmail.com',
+  phone: '+51 914 491 874', tel: '+51914491874', wa: 'https://wa.me/51914491874',
+
+  links: { linkedin: null, credly: null },
+
+  interests: [['Backend & Frontend','Backend & Frontend'],['Cloud Computing','Cloud Computing'],['DevOps','DevOps'],['Automatización','Automation'],['APIs REST','REST APIs'],['Bases de Datos','Databases'],['QA Funcional','Functional QA'],['Datos e IA','Data & AI'],['ERP','ERP'],['Soporte Técnico','Technical Support']],
+
+  skills: [
+    [['Lenguajes','Languages'], 'code', ['TypeScript','JavaScript','Python','Java','PHP / Laravel','HTML / CSS','Vue','Odoo']],
+    [['Frameworks','Frameworks'], 'layout', ['Angular','React Native','Vue.js','Bootstrap']],
+    [['DevOps y automatización','DevOps & automation'], 'tool', ['Terraform','Kubernetes','Docker','Grafana','GitHub','GitLab','Bash','PowerShell','n8n','Obsidian','Codex','Claude Code','OpenCode','GitHub Copilot']],
+    [['Database y Cloud','Database & Cloud'], 'cloud', ['MySQL','SQL','PostgreSQL','Firebase','Supabase','R Studio','Google Cloud','AWS','Microsoft Azure']],
+    [['Office y soporte','Office & support'], 'brief', ['Word','Excel','Canva','ERP','SAP','CRM','Tickets',['Soporte técnico N1/N2','Technical support L1/L2']]],
+  ],
+
+  experience: [
+    { r: ['Analista de Sistema TI','Systems IT Analyst'], o: 'Overal Peru Sac', d: ['May 2026 – Sep 2026','May 2026 – Sep 2026'], note: null, wins: [] },
+    { r: ['Analista de Programación','Programming Analyst'], o: 'Devioz', d: ['Feb 2025 – May 2026','Feb 2025 – May 2026'],
+      note: ['Antes: Practicante Pre Profesional Backend (Ene – Mar 2026), desarrollo del sistema IaFinance.','Before: Pre-professional Backend Intern (Jan – Mar 2026), building the IaFinance system.'], wins: [] },
+    { r: ['Desarrollador de Sistemas Web','Web Systems Developer'], o: 'Freelance', d: ['Ago 2023 – Actualidad','Aug 2023 – Present'], note: null, wins: [] },
+    { r: ['Soporte Técnico y Coordinador de TI','Technical Support & IT Coordinator'], o: 'RositaNet', d: ['Oct 2020 – Feb 2024','Oct 2020 – Feb 2024'], note: null, wins: [] },
+  ],
+
+  projects: [
+    { y: '2023', n: 'Sistema Empresarial ERP', d: null, u: null, r: null },
+    { y: '2024', n: 'Sistema MiaServicios SaaS', d: null, u: null, r: null },
+    { y: '2025', n: 'Software TweetSentimentPipeline', d: null, u: null, r: null },
+    { y: '2026', n: 'Sistema CRM Odoo', d: null, u: null, r: null },
+    { y: '2026', n: 'Website L4D2 Fénix', d: null, u: null, r: null },
+    { y: '2026', n: 'Kiosco PWA', d: null, u: null, r: null },
+    { y: '2026', n: 'Landing pages QfDigitalSolutions', d: null, u: null, r: null },
+  ],
+
+  credentials: [
+
+    {"k": "certificate", "y": "2026", "n": "Certificado en Marketing en Redes Sociales", "o": "HubSpot Academy"},
+    {"k": "certificate", "y": "2026", "n": "Visual Studio Code: Mejora tu Velocidad para Codificar", "o": "DevTalles"},
+    {"k": "certificate", "y": "2026", "n": "Introduction to Python", "o": "DataCamp"},
+    {"k": "certificate", "y": "2026", "n": "Introduction to Git", "o": "DataCamp"},
+    {"k": "certificate", "y": "2026", "n": "Google: Introduction to AI Agents", "o": "DataCamp"},
+    {"k": "certificate", "y": "2026", "n": "Introduction to Java", "o": "DataCamp"},
+    {"k": "certificate", "y": "2026", "n": "Introduction to R", "o": "DataCamp"},
+    {"k": "certificate", "y": "2026", "n": "Certificación Progresiva: Desarrollador de Software y Programación Segura", "o": "Universidad Autónoma del Perú"},
+    {"k": "certificate", "y": "2026", "n": "Aprende LinkedIn Premium Career", "o": "LinkedIn"},
+    {"k": "certificate", "y": "2026", "n": "Python Essentials 1", "o": "Cisco"},
+    {"k": "certificate", "y": "2026", "n": "AWS Partner: Sales Accreditation - Training Badge", "o": "Amazon Web Services (AWS)"},
+    {"k": "certificate", "y": "2026", "n": "Desarrollo con IA: de 0 a Producción", "o": "BIG school"},
+    {"k": "certificate", "y": "2026", "n": "LinkedIn para la Búsqueda de Empleo", "o": "LinkedIn"},
+    {"k": "certificate", "y": "2026", "n": "AWS Partner: Generative AI Essentials - Training Badge", "o": "Amazon Web Services (AWS)"},
+    {"k": "certificate", "y": "2026", "n": "AWS Partner: Technical Accredited - Training Badge", "o": "Amazon Web Services (AWS)"},
+    {"k": "certificate", "y": "2026", "n": "Getting Started with DevOps on AWS", "o": "Amazon Web Services (AWS)"},
+    {"k": "certificate", "y": "2026", "n": "Fundamentals of Machine Learning and Artificial Intelligence", "o": "Amazon Web Services (AWS)"},
+    {"k": "certificate", "y": "2026", "n": "Protege tu Negocio: Ciberseguridad en el Teletrabajo", "o": "Google Digital Academy (Skillshop)"},
+    {"k": "certificate", "y": "2026", "n": "LinkedIn para Networking", "o": "LinkedIn"},
+    {"k": "certificate", "y": "2024", "n": "Google Cloud Computing Foundations Certificate", "o": "Google Cloud"},
+    {"k": "certificate", "y": "2024", "n": "Build a Secure Google Cloud Network Skill Badge", "o": "Google Cloud"},
+    {"k": "certificate", "y": "2024", "n": "Implement Load Balancing on Compute Engine Skill Badge", "o": "Google Cloud"},
+    {"k": "certificate", "y": "2024", "n": "Prepare Data for ML APIs on Google Cloud Skill Badge", "o": "Google Cloud"},
+    {"k": "certificate", "y": "2024", "n": "Set Up an App Dev Environment on Google Cloud Skill Badge", "o": "Google Cloud"},
+    {"k": "certificate", "y": "2024", "n": "Certificación Progresiva: Administrador de Redes y Comunicaciones", "o": "Universidad Autónoma del Perú"},
+    {"k": "certificate", "y": "2024", "n": "Cloud Computing", "o": "Google Digital Academy (Skillshop)"},
+    {"k": "certificate", "y": "2023", "n": "Certificación Progresiva: Java Programming", "o": "Universidad Autónoma del Perú"},
+    {"k": "certificate", "y": "2023", "n": "Certificación Progresiva: Database Design and Programming with SQL", "o": "Universidad Autónoma del Perú"},
+    {"k": "certificate", "y": "2022", "n": "Gestión de Calidad - ISO 9001", "o": "CENAP PERÚ"},
+
+    {"k": "constancia", "y": "2026", "n": "Caja, Ventas y Atención al Cliente", "o": "Ministerio de Trabajo y Promoción del Empleo (MTPE)"},
+    {"k": "constancia", "y": "2026", "n": "Prevención de Riesgos Laborales", "o": "Ministerio de Trabajo y Promoción del Empleo (MTPE)"},
+    {"k": "constancia", "y": "2026", "n": "La Inteligencia Artificial y las Patentes en Ciencias Médicas: Tendencias Globales", "o": "Indecopi"},
+    {"k": "constancia", "y": "2026", "n": "Word y Excel para el Trabajo (Nivel Básico)", "o": "Ministerio de Trabajo y Promoción del Empleo (MTPE)"},
+    {"k": "constancia", "y": "2026", "n": "Análisis de Datos con Microsoft Excel y Power BI", "o": "Universidad Autónoma del Perú"},
+    {"k": "constancia", "y": "2024", "n": "Ofimática Profesional", "o": "Universidad Autónoma del Perú"},
+    {"k": "constancia", "y": "2022", "n": "Habilidades Digitales", "o": "Universidad Autónoma del Perú"},
+    {"k": "constancia", "y": "2022", "n": "Data Analytics con R Studio", "o": "Universidad Autónoma del Perú"},
+    {"k": "constancia", "y": "2022", "n": "Programa Intensivo en Excel y Power BI", "o": "Universidad Autónoma del Perú"},
+
+    {"k": "congress", "y": "2026", "n": "Congreso Internacional de Ingeniería y Arquitectura: Inteligencia Artificial, Ciencia de Datos y Sostenibilidad", "o": "Universidad Autónoma del Perú", "t": "International Congress of Engineering and Architecture: Artificial Intelligence, Data Science and Sustainability"},
+    {"k": "congress", "y": "2025", "n": "IV Encuentro Internacional de Marketing", "o": "Universidad Autónoma del Perú", "t": "IV International Marketing Meeting"},
+    {"k": "congress", "y": "2025", "n": "Semana de la Inteligencia Artificial", "o": "Universidad Autónoma del Perú", "t": "Artificial Intelligence Week"},
+    {"k": "congress", "y": "2025", "n": "Congreso Internacional: Gestión y Comunicación 5.0", "o": "Universidad Autónoma del Perú", "t": "International Congress: Management and Communication 5.0"},
+    {"k": "congress", "y": "2025", "n": "Congreso Internacional Smart Design: Tecnología y Creatividad en la Ingeniería y Arquitectura", "o": "Universidad Autónoma del Perú", "t": "International Congress Smart Design: Technology and Creativity in Engineering and Architecture"},
+    {"k": "congress", "y": "2024", "n": "Semana de la Industria 5.0: Inteligencia Artificial, Empleabilidad y Productividad Empresarial", "o": "Universidad Autónoma del Perú", "t": "Industry 5.0 Week: Artificial Intelligence, Employability and Business Productivity"},
+    {"k": "congress", "y": "2024", "n": "Congreso Internacional: Tecnologías Emergentes Aplicadas a la Ingeniería y Arquitectura", "o": "Universidad Autónoma del Perú", "t": "International Congress: Emerging Technologies Applied to Engineering and Architecture"},
+    {"k": "congress", "y": "2023", "n": "Congreso Internacional de Ingeniería y Arquitectura", "o": "Universidad Autónoma del Perú", "t": "International Congress of Engineering and Architecture"},
+    {"k": "congress", "y": "2022", "n": "Congreso Internacional de la Facultad de Ciencias de Gestión", "o": "Universidad Autónoma del Perú", "t": "International Congress of the Faculty of Management Sciences"},
+    {"k": "congress", "y": "2022", "n": "Semana de la Ingeniería y Arquitectura: Tecnología Aplicada a la Ingeniería y Arquitectura", "o": "Universidad Autónoma del Perú", "t": "Engineering and Architecture Week: Technology Applied to Engineering and Architecture"},
+
+    {"k": "webinar", "y": "2026", "n": "Programa de Inserción Laboral: Sesión 1: Tips para Conquistar el Empleo en Ingenieros y Arquitectos", "o": "Universidad Autónoma del Perú", "t": "Job Placement Program: Session 1: Tips to Land a Job for Engineers and Architects"},
+    {"k": "webinar", "y": "2025", "n": "Webinar Internacional Robots en Casa: La Disrupción de la Ciberseguridad en tu Vida Cotidiana", "o": "Universidad Autónoma del Perú", "t": "International Webinar Robots at Home: How Cybersecurity Is Disrupting Everyday Life"},
+    {"k": "webinar", "y": "2025", "n": "Webinar Internacional: Revolución Digital: El Impacto de la IA Generativa, Agentes Inteligentes y el Desafío de Implementarla", "o": "Universidad Autónoma del Perú", "t": "International Webinar: Digital Revolution: The Impact of Generative AI, Intelligent Agents and the Challenge of Implementing It"},
+    {"k": "webinar", "y": "2024", "n": "Webinar: Ciberseguridad en la Era de la Inteligencia Artificial: Retos y Oportunidades", "o": "Universidad Autónoma del Perú", "t": "Webinar: Cybersecurity in the Age of Artificial Intelligence: Challenges and Opportunities"},
+    {"k": "webinar", "y": "2024", "n": "Bootcamp Internacional", "o": "Universidad Autónoma del Perú", "t": "International Bootcamp"},
+    {"k": "webinar", "y": "2024", "n": "Webinar Internacional: Capturando Fantasmas que Atentan contra la Tranquilidad Ciudadana con la Ayuda de la IA", "o": "Universidad Autónoma del Perú", "t": "International Webinar: Catching Ghosts That Threaten Public Peace with the Help of AI"},
+    {"k": "webinar", "y": "2024", "n": "La Inteligencia Artificial: Ángel o Demonio, un Panorama del Futuro Humano en un Contexto de IA", "o": "Universidad Autónoma del Perú", "t": "Artificial Intelligence: Angel or Demon, an Outlook on the Human Future in an AI Context"},
+    {"k": "webinar", "y": "2023", "n": "Webinar Internacional de Ingeniería de Sistemas e Ingeniería de Software", "o": "Universidad Autónoma del Perú", "t": "International Webinar on Systems Engineering and Software Engineering"},
+    {"k": "webinar", "y": "2022", "n": "Taller de Empleabilidad de la Empresa Caja Huancayo", "o": "Universidad Autónoma del Perú", "t": "Employability Workshop by Caja Huancayo"},
+    {"k": "webinar", "y": "2022", "n": "Webinar Internacional: Análisis Forense en la Nube", "o": "Universidad Autónoma del Perú", "t": "International Webinar: Cloud Forensics"},
+    {"k": "webinar", "y": "2021", "n": "Emprender para Ser Feliz", "o": "Universidad Autónoma del Perú", "t": "Start a Business to Be Happy"},
+  ],
+
+  fortunes: [
+    ['Primero hazlo funcionar, luego hazlo bonito y al final hazlo rápido.', 'Make it work, then make it pretty, and only then make it fast.'],
+    ['Un bug es solo una función que aún no entiendes.', 'A bug is just a feature you do not understand yet.'],
+    ['Haz commits pequeños: tu yo del futuro te lo agradecerá.', 'Make small commits: your future self will thank you.'],
+    ['La mejor infraestructura es la que se recrea con un solo comando.', 'The best infrastructure is the one you can recreate with a single command.'],
+    ['Si lo haces dos veces, automatízalo.', 'If you do it twice, automate it.'],
+    ['Los logs de hoy son la tranquilidad de mañana.', "Today's logs are tomorrow's peace of mind."],
+    ['La nube es la computadora de otra persona; Terraform es tu lista de compras.', "The cloud is someone else's computer; Terraform is your shopping list."],
+    ['En producción nadie escucha excusas, solo métricas.', 'Production does not hear excuses, only metrics.'],
+    ['Un buen README vale más que mil mensajes de “¿cómo se corre esto?”.', 'A good README beats a thousand “how do I run this?” messages.'],
+    ['Duerme: el bug seguirá ahí mañana, pero tu cerebro lo verá distinto.', 'Sleep on it: the bug will still be there tomorrow, but your brain will see it differently.'],
+  ],
+};
+
+const ART = [
+  " ____        _               _ _",
+  "/ ___|  __ _| | __ _ ___    | (_)_ __ ___   ___ _ __   ___ ____",
+  "\\___ \\ / _` | |/ _` / __|_  | | | '_ ` _ \\ / _ \\ '_ \\ / _ \\_  /",
+  " ___) | (_| | | (_| \\__ \\ |_| | | | | | | |  __/ | | |  __// /",
+  "|____/ \\__,_|_|\\__,_|___/\\___/|_|_| |_| |_|\\___|_| |_|\\___/___|"
+];
 
 const alias = 'SalasJimenez';
 const site = Astro.site ?? new URL('https://salasjimenez.github.io');
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const canonical = new URL(base, site).href;
-const image = new URL(base + 'og.png', site).href;
-const title = `${alias} — Portafolio · Full Stack, Cloud & DevOps`;
+const title = `${alias} • Portafolio`;
 const description = 'Portafolio de Smith Jhonn Arthuro Pether Petherson Salas Jimenez: desarrollador Full Stack con foco en Cloud y DevOps. Navega la terminal para ver proyectos, certificados y contacto.';
 const person = {
   '@context': 'https://schema.org', '@type': 'Person', name: D.nombre, alternateName: alias,
@@ -29,7 +618,7 @@ const data = {
   files: { certs: certFiles(), projects: projectFiles(), cv: cvFile() },
 };
 ---
-<Base title={title} description={description} image={image} canonical={canonical} person={person}>
+<Base title={title} description={description} canonical={canonical} person={person}>
   <MenuBar />
   <TerminalWindow alias={alias} email={D.email} github={D.github} />
   <Dock />

@@ -1,10 +1,10 @@
 {
   "name": "portafolio-terminal",
   "type": "module",
-  "version": "1.0.0",
+  "version": "1.2.3",
   "scripts": {
     "dev": "astro dev",
-    "start": "node scripts/dev-docs.mjs",
+    "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview"
   },

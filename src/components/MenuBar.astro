@@ -1,41 +1,103 @@
 ---
-// Barra de menú tipo macOS: menús decorativos, selector ES/EN y reloj
+
 ---
-<header class="menubar">
-  <div class="mb-l" aria-hidden="true"><span class="logo">&gt;_</span><b>Terminal</b><span>Shell</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span></div>
+<header class="menubar" id="menubar">
+  <nav class="mb-l" id="mb" aria-label="Menú principal / Main menu">
+    <button type="button" class="mi mi-logo" data-menu="terminal" aria-haspopup="menu" aria-expanded="false" aria-label="Terminal">&gt;_</button>
+    <button type="button" class="mi mi-b" data-menu="terminal" aria-haspopup="menu" aria-expanded="false">Terminal</button>
+    <button type="button" class="mi" data-menu="shell" aria-haspopup="menu" aria-expanded="false">Shell</button>
+    <button type="button" class="mi mi-x" data-menu="edit" aria-haspopup="menu" aria-expanded="false">Edit</button>
+    <button type="button" class="mi" data-menu="view" aria-haspopup="menu" aria-expanded="false">View</button>
+    <button type="button" class="mi mi-x" data-menu="window" aria-haspopup="menu" aria-expanded="false">Window</button>
+    <button type="button" class="mi" data-menu="help" aria-haspopup="menu" aria-expanded="false">Help</button>
+  </nav>
   <div class="mb-r">
-    <div class="lang" role="group" aria-label="Idioma / Language">
+    <div class="lang" id="lang" data-v="es" role="group" aria-label="Idioma / Language">
       <button type="button" data-l="es" aria-pressed="true">ES</button>
       <button type="button" data-l="en" aria-pressed="false">EN</button>
     </div>
-    <time id="clock"></time>
+    <button type="button" class="clk" id="clockbtn" aria-label="Fecha y hora / Date and time"><time id="clock"></time></button>
   </div>
+  <div class="dd" id="dd" role="menu" aria-label="Menú"></div>
 </header>
 
 <style is:global>
   .menubar {
-    position: fixed; inset: 0 0 auto 0; height: var(--mb); z-index: 8;
-    display: flex; align-items: center; justify-content: space-between; padding: 0 14px;
-    background: rgba(28,28,32,.5); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4);
-    border-bottom: 1px solid rgba(255,255,255,.08); font-size: 12.5px; color: #eceef6;
+    position: fixed; inset: 0 0 auto 0; height: var(--mb); z-index: 12; display: flex; align-items: center; justify-content: space-between; padding: 0 10px;
+    background: rgba(14,14,20,.8); backdrop-filter: blur(18px) saturate(1.5); -webkit-backdrop-filter: blur(18px) saturate(1.5);
+    border-bottom: 1px solid rgba(255,255,255,.14); color: #f5f6fa; font-size: 13px; text-shadow: 0 1px 2px rgba(0,0,0,.5);
     animation: mbIn .6s ease both;
   }
-  .mb-l, .mb-r { display: flex; align-items: center; gap: 16px; }
-  .mb-l b { font-weight: 700; }
-  .mb-l .logo { color: #5af78e; font-weight: 700; }
-  .lang { display: flex; border: 1px solid rgba(255,255,255,.28); border-radius: 6px; overflow: hidden; }
+  .mb-l, .mb-r { display: flex; align-items: center; gap: 2px; }
+  .mb-r { gap: 10px; }
+  .mi, .clk {
+    position: relative; font: inherit; color: inherit; text-shadow: inherit; background: transparent; border: 0; border-radius: 6px;
+    padding: 2px 9px; height: calc(var(--mb) - 8px); cursor: pointer; transition: background .18s, transform .15s;
+  }
+  .mi::after, .clk::after {
+    content: ""; position: absolute; left: 9px; right: 9px; bottom: 1px; height: 2px; border-radius: 2px; background: #5af78e;
+    transform: scaleX(0); transform-origin: left; transition: transform .25s cubic-bezier(.2,.9,.3,1);
+  }
+  .mi:hover, .clk:hover { background: rgba(255,255,255,.16); }
+  .mi:hover::after, .clk:hover::after { transform: scaleX(1); }
+  .mi:active, .clk:active { transform: scale(.94); }
+  .mi[aria-expanded="true"] { background: rgba(255,255,255,.26); }
+  .mi[aria-expanded="true"]::after { transform: scaleX(1); }
+  .mi-logo { color: #5af78e; font-weight: 800; letter-spacing: .02em; }
+  .mi-b { font-weight: 800; }
+  .mi:focus-visible, .clk:focus-visible, .lang button:focus-visible { outline: 2px solid #8cc8ff; outline-offset: 1px; }
+  .clk time { white-space: nowrap; }
+
+  
+  .lang { position: relative; display: flex; padding: 2px; border: 1px solid rgba(255,255,255,.4); border-radius: 8px; background: rgba(255,255,255,.08); }
+  .lang::before {
+    content: ""; position: absolute; top: 2px; bottom: 2px; left: 2px; width: calc(50% - 2px); border-radius: 6px; background: #f5f6fa;
+    box-shadow: 0 1px 6px rgba(0,0,0,.4); transition: transform .32s cubic-bezier(.2,.9,.3,1.25);
+  }
+  .lang[data-v="en"]::before { transform: translateX(100%); }
   .lang button {
-    font: inherit; font-size: 11.5px; color: #eceef6; background: transparent; border: 0;
-    padding: 2px 9px; cursor: pointer; min-height: 20px; transition: background .2s, color .2s, transform .15s;
+    position: relative; z-index: 1; font: inherit; font-size: 12px; font-weight: 700; color: #f5f6fa; text-shadow: none; background: transparent; border: 0;
+    border-radius: 6px; padding: 1px 11px; min-height: 20px; cursor: pointer; transition: color .25s, transform .15s;
   }
-  .lang button:hover { background: rgba(255,255,255,.18); }
-  .lang button:active { transform: scale(.92); }
-  .lang button[aria-pressed="true"] { background: rgba(255,255,255,.92); color: #1b1c23; font-weight: 700; }
-  .menubar time { color: #eceef6; white-space: nowrap; }
+  .lang button:active { transform: scale(.9); }
+  .lang button[aria-pressed="true"] { color: #12131a; }
+
+  
+  .dd {
+    position: fixed; top: var(--mb); left: 0; min-width: 250px; max-width: calc(100vw - 12px); padding: 5px; border-radius: 10px;
+    background: rgba(18,18,26,.94); border: 1px solid rgba(255,255,255,.18); box-shadow: 0 18px 50px rgba(0,0,0,.55);
+    backdrop-filter: blur(24px) saturate(1.5); -webkit-backdrop-filter: blur(24px) saturate(1.5); color: #f5f6fa; text-shadow: none;
+    opacity: 0; transform: translateY(-8px) scale(.96); transform-origin: top left; pointer-events: none; visibility: hidden;
+    transition: opacity .16s ease, transform .2s cubic-bezier(.2,.9,.3,1.15), visibility 0s .2s;
+  }
+  .dd.open { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition: opacity .16s ease, transform .2s cubic-bezier(.2,.9,.3,1.15); }
+  .ddi {
+    display: grid; grid-template-columns: 18px 1fr auto; align-items: center; gap: 6px; width: 100%; padding: 6px 10px 6px 6px; border: 0; border-radius: 6px;
+    background: transparent; color: inherit; font: inherit; font-size: 13px; text-align: left; cursor: pointer;
+    opacity: 0; transform: translateX(-6px); animation: ddi .22s ease forwards; animation-delay: calc(var(--i, 0) * 16ms);
+    transition: background .12s, color .12s;
+  }
+  .ddi:hover, .ddi:focus-visible { background: #0a60d8; color: #fff; outline: none; }
+  .ddi:active { transform: scale(.98); }
+  .ddi.flash { animation: none; opacity: 1; transform: none; background: #fff; color: #0a60d8; }
+  .ddi .ck { text-align: center; font-weight: 800; color: #5af78e; }
+  .ddi:hover .ck, .ddi:focus-visible .ck { color: #fff; }
+  .ddi .lb { white-space: nowrap; }
+  .ddi .sc { color: #aeb2c6; font-size: 11.5px; padding-left: 18px; }
+  .ddi:hover .sc, .ddi:focus-visible .sc { color: #dbe8ff; }
+  .ddi .ic { width: 1em; height: 1em; margin-right: .5em; vertical-align: -.15em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .dd .sep { height: 1px; margin: 5px 6px; background: rgba(255,255,255,.16); }
+
   @keyframes mbIn { from { transform: translateY(-100%); } }
+  @keyframes ddi { to { opacity: 1; transform: none; } }
   @media (max-width: 640px) {
-    .mb-l span, .mb-l b { display: none; }
-    .lang button { min-height: 24px; padding: 2px 11px; }
+    :root { --mb: 34px; }
+    .mi-b, .mi-x { display: none; }
+    .lang button { min-height: 24px; padding: 1px 12px; }
+    .clk time { font-size: 12px; }
   }
-  @media (prefers-reduced-motion: reduce) { .menubar { animation: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .menubar, .ddi, .dd, .lang::before, .mi::after { animation: none !important; transition: none !important; }
+    .ddi { opacity: 1; transform: none; }
+  }
 </style>

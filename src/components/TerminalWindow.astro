@@ -9,7 +9,8 @@ const { alias, email, github } = Astro.props;
       <button type="button" class="d-y" id="b-min" aria-label="Minimizar" title="Minimize"></button>
       <button type="button" class="d-g" id="b-max" aria-label="Maximizar" title="Zoom"></button>
     </div>
-    <div class="title">{alias} — -zsh — 100×30</div>
+    <div class="title">{alias} — -zsh — 120×30</div>
+    <button type="button" class="qbtn" id="b-guide" aria-label="Guía rápida" title="Guía rápida">?</button>
   </div>
   <canvas id="fx" aria-hidden="true"></canvas>
   <div class="screen" id="screen">
@@ -26,9 +27,12 @@ const { alias, email, github } = Astro.props;
 <div class="sr" id="sr" role="status" aria-live="polite"></div>
 
 <style is:global>
-  /* ───── Ventana ───── */
+  
+  
   .win {
-    position: relative; width: min(940px, 100%); height: min(680px, calc(100dvh - var(--mb) - var(--dock) - 36px));
+    --fs: clamp(12px, min(calc((100vw - 72px) / 75), calc((100dvh - var(--mb) - var(--dock) - 124px) / 49.5)), 16px);
+    position: relative; width: min(calc(75 * var(--fs) + 40px), 100%);
+    height: min(calc(49.5 * var(--fs) + 84px), calc(100dvh - var(--mb) - var(--dock) - 36px));
     background: rgba(var(--win-rgb), .84); backdrop-filter: blur(22px) saturate(1.3); -webkit-backdrop-filter: blur(22px) saturate(1.3);
     border: 1px solid var(--bd); border-radius: 12px;
     box-shadow: 0 34px 90px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.04) inset, 0 1px 0 rgba(255,255,255,.08) inset;
@@ -72,11 +76,11 @@ const { alias, email, github } = Astro.props;
   #fx { position: absolute; left: 0; right: 0; top: 40px; bottom: 0; width: 100%; height: calc(100% - 40px); opacity: 0; transition: opacity .6s; pointer-events: none; }
   #fx.on { opacity: .3; }
   .screen {
-    position: relative; z-index: 1; flex: 1; overflow-y: auto; padding: 18px 20px 26px; font-size: 14px; line-height: 1.65;
+    position: relative; z-index: 1; flex: 1; overflow-y: auto; padding: 18px 20px 26px; font-size: var(--fs); line-height: 1.65;
     scrollbar-width: thin; scrollbar-color: var(--scroll) transparent; overscroll-behavior: contain;
   }
 
-  /* ───── Salida y colores ───── */
+  
   .out { white-space: pre-wrap; word-break: break-word; margin: 0 0 12px; animation: rise .38s ease both; }
   .nf { white-space: pre; word-break: normal; overflow-x: auto; }
   .ps { color: var(--green); white-space: nowrap; text-shadow: 0 0 8px rgba(90,247,142,.25); }
@@ -89,14 +93,14 @@ const { alias, email, github } = Astro.props;
     background: linear-gradient(90deg, var(--green), var(--blue), var(--pink), var(--yellow), var(--green)); background-size: 300% 100%;
     -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
     white-space: pre; margin: 0 0 14px; line-height: 1.15; overflow-x: auto; animation: flow 9s linear infinite;
-    font-size: min(11.5px, calc((100vw - 64px) / 38)); filter: drop-shadow(0 0 8px color-mix(in srgb, var(--green) 45%, transparent));
+    font-size: min(var(--fs), calc((100vw - 64px) / 38)); filter: drop-shadow(0 0 8px color-mix(in srgb, var(--green) 45%, transparent));
   }
   html[data-tone="light"] .ps { text-shadow: none; }
   html[data-tone="light"] .art { filter: none; }
   .ic { width: 1.05em; height: 1.05em; vertical-align: -.17em; margin-right: .45em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .spin { display: inline-block; width: 1em; }
 
-  /* ───── Cuadros seleccionables: chips y etiquetas ───── */
+  
   .row { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 14px; }
   .chip {
     position: relative; overflow: hidden; font-family: inherit; font-size: 13px; color: var(--txt); background: var(--soft);
@@ -123,7 +127,7 @@ const { alias, email, github } = Astro.props;
   }
   .tag:hover { transform: translateY(-3px) rotate(-2deg) scale(1.1); border-color: var(--tc); color: var(--tc); box-shadow: 0 6px 18px -6px var(--tc); background: color-mix(in srgb, var(--tc) 16%, transparent); }
 
-  /* ───── Letras de colores ───── */
+  
   .cc0 { color: var(--green); } .cc1 { color: var(--blue); } .cc2 { color: var(--pink); } .cc3 { color: var(--yellow); } .cc4 { color: var(--red); }
   .n { color: var(--yellow); }
   .grad, html.fx-rainbow .h {
@@ -131,13 +135,13 @@ const { alias, email, github } = Astro.props;
     -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; animation: flow 7s linear infinite;
   }
 
-  /* ───── Cursor del efecto de escritura ───── */
+  
   .tw-cur {
     display: inline-block; width: .55em; height: 1.15em; vertical-align: text-bottom; margin-left: 1px; background: var(--green);
     box-shadow: 0 0 8px var(--green); animation: blink 1s steps(1) infinite;
   }
 
-  /* ───── Efectos (comando fx / panel) ───── */
+  
   html.fx-glow .screen { text-shadow: 0 0 7px color-mix(in srgb, var(--txt) 35%, transparent); }
   html.fx-glow .screen .g, html.fx-glow .screen .k, html.fx-glow .screen .y, html.fx-glow .screen .h, html.fx-glow .screen .tag { text-shadow: 0 0 11px currentColor; }
   html.fx-crt .win::after {
@@ -147,7 +151,21 @@ const { alias, email, github } = Astro.props;
   html.fx-crt .screen { filter: contrast(1.06) saturate(1.18); }
   #confetti { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 30; pointer-events: none; }
 
-  /* ───── Línea de comandos ───── */
+  
+  .qbtn {
+    position: absolute; right: 12px; top: 50%; z-index: 1; width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 1px solid var(--line);
+    background: var(--soft); color: var(--dim); font: 700 12px/1 var(--mono); cursor: pointer; transform: translateY(-50%);
+    transition: transform .2s cubic-bezier(.2,.9,.3,1.4), color .2s, border-color .2s, box-shadow .2s;
+  }
+  .qbtn:hover, .qbtn:focus-visible { color: var(--green); border-color: var(--green); transform: translateY(-50%) scale(1.18) rotate(10deg); box-shadow: 0 0 12px -2px var(--green); }
+  .hint { color: var(--dim); font-size: 12.5px; }
+  .hint .chip.mini { margin-left: 4px; }
+  .nx { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: -4px 0 14px; font-size: 12px; color: var(--dim); animation: rise .35s ease both; }
+  .nx .chip { min-height: 26px; font-size: 12px; padding: 1px 10px; border-style: dashed; }
+  .chip.nudge { animation: nudge 1.8s ease-in-out infinite; border-color: var(--green); }
+  @keyframes nudge { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--green) 55%, transparent); } 50% { box-shadow: 0 0 0 8px transparent; } }
+
+  
   .line { display: flex; gap: 8px; align-items: baseline; }
   .field { position: relative; flex: 1; min-width: 0; }
   #mirror { white-space: pre-wrap; word-break: break-all; min-height: 1.65em; }
@@ -159,7 +177,7 @@ const { alias, email, github } = Astro.props;
   .ghost { color: var(--dim); opacity: .55; }
   .field.off .cur { background: transparent; color: inherit; outline: 1px solid var(--green); outline-offset: -1px; animation: none; }
 
-  /* ───── Aviso (toast) y accesibilidad ───── */
+  
   .toast {
     position: fixed; top: calc(var(--mb) + 12px); right: 16px; z-index: 9; max-width: calc(100vw - 32px);
     font-size: 13px; color: var(--txt); background: rgba(var(--win-rgb), .92); border: 1px solid var(--green); border-radius: 10px;
@@ -183,12 +201,14 @@ const { alias, email, github } = Astro.props;
   @media (max-width: 640px) {
     .win, .win.max { height: calc(100dvh - var(--mb) - 16px); border-radius: 10px; transform: none; }
     .bar { cursor: default; }
-    .screen { font-size: 13px; padding: 14px; }
+    .win { --fs: 13px; }
+    .screen { padding: 14px; }
     .title { display: none; }
+    .qbtn { right: 10px; }
     .chip { min-height: 38px; font-size: 13.5px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .win, .out, .chip, .tag, .art, .cur, .toast, .grad, .tw-cur, html.fx-crt .win::after { animation: none !important; transition: none !important; }
+    .win, .out, .chip, .tag, .art, .cur, .toast, .grad, .tw-cur, html.fx-crt .win::after, .chip.nudge, .nx { animation: none !important; transition: none !important; }
     .chip:hover, .tag:hover { transform: none; }
   }
 </style>
